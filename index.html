@@ -806,6 +806,72 @@ function setUsers(d) {
   localStorage.setItem(USERS_KEY, JSON.stringify(d));
 }
 
+async function syncUserToSupabase(uid, userObj) {
+  if (!sbClient || !uid || !userObj) return;
+  try {
+    await sbClient.from("app_users").upsert({
+      user_id: uid,
+      password: userObj.pwd,
+      role: userObj.role || "user",
+      team_id: userObj.team || "",
+      created_at: userObj.createdAt ? new Date(userObj.createdAt).toISOString() : new Date().toISOString()
+    }, { onConflict: "user_id" });
+  } catch (e) {}
+}
+
+async function deleteUserFromSupabase(uid) {
+  if (!sbClient || !uid) return;
+  try {
+    await sbClient.from("app_users").delete().eq("user_id", uid);
+  } catch (e) {}
+}
+
+async function pullRemoteUsers(filterUid) {
+  if (!sbClient) return;
+  try {
+    let q = sbClient.from("app_users").select("user_id, password, role, team_id, created_at");
+    if (filterUid) {
+      q = q.ilike("user_id", filterUid);
+    }
+    const { data, error } = await q;
+    if (!error && Array.isArray(data)) {
+      const localU = getUsers();
+      if (!filterUid) {
+        const remoteMap = {};
+        data.forEach(row => {
+          if (!row || !row.user_id) return;
+          remoteMap[row.user_id] = {
+            pwd: row.password,
+            role: row.role || "user",
+            team: row.team_id || "",
+            createdAt: row.created_at ? Date.parse(row.created_at) : Date.now()
+          };
+        });
+        // Preserve any local-only accounts that haven't been pushed yet
+        Object.keys(localU).forEach(k => {
+          if (!remoteMap[k] && !Object.keys(remoteMap).some(rk => rk.toLowerCase() === k.toLowerCase())) {
+            remoteMap[k] = localU[k];
+          }
+        });
+        setUsers(remoteMap);
+      } else if (data.length) {
+        data.forEach(row => {
+          if (!row || !row.user_id) return;
+          const existingKey = Object.keys(localU).find(k => k.toLowerCase() === String(row.user_id).toLowerCase());
+          if (existingKey && existingKey !== row.user_id) delete localU[existingKey];
+          localU[row.user_id] = {
+            pwd: row.password,
+            role: row.role || "user",
+            team: row.team_id || "",
+            createdAt: row.created_at ? Date.parse(row.created_at) : Date.now()
+          };
+        });
+        setUsers(localU);
+      }
+    }
+  } catch (e) {}
+}
+
 // Demo state structure: { [uid]: { hitungCount, rapikanCount, customers: { [name]: settingsObj }, drafts: { [name]: text }, mainSettings: {} } }
 function getDemoStates() {
   const v = safeJson(localStorage.getItem(DEMO_STATE_KEY), {});
@@ -1029,6 +1095,7 @@ function tambahUser() {
     createdAt: Date.now()
   };
   setUsers(u);
+  syncUserToSupabase(uid, u[uid]);
   if (role === "demo") {
     const ds = getDemoStates();
     ds[uid] = {
@@ -1053,6 +1120,7 @@ function hapusUser(uid) {
   const u = getUsers();
   delete u[uid];
   setUsers(u);
+  deleteUserFromSupabase(uid);
   const ds = getDemoStates();
   delete ds[uid];
   setDemoStates(ds);
@@ -1214,7 +1282,7 @@ function bindDemoAdvancedSettingsLock() {
     inp.addEventListener("pointerdown", () => {
       if (currentRole === "demo") {
         inp.dataset.prevVal = inp.value || defaultValues[id] || "";
-        return alert(POPUP_ADV_LOCK);
+        return;
       }
       if (inp.value !== "") inp.dataset.prevVal = inp.value;
       inp.value = "";
@@ -1227,7 +1295,6 @@ function bindDemoAdvancedSettingsLock() {
     inp.addEventListener("input", () => {
       if (currentRole === "demo") {
         inp.value = inp.dataset.prevVal ?? defaultValues[id];
-        alert(POPUP_ADV_LOCK);
       }
     });
     inp.addEventListener("blur", () => {
@@ -1377,7 +1444,7 @@ function tryAutoLogin() {
   cekLogin(true);
 }
 
-function cekLogin(isAuto) {
+async function cekLogin(isAuto, _fromRemoteSync) {
   try { purgeExpiredDemos(); } catch (e) {}
   const uidEl = $("in_uid");
   const pwdEl = $("in_pwd");
@@ -1405,6 +1472,7 @@ function cekLogin(isAuto) {
     renderUserTable();
     refreshTeamHeaderUI();
     muatDaftarCustomer();
+    pullRemoteUsers().then(() => renderUserTable());
     pullRemoteRecapAndSettings(viewingTeam).then(() => {
       muatDaftarCustomer();
       tampilkanTabelRecapPlayer();
@@ -1465,6 +1533,17 @@ function cekLogin(isAuto) {
       $("in_pwd").value = "";
       return;
     }
+  }
+
+  if (!_fromRemoteSync && sbClient && uidRaw && uidLower !== ADMIN_UID.toLowerCase()) {
+    try {
+      await pullRemoteUsers(uidRaw);
+      const u2 = getUsers();
+      const mk2 = Object.keys(u2).find(k => k.toLowerCase() === uidLower);
+      if (mk2 && u2[mk2].pwd === pwd) {
+        return cekLogin(isAuto, true);
+      }
+    } catch (e) {}
   }
 
   if (errEl) {
