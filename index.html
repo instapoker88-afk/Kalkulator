@@ -352,7 +352,10 @@ const POPUP_EXPORT = "mohon maaf, harap hubungi pemilik :)";
 const POPUP_ADV_LOCK = "sorry, agar dapat melakukan perubahan harap hubungi pemilik, terimakasih :)";
 
 const safeJson = (raw, fallback) => {
-  try { return JSON.parse(raw); } catch { return fallback; }
+  try {
+    const val = JSON.parse(raw);
+    return (val === null || val === undefined) ? fallback : val;
+  } catch { return fallback; }
 };
 
 function getTeams() {
@@ -380,7 +383,8 @@ function setAdminPos(t) {
 
 // Users structure: { [uid]: { pwd, role: "user"|"demo", team, createdAt } }
 function getUsers() {
-  return safeJson(localStorage.getItem(USERS_KEY), {});
+  const v = safeJson(localStorage.getItem(USERS_KEY), {});
+  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
 }
 function setUsers(d) {
   localStorage.setItem(USERS_KEY, JSON.stringify(d));
@@ -388,7 +392,8 @@ function setUsers(d) {
 
 // Demo state structure: { [uid]: { hitungCount, rapikanCount, customers: { [name]: settingsObj }, drafts: { [name]: text }, mainSettings: {} } }
 function getDemoStates() {
-  return safeJson(localStorage.getItem(DEMO_STATE_KEY), {});
+  const v = safeJson(localStorage.getItem(DEMO_STATE_KEY), {});
+  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
 }
 function setDemoStates(d) {
   localStorage.setItem(DEMO_STATE_KEY, JSON.stringify(d));
@@ -576,7 +581,7 @@ function tambahUser() {
   if (!uid || !pwd) return alert("Isi User ID dan Password baru!");
   if (!team) return alert("Wajib memilih Tim untuk user baru!");
   if (uid.toLowerCase() === ADMIN_UID.toLowerCase()) return alert("User ID tersebut sudah dipakai Admin!");
-  const u = getUsers();
+  const u = getUsers() || {};
   const existingKey = Object.keys(u).find(k => k.toLowerCase() === uid.toLowerCase());
   if (existingKey && existingKey !== uid) delete u[existingKey];
   u[uid] = {
@@ -623,10 +628,12 @@ function teamDraftKey(team) { return `${DRAFT_KEY}::${team}`; }
 
 function getCustomers() {
   if (currentRole === "demo") {
-    return ensureDemoState(currentUserId).customers;
+    const c = ensureDemoState(currentUserId).customers;
+    return (c && typeof c === "object" && !Array.isArray(c)) ? c : { "Umum (Default)": null };
   }
   const t = viewingTeam || currentUserTeam || "Team C";
-  return safeJson(localStorage.getItem(teamCustKey(t)), { "Umum (Default)": null });
+  const v = safeJson(localStorage.getItem(teamCustKey(t)), { "Umum (Default)": null });
+  return (v && typeof v === "object" && !Array.isArray(v)) ? v : { "Umum (Default)": null };
 }
 function setCustomers(d) {
   if (currentRole === "demo") {
@@ -638,10 +645,12 @@ function setCustomers(d) {
 }
 function getDrafts() {
   if (currentRole === "demo") {
-    return ensureDemoState(currentUserId).drafts;
+    const dr = ensureDemoState(currentUserId).drafts;
+    return (dr && typeof dr === "object" && !Array.isArray(dr)) ? dr : {};
   }
   const t = viewingTeam || currentUserTeam || "Team C";
-  return safeJson(localStorage.getItem(teamDraftKey(t)), {});
+  const v = safeJson(localStorage.getItem(teamDraftKey(t)), {});
+  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
 }
 function setDrafts(d) {
   if (currentRole === "demo") {
