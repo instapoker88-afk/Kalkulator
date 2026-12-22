@@ -401,8 +401,8 @@
   </div>
 
   <script>
-    const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const SUPABASE_URL = "https://mimsplrzmcfhuodjbrfk.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_olyOL9DBINbaux_YZWC4jQ_NOxdqRn5";
     const supabaseClient =
       window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT_ID")
         ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
@@ -527,76 +527,80 @@
       renderAuthUI();
     }
 
-    async function authenticateUser(usernameInput, passwordInput) {
-      const cleanUser = (usernameInput || "").trim().toLowerCase();
-      const cleanPass = (passwordInput || "").trim();
+    async function authenticateUser(user_id, passwordInput) {
+  const cleanUser = (user_id || "").trim();
+  const cleanPass = (passwordInput || "").trim();
 
-      if (!cleanUser) {
-        showPopup("Login Gagal", "Masukkan username terlebih dahulu.");
-        return;
-      }
+  if (!cleanUser) {
+    showPopup("Login Gagal", "Masukkan User ID terlebih dahulu.");
+    return;
+  }
 
-      el.syncStatus.textContent = "Memeriksa akun di database...";
+  el.syncStatus.textContent = "Memeriksa akun di database...";
 
-      if (supabaseClient) {
-        try {
-          const { data, error } = await supabaseClient
-            .from("app_users")
-            .select("*")
-            .ilike("username", cleanUser)
-            .limit(5);
+  if (supabaseClient) {
+    try {
+      const { data, error } = await supabaseClient
+        .from("app_users")
+        .select("*")
+        .ilike("user_id", cleanUser)
+        .limit(5);
 
-          if (!error && Array.isArray(data) && data.length > 0) {
-            const matched = data.find((u) => {
-              const dbPass = String(u.password ?? u.pin ?? u.passcode ?? "").trim();
-              const isActive = u.active === undefined || u.active === null ? true : Boolean(u.active);
-              return isActive && (dbPass === cleanPass || (dbPass === "" && cleanPass === ""));
-            });
-
-            if (matched) {
-              const role = String(matched.role || "member").toLowerCase();
-              saveSessionLocal({
-                username: matched.username,
-                role,
-                loggedIn: true,
-                deviceSyncedAt: new Date().toISOString()
-              });
-              el.syncStatus.textContent = `Login berhasil (${matched.username}) - tersinkronisasi`;
-              setStatus(`Akun ${matched.username} aktif di perangkat ini.`);
-              return;
-            } else {
-              el.syncStatus.textContent = "Username atau password tidak cocok";
-              showPopup("Login Gagal", "Username atau password tidak sesuai.");
-              return;
-            }
-          } else if (error) {
-            console.warn("Supabase app_users query error:", error.message);
-          }
-        } catch (err) {
-          console.warn("Koneksi Supabase gagal saat login:", err);
-        }
-      }
-
-      const localMatch = LOCAL_FALLBACK_USERS.find(
-        (u) => u.username.toLowerCase() === cleanUser && u.password === cleanPass && u.active
-      );
-      if (localMatch) {
-        saveSessionLocal({
-          username: localMatch.username,
-          role: localMatch.role,
-          loggedIn: true,
-          deviceSyncedAt: new Date().toISOString()
+      if (!error && Array.isArray(data) && data.length > 0) {
+        const matched = data.find((u) => {
+          const dbPass = String(u.password ?? u.pin ?? u.passcode ?? "").trim();
+          const isActive = u.active === undefined || u.active === null ? true : Boolean(u.active);
+          return isActive && (dbPass === cleanPass || (dbPass === "" && cleanPass === ""));
         });
-        el.syncStatus.textContent = "Login lokal aktif";
-        setStatus(`Masuk sebagai ${localMatch.username}.`);
-      } else {
-        el.syncStatus.textContent = "Akun tidak ditemukan";
-        showPopup(
-          "Login Gagal",
-          "Akun tidak ditemukan atau akses tabel app_users di Supabase belum diizinkan."
-        );
+
+        if (matched) {
+          const role = String(matched.role || "member").toLowerCase();
+          const activeId = matched.user_id ?? matched.username ?? cleanUser;
+          saveSessionLocal({
+            username: activeId,
+            user_id: activeId,
+            team_id: matched.team_id || "",
+            role,
+            loggedIn: true,
+            deviceSyncedAt: new Date().toISOString()
+          });
+          el.syncStatus.textContent = `Login berhasil (${activeId}) - tersinkronisasi`;
+          setStatus(`Akun ${activeId} aktif di perangkat ini.`);
+          return;
+        } else {
+          el.syncStatus.textContent = "User ID atau password tidak cocok";
+          showPopup("Login Gagal", "User ID atau password tidak sesuai.");
+          return;
+        }
+      } else if (error) {
+        console.warn("Supabase app_users query error:", error.message);
       }
+    } catch (err) {
+      console.warn("Koneksi Supabase gagal saat login:", err);
     }
+  }
+
+  const localMatch = LOCAL_FALLBACK_USERS.find(
+    (u) => u.username.toLowerCase() === cleanUser.toLowerCase() && u.password === cleanPass && u.active
+  );
+  if (localMatch) {
+    saveSessionLocal({
+      username: localMatch.username,
+      user_id: localMatch.username,
+      role: localMatch.role,
+      loggedIn: true,
+      deviceSyncedAt: new Date().toISOString()
+    });
+    el.syncStatus.textContent = "Login lokal aktif";
+    setStatus(`Masuk sebagai ${localMatch.username}.`);
+  } else {
+    el.syncStatus.textContent = "Akun tidak ditemukan";
+    showPopup(
+      "Login Gagal",
+      "Akun tidak ditemukan atau akses tabel app_users di Supabase belum diizinkan."
+    );
+  }
+}
 
     el.btnLogin.addEventListener("click", () => {
       authenticateUser(el.loginUsername.value, el.loginPassword.value);
