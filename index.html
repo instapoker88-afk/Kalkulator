@@ -25,7 +25,7 @@ body.dark{
   --warn-bg:#2a1215;--warn-border:#7f1d1d;--warn-fg:#fca5a5;
   --shadow-card:0 4px 12px rgba(0,0,0,.35)
 }
-body{font-family:system-ui,-apple-system,sans-serif;font-size:14px;margin:0;padding:10px;background:var(--bg-page);color:var(--text-main);transition:background .2s,color .2s}
+body{font-family:system-ui,-apple-system,sans-serif;font-size:13.5px;margin:0;padding:10px;background:var(--bg-page);color:var(--text-main);transition:background .2s,color .2s}
 #login_screen{position:fixed;inset:0;background:#0f172a;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 .login-box{background:#1e293b;padding:24px;border-radius:14px;width:100%;max-width:340px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.4)}
 .login-lbl{display:block;text-align:left;font-size:12px;color:#cbd5e1;margin:10px 0 4px;font-weight:bold}
@@ -45,12 +45,12 @@ body{font-family:system-ui,-apple-system,sans-serif;font-size:14px;margin:0;padd
 .app-hdr{background:linear-gradient(135deg,#0052a3,#0077e6);color:#fff;padding:12px 15px;border-radius:10px;margin-bottom:10px;text-align:center;font-size:18px;font-weight:800;letter-spacing:1px}
 .box{background:var(--bg-card);padding:12px;border:1px solid var(--border-card);border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow-card)}
 .cust-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px 0;border-top:1px dashed var(--border-sub);border-bottom:1px dashed var(--border-sub)}
-.cust-sel{flex:1;min-width:135px;height:38px;border:1px solid #0066cc;border-radius:6px;padding:0 8px;font-weight:bold;font-size:13px;background:var(--inp-bg);color:var(--inp-fg)}
+.cust-sel{flex:1;min-width:135px;height:38px;border:1px solid #0066cc;border-radius:6px;padding:0 7px;font-weight:bold;font-size:11.5px;background:var(--inp-bg);color:var(--inp-fg)}
 .btn-sm{height:38px;padding:0 9px;border:none;border-radius:6px;font-weight:bold;font-size:11px;cursor:pointer;color:#fff}
 .dkh{width:100%;border-collapse:collapse}
-.dkh th{font-size:12px;color:var(--text-hdr-th);padding:3px}
+.dkh th{font-size:11.5px;color:var(--text-hdr-th);padding:3px}
 .dkh td{padding:3px;text-align:center}
-.inp{text-align:center;width:100%;max-width:52px;height:36px;font-size:14px;font-weight:bold;border:1px solid var(--border-inp);border-radius:6px;background:var(--inp-bg);color:var(--inp-fg)}
+.inp{text-align:center;width:100%;max-width:52px;height:36px;font-size:13px;font-weight:bold;border:1px solid var(--border-inp);border-radius:6px;background:var(--inp-bg);color:var(--inp-fg)}
 .btn{background:#0066cc;color:#fff;border:none;height:42px;padding:0 16px;font-size:14px;cursor:pointer;border-radius:8px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center}
 .btn:active{background:#004c99;transform:scale(.98)}
 .btn-sec{background:var(--sec-btn-bg);color:var(--sec-btn-fg);margin-left:6px}
@@ -67,7 +67,7 @@ body{font-family:system-ui,-apple-system,sans-serif;font-size:14px;margin:0;padd
 .clean-actions{display:flex;gap:8px;align-items:center}
 
 
-.team-panel{background:var(--bg-soft);border:1px solid var(--border-sub);border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12px}
+.team-panel{background:var(--bg-soft);border:1px solid var(--border-sub);border-radius:8px;padding:7px 10px;margin-bottom:8px;font-size:11.5px}
 .team-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
 .badge-info{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:bold;background:#e0f2fe;color:#0369a1}
 body.dark .badge-info{background:#0c4a6e;color:#7dd3fc}
@@ -78,15 +78,27 @@ body.dark .badge-demo{background:#451a03;color:#fbbf24}
 .caution{font-size:11px;color:var(--warn-fg);background:var(--warn-bg);border:1px solid var(--warn-border);padding:6px 8px;border-radius:6px;margin-bottom:8px;display:none;line-height:1.4}
 .res-bar{display:flex;align-items:center;gap:8px;margin-top:6px}
 
-.pasaran-sel{height:42px;border:none;border-radius:6px;padding:0 4px 0 2px;font-weight:800;font-size:14px;background:transparent;cursor:pointer;outline:none;color:var(--text-main)}
-.pasaran-default{color:var(--text-main)}
-.pasaran-sgp{color:#1d4ed8}
-.pasaran-hk{color:#dc2626}
-.pasaran-sdy{color:#0284c7}
-body.dark .pasaran-default{color:var(--text-main)}
-body.dark .pasaran-sgp{color:#60a5fa}
-body.dark .pasaran-hk{color:#f87171}
-body.dark .pasaran-sdy{color:#38bdf8}
+.pasaran-box{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid var(--border-inp);border-radius:8px;background:var(--inp-bg);padding:3px 5px;width:54px;min-width:54px;height:42px;transition:border-color .2s,color .2s}
+.pasaran-box.pasaran-default{border-color:var(--border-inp);color:var(--text-main)}
+.pasaran-box.pasaran-sgp{border-color:#1d4ed8;color:#1d4ed8}
+.pasaran-box.pasaran-hk{border-color:#dc2626;color:#dc2626}
+.pasaran-box.pasaran-sdy{border-color:#0284c7;color:#0284c7}
+.pasaran-sel{height:20px;border:none;border-radius:0;padding:0;margin:0;font-weight:800;font-size:13px;line-height:1.1;background:transparent;cursor:pointer;outline:none;color:inherit;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;width:100%}
+.pasaran-sub{font-size:8.5px;line-height:1.1;color:inherit;opacity:.85;margin-top:1px;font-weight:600;white-space:nowrap;text-align:center;width:100%}
+.recap-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.recap-sel,.recap-inp{height:34px;border:1px solid var(--border-inp);border-radius:6px;padding:0 8px;font-size:12px;background:var(--inp-bg);color:var(--inp-fg)}
+.recap-cell-inp{width:100%;min-width:74px;height:28px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font-size:12px;font-weight:600;text-align:right;padding:0 4px}
+.recap-cell-inp:focus{background:var(--inp-bg);border-color:#0066cc;outline:none}
+.recap-pager{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;justify-content:center}
+.recap-page-btn{min-width:32px;height:30px;padding:0 8px;border:1px solid var(--border-sub);border-radius:6px;background:var(--bg-soft);color:var(--text-main);font-size:12px;font-weight:bold;cursor:pointer}
+.recap-page-btn.active{background:#0066cc;color:#fff;border-color:#0066cc}
+.recap-warn-3d{font-size:11px;font-weight:bold;color:var(--warn-fg);background:var(--warn-bg);border:1px solid var(--warn-border);padding:6px 8px;border-radius:6px;margin-top:8px;display:none}
+.recap-rek-inp{width:100%;height:34px;margin-top:8px;padding:0 10px;border:1px solid var(--border-inp);border-radius:6px;background:var(--inp-bg);color:var(--inp-fg);font-size:12px;font-weight:600}
+.recap-rek-inp::placeholder{color:var(--text-muted);font-weight:600}
+body.dark .pasaran-box.pasaran-default{border-color:var(--border-inp);color:var(--text-main)}
+body.dark .pasaran-box.pasaran-sgp{border-color:#60a5fa;color:#60a5fa}
+body.dark .pasaran-box.pasaran-hk{border-color:#f87171;color:#f87171}
+body.dark .pasaran-box.pasaran-sdy{border-color:#38bdf8;color:#38bdf8}
 .inp-res{font-weight:800;text-align:center;width:72px;height:42px;font-size:17px;border:2px solid #0066cc;border-radius:8px;letter-spacing:2px;background:var(--inp-bg);color:var(--inp-fg)}
 .inp-res::placeholder{color:#94a3b8;font-weight:600}
 .res{margin-top:12px;padding:10px;background:var(--bg-soft);border:1px solid var(--border-sub);border-radius:8px;display:none}
@@ -106,6 +118,258 @@ table.tbl{width:100%;border-collapse:collapse;font-size:12px;background:var(--bg
 details{margin-top:8px;padding:8px;background:var(--bg-soft);border:1px solid var(--border-sub);border-radius:8px;font-size:12px}
 details input{width:44px;height:28px;text-align:center;font-size:12px;border:1px solid var(--border-inp);border-radius:4px;margin:2px 0;background:var(--inp-bg);color:var(--inp-fg)}
 </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+// ============================================================
+// SUPABASE INTEGRATION (KALKULATOR OiOi / DVN)
+// Isi SUPABASE_URL dan SUPABASE_ANON_KEY dari Settings -> API
+// ============================================================
+const SUPABASE_URL = "TEMPEL_PROJECT_URL_ANDA_DI_SINI";
+const SUPABASE_ANON_KEY = "TEMPEL_ANON_KEY_ANDA_DI_SINI";
+const AUDIT_LOG_KEY = "kalkulator_oioi_audit_logs_v1";
+
+let sbClient = null;
+let sessionAdminPwd = "";
+let cachedAdminLogs = [];
+
+try {
+  if (
+    window.supabase &&
+    typeof window.supabase.createClient === "function" &&
+    SUPABASE_URL &&
+    !SUPABASE_URL.includes("TEMPEL_") &&
+    SUPABASE_ANON_KEY &&
+    !SUPABASE_ANON_KEY.includes("TEMPEL_")
+  ) {
+    sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+} catch (e) {
+  sbClient = null;
+}
+
+function getLocalAuditLogs() {
+  const v = safeJson(localStorage.getItem(AUDIT_LOG_KEY), []);
+  return Array.isArray(v) ? v : [];
+}
+
+function saveLocalAuditLog(entry) {
+  const arr = getLocalAuditLogs();
+  arr.unshift(entry);
+  if (arr.length > 500) arr.length = 500;
+  localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(arr));
+}
+
+async function catatAuditLog(actionType, targetName, oldValue, newValue) {
+  if (!currentUserId || currentRole === "demo") return;
+  const teamScope = viewingTeam || currentUserTeam || "Team A";
+  const entry = {
+    created_at: new Date().toISOString(),
+    user_id: currentUserId,
+    role: currentRole || "user",
+    team_id: teamScope,
+    action_type: actionType,
+    target_name: targetName || "-",
+    old_value: oldValue ?? null,
+    new_value: newValue ?? null
+  };
+  saveLocalAuditLog(entry);
+  if (sbClient) {
+    try {
+      await sbClient.from("audit_logs").insert({
+        user_id: entry.user_id,
+        role: entry.role,
+        team_id: entry.team_id,
+        action_type: entry.action_type,
+        target_name: entry.target_name,
+        old_value: entry.old_value,
+        new_value: entry.new_value
+      });
+    } catch (e) {}
+  }
+}
+
+async function syncRecapEntryToSupabase(teamId, ymKey, dayNum, recObj) {
+  if (!sbClient || !teamId) return;
+  const isoDate = `${ymKey}-${String(dayNum).padStart(2, "0")}`;
+  try {
+    await sbClient.from("recap_entries").upsert({
+      team_id: teamId,
+      recap_month: ymKey,
+      recap_date: isoDate,
+      customer_name: recObj.player,
+      payload: {
+        playerTotal: recObj.playerTotal,
+        bandarTotal: recObj.bandarTotal,
+        dateLabel: recObj.dateLabel
+      },
+      updated_by: currentUserId || "system",
+      updated_at: new Date().toISOString()
+    }, { onConflict: "team_id,recap_date,customer_name" });
+  } catch (e) {}
+}
+
+async function syncCustomerSettingsToSupabase(teamId, custName, settingsObj) {
+  if (!sbClient || !teamId || !custName) return;
+  try {
+    await sbClient.from("customer_settings").upsert({
+      team_id: teamId,
+      customer_name: custName,
+      settings: settingsObj || {},
+      updated_by: currentUserId || "system",
+      updated_at: new Date().toISOString()
+    }, { onConflict: "team_id,customer_name" });
+  } catch (e) {}
+}
+
+async function pullRemoteRecapAndSettings(teamId) {
+  if (!sbClient || !teamId || currentRole === "demo") return;
+  try {
+    const wib = getWibNowParts();
+    const curYm = `${wib.year}-${String(wib.monthIdx + 1).padStart(2, "0")}`;
+    const prevDate = new Date(Date.UTC(wib.year, wib.monthIdx - 1, 1));
+    const prevYm = `${prevDate.getUTCFullYear()}-${String(prevDate.getUTCMonth() + 1).padStart(2, "0")}`;
+    const monthsToFetch = currentRole === "admin" ? [curYm, prevYm] : [curYm];
+
+    const { data: recapRows } = await sbClient
+      .from("recap_entries")
+      .select("recap_month, recap_date, customer_name, payload, updated_at")
+      .eq("team_id", teamId)
+      .in("recap_month", monthsToFetch);
+
+    if (Array.isArray(recapRows) && recapRows.length) {
+      const store = getRecapStore();
+      if (!store[teamId]) store[teamId] = { entries: {}, rekenings: {} };
+      recapRows.forEach(r => {
+        const dParts = String(r.recap_date || "").split("-");
+        const dayNum = parseInt(dParts[2] || "1", 10);
+        const key = `${r.customer_name}__${r.recap_month}__${dayNum}`;
+        const pl = r.payload || {};
+        store[teamId].entries[key] = {
+          player: r.customer_name,
+          dateLabel: pl.dateLabel || r.recap_date,
+          playerTotal: pl.playerTotal ?? "",
+          bandarTotal: pl.bandarTotal ?? "",
+          savedAt: r.updated_at ? Date.parse(r.updated_at) : Date.now()
+        };
+      });
+      setRecapStore(store);
+    }
+
+    const { data: settingRows } = await sbClient
+      .from("customer_settings")
+      .select("customer_name, settings")
+      .eq("team_id", teamId);
+
+    if (Array.isArray(settingRows) && settingRows.length) {
+      const custMap = getCustomers();
+      settingRows.forEach(s => {
+        if (s.customer_name) custMap[s.customer_name] = s.settings || null;
+      });
+      setCustomers(custMap);
+    }
+  } catch (e) {}
+}
+
+function populateAuditLogTeamFilter() {
+  const sel = $("log_filter_team");
+  if (!sel) return;
+  const prev = sel.value;
+  const teams = getTeams();
+  sel.innerHTML = '<option value="">Semua Tim</option>' +
+    teams.map(t => `<option value="${t}">${t}</option>`).join("");
+  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
+}
+
+function renderAuditLogRows(rows) {
+  const tb = $("tb_audit_logs");
+  if (!tb) return;
+  cachedAdminLogs = Array.isArray(rows) ? rows : [];
+  if (!cachedAdminLogs.length) {
+    tb.innerHTML = '<tr><td colspan="6">Belum ada log tindakan untuk filter ini.</td></tr>';
+    return;
+  }
+  tb.innerHTML = cachedAdminLogs.slice(0, 100).map(r => {
+    const dt = r.created_at ? new Date(r.created_at).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }) : "-";
+    const oldTxt = r.old_value !== null && r.old_value !== undefined ? JSON.stringify(r.old_value) : "-";
+    const newTxt = r.new_value !== null && r.new_value !== undefined ? JSON.stringify(r.new_value) : "-";
+    return `<tr>
+      <td style="font-size:10px">${dt}</td>
+      <td><b>${r.user_id || "-"}</b></td>
+      <td>${r.team_id || "-"}</td>
+      <td>${r.action_type || "-"}</td>
+      <td>${r.target_name || "-"}</td>
+      <td style="font-size:10px;text-align:left">${oldTxt} → ${newTxt}</td>
+    </tr>`;
+  }).join("");
+}
+
+async function muatAuditLogAdmin() {
+  if (currentRole !== "admin") return alert("Hanya Admin yang dapat melihat log!");
+  populateAuditLogTeamFilter();
+  const teamVal = ($("log_filter_team") && $("log_filter_team").value) || "";
+  const userVal = (($("log_filter_user") && $("log_filter_user").value) || "").trim().toLowerCase();
+  const cutoffMs = Date.now() - (62 * 24 * 3600 * 1000);
+
+  if (sbClient && sessionAdminPwd) {
+    try {
+      const { data, error } = await sbClient.rpc("get_audit_logs_admin", {
+        p_admin_id: currentUserId || ADMIN_UID,
+        p_admin_password: sessionAdminPwd,
+        p_filter_team: teamVal || null,
+        p_filter_user: userVal || null,
+        p_days: 62
+      });
+      if (!error && Array.isArray(data)) {
+        renderAuditLogRows(data);
+        return;
+      }
+    } catch (e) {}
+  }
+
+  const filtered = getLocalAuditLogs().filter(r => {
+    const ts = r.created_at ? Date.parse(r.created_at) : Date.now();
+    if (ts < cutoffMs) return false;
+    if (teamVal && r.team_id !== teamVal) return false;
+    if (userVal && String(r.user_id || "").toLowerCase() !== userVal) return false;
+    return true;
+  });
+  renderAuditLogRows(filtered);
+}
+
+function downloadAuditLogCSV() {
+  if (currentRole !== "admin") return alert("Hanya Admin yang dapat mengunduh log!");
+  if (!cachedAdminLogs.length) return alert("Muat log terlebih dahulu sebelum mengunduh.");
+  const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lines = [
+    ["Waktu", "User ID", "Role", "Tim", "Aksi", "Target", "Nilai Lama", "Nilai Baru"].map(esc).join(",")
+  ];
+  cachedAdminLogs.forEach(r => {
+    lines.push([
+      r.created_at || "",
+      r.user_id || "",
+      r.role || "",
+      r.team_id || "",
+      r.action_type || "",
+      r.target_name || "",
+      typeof r.old_value === "object" ? JSON.stringify(r.old_value) : (r.old_value ?? ""),
+      typeof r.new_value === "object" ? JSON.stringify(r.new_value) : (r.new_value ?? "")
+    ].map(esc).join(","));
+  });
+  const blob = new Blob(["﻿" + lines.join("
+")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `audit_log_2bulan_${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+window.muatAuditLogAdmin = muatAuditLogAdmin;
+window.downloadAuditLogCSV = downloadAuditLogCSV;
+
+</script>
 </head>
 <body>
 
@@ -146,19 +410,19 @@ details input{width:44px;height:28px;text-align:center;font-size:12px;border:1px
         <td><input type="number" id="d4" value="60" class="inp"></td>
         <td><input type="number" id="h2" value="70" class="inp"></td>
         <td><input type="number" id="h3" value="400" class="inp"></td>
-        <td><input type="number" id="h4" value="2750" class="inp" style="max-width:60px"></td>
+        <td><input type="number" id="h4" value="3000" class="inp" style="max-width:60px"></td>
       </tr>
     </table>
 
-    <details><summary style="cursor:pointer;font-weight:bold;color:#0052a3;padding:2px 0">⚙️ Setting Diskon / Kei & Hadiah Lainnya</summary>
-      <div style="margin-top:6px;line-height:2.1">
-        <b>CLK:</b> D <input type="number" id="dcb" value="10">% | H <input type="number" id="hcb" value="1.5" step="0.05">x / <input type="number" id="hcb2" value="1.5" step="0.05">x<br>
-        <b>Clurit:</b> D <input type="number" id="dcg" value="10">% | H <input type="number" id="hcg" value="6.5" step="0.1">x &nbsp;•&nbsp;
-        <b>CN:</b> D <input type="number" id="dcn" value="10">% | H <input type="number" id="hcn" value="20" step="0.1">x<br>
-        <b>CJ:</b> D <input type="number" id="dcj" value="6">% | H <input type="number" id="hcj" value="8" step="0.1">x &nbsp;•&nbsp;
-        <b>SH:</b> D <input type="number" id="dsh" value="5">% | H <input type="number" id="hsh" value="9.5" step="0.1">x<br>
-        <b>50-50 (1:1 & TRH):</b> D/Kei <input type="number" id="d50" value="0" step="0.5">% | H <input type="number" id="h50" value="1" step="0.05">x<br>
-        <b>Kombinasi (2D):</b> D/Kei <input type="number" id="dkm" value="-2" step="0.5">% | H <input type="number" id="hkm" value="2.8" step="0.1">x
+    <details><summary style="cursor:pointer;font-weight:bold;color:#0052a3;padding:2px 0;font-size:12.5px">⚙️ Setting Diskon / Kei & Hadiah Lainnya</summary>
+      <div style="margin-top:6px;line-height:2.1;font-size:12px">
+        <div id="row_menu_clk"><b>CLK:</b> D <input type="number" id="dcb" value="10">% | H <input type="number" id="hcb" value="1.5" step="0.05">x / <input type="number" id="hcb2" value="1.5" step="0.05">x</div>
+        <div id="row_menu_clrt"><b>Clurit:</b> D <input type="number" id="dcg" value="10">% | H <input type="number" id="hcg" value="6.5" step="0.1">x</div>
+        <div id="row_menu_cn"><b>CN:</b> D <input type="number" id="dcn" value="10">% | H <input type="number" id="hcn" value="20" step="0.1">x</div>
+        <div id="row_menu_cj"><b>CJ:</b> D <input type="number" id="dcj" value="6">% | H <input type="number" id="hcj" value="8" step="0.1">x</div>
+        <div id="row_menu_sh"><b>SH:</b> D <input type="number" id="dsh" value="5">% | H <input type="number" id="hsh" value="9.5" step="0.1">x</div>
+        <div id="row_menu_5050"><b>50-50 (1:1 & TRH):</b> D/Kei <input type="number" id="d50" value="0" step="0.5">% | H <input type="number" id="h50" value="1" step="0.05">x</div>
+        <div id="row_menu_komb"><b>Kombinasi (2D):</b> D/Kei <input type="number" id="dkm" value="-2" step="0.5">% | H <input type="number" id="hkm" value="2.8" step="0.1">x</div>
       </div>
     </details>
 
@@ -172,16 +436,8 @@ details input{width:44px;height:28px;text-align:center;font-size:12px;border:1px
         <div class="team-panel">
       <div class="team-row">
         <div>
-          Tim Tampilan: <b id="lbl_active_team">-</b>
+          Tim Aktif: <b id="lbl_active_team">-</b>
           <span id="lbl_role_badge" class="badge-info" style="margin-left:4px">-</span>
-        </div>
-        <div id="admin_team_controls" style="display:none;flex-wrap:wrap;gap:6px;align-items:center">
-          <label style="font-size:11px">Pantau Tim:
-            <select id="sel_view_team" onchange="gantiTimPantau()" style="height:28px;border-radius:5px;border:1px solid var(--border-inp);background:var(--inp-bg);color:var(--inp-fg);font-size:11px;font-weight:bold;padding:0 6px"></select>
-          </label>
-          <label style="font-size:11px">Posisi Edit Admin:
-            <select id="sel_admin_pos" onchange="pindahPosisiAdmin()" style="height:28px;border-radius:5px;border:1px solid var(--border-inp);background:var(--inp-bg);color:var(--inp-fg);font-size:11px;font-weight:bold;padding:0 6px"></select>
-          </label>
         </div>
       </div>
       <div id="demo_quota_info" style="display:none;margin-top:6px;font-size:11px;color:var(--text-sub)"></div>
@@ -213,12 +469,15 @@ details input{width:44px;height:28px;text-align:center;font-size:12px;border:1px
 
     <div id="err_box" class="caution"></div>
     <div class="res-bar">
-      <select id="sel_pasaran" class="pasaran-sel pasaran-default" onchange="updatePasaranStyle()" aria-label="Result / Pilih Pasaran">
-        <option value="" hidden>Result</option>
-        <option value="SGP" style="color:#1d4ed8;font-weight:bold">SGP</option>
-        <option value="HK" style="color:#dc2626;font-weight:bold">HK</option>
-        <option value="SDY" style="color:#0284c7;font-weight:bold">SDY</option>
-      </select>
+      <div id="box_pasaran" class="pasaran-box pasaran-default">
+        <select id="sel_pasaran" class="pasaran-sel" onchange="onPasaranChange()" aria-label="Pilih Pasaran">
+          <option value="" hidden>Pilih</option>
+          <option value="SGP" style="color:#1d4ed8;font-weight:bold">SGP</option>
+          <option value="HK" style="color:#dc2626;font-weight:bold">HK</option>
+          <option value="SDY" style="color:#0284c7;font-weight:bold">SDY</option>
+        </select>
+        <span id="lbl_pasaran_sub" class="pasaran-sub">Pasaran</span>
+      </div>
       <input type="tel" id="in_res" placeholder="8899" maxlength="4" class="inp-res">
       <button type="button" onclick="hitung()" class="btn" style="flex:1">HITUNG</button>
       <button type="button" onclick="hapusInputCustomer()" class="btn btn-sec">HAPUS</button>
@@ -236,6 +495,7 @@ details input{width:44px;height:28px;text-align:center;font-size:12px;border:1px
         <div style="max-height:240px;overflow-y:auto;margin-top:6px"><table class="tbl"><thead><tr><th>Tebakan</th><th>Jenis</th><th>Pasang</th><th>Bayar</th><th>Hadiah</th></tr></thead><tbody id="tb_res"></tbody></table></div>
       </details>
       <button type="button" onclick="salinHasil()" class="btn btn-copy">📋 SALIN RINGKASAN HASIL (RAPI KE EXCEL)</button>
+      <button type="button" onclick="salinTotalKeRekapPlayer()" class="btn btn-copy" style="background:#0284c7;margin-top:6px">📥 Salin Total ke Rekap Player</button>
     </div>
   </div>
 
@@ -253,6 +513,41 @@ details input{width:44px;height:28px;text-align:center;font-size:12px;border:1px
       </div>
     </details>
     <div id="demo_rapikan_locked" class="demo-locked-msg">Batas hitung telah habis !<br>untuk dapat menggunakan fitur ini silahkan menghubungi pemilik !</div>
+  </div>
+
+  <div class="box" id="box_recap_player">
+    <details id="details_recap_player" style="margin:0;border:none;padding:0;background:transparent">
+      <summary id="sum_recap_player" onclick="onClickSummaryRecapPlayer(event)" style="cursor:pointer;font-weight:bold;color:#0052a3;font-size:13px;padding:4px 0">📊 Total Recap Player (Klik untuk buka/tutup)</summary>
+      <div id="recap_player_body" style="margin-top:8px">
+        <div id="recap_3d_notice" class="recap-warn-3d">3 Hari lagi Rekap akan di perbarui otomatis oleh sistem ! Pastikan anda sudah menyalin :)</div>
+        <div class="recap-controls">
+          <select id="recap_sel_player" class="recap-sel" style="flex:1;min-width:130px" onchange="onRecapFilterChanged()" aria-label="Pilih nama Player">
+            <option value="">-- Pilih nama Player --</option>
+          </select>
+          <span style="font-size:11.5px;font-weight:bold">Tgl</span>
+          <select id="recap_tgl_start" class="recap-sel" style="width:62px" onchange="onRecapFilterChanged()" aria-label="Tanggal mulai"></select>
+          <span style="font-size:11.5px">s/d</span>
+          <select id="recap_tgl_end" class="recap-sel" style="width:62px" onchange="onRecapFilterChanged()" aria-label="Tanggal selesai"></select>
+          <input type="text" id="recap_bulan_wib" class="recap-inp" style="width:115px;font-weight:bold;opacity:.85;cursor:not-allowed" readonly disabled aria-label="Bulan WIB">
+          <button type="button" onclick="tampilkanTabelRecapPlayer()" class="btn-sm" style="background:#0066cc;height:34px;padding:0 12px">OK</button>
+        </div>
+        <div id="recap_table_wrap" style="margin-top:10px;overflow-x:auto">
+          <table class="tbl cd" id="tbl_recap_player">
+            <thead>
+              <tr>
+                <th>Nama Customer</th>
+                <th>Tanggal</th>
+                <th>Hasil Total Player</th>
+                <th>Hasil Total Bandar</th>
+              </tr>
+            </thead>
+            <tbody id="tb_recap_player"></tbody>
+          </table>
+        </div>
+        <div id="recap_pager" class="recap-pager"></div>
+        <input type="text" id="recap_rek_input" class="recap-rek-inp" placeholder="Nama/ No rek" oninput="simpanRekapRekening()">
+      </div>
+    </details>
   </div>
 
   <div class="box">
@@ -287,7 +582,7 @@ details input{width:44px;height:28px;text-align:center;font-size:12px;border:1px
         <div style="display:flex;flex-wrap:wrap;gap:6px">
           <input type="text" id="new_uid" placeholder="User ID baru" class="inp" style="flex:1;min-width:105px;max-width:none;text-align:left;padding:0 10px;font-weight:normal">
           <input type="text" id="new_pwd" placeholder="Password baru" class="inp" style="flex:1;min-width:105px;max-width:none;text-align:left;padding:0 10px;font-weight:normal">
-          <select id="new_role" class="inp" style="flex:1;min-width:95px;max-width:none;padding:0 6px;font-size:12px">
+          <select id="new_role" onchange="syncNewUserTeamRequirement()" class="inp" style="flex:1;min-width:95px;max-width:none;padding:0 6px;font-size:12px">
             <option value="user">Role: user</option>
             <option value="demo">Role: demo (2 hari)</option>
           </select>
@@ -306,7 +601,52 @@ details input{width:44px;height:28px;text-align:center;font-size:12px;border:1px
           </select>
           <button type="button" onclick="hapusTimTerpilih()" class="btn-sm" style="background:#dc2626;padding:0 10px;height:32px;font-size:11px">Hapus Tim</button>
         </div>
+        <div id="admin_team_controls" style="display:none;flex-direction:column;gap:8px;padding:8px;border:1px solid var(--border-sub);border-radius:8px;background:var(--bg-soft)">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+            <div style="font-size:11.5px"><b>Tim Tampilan:</b> <span id="lbl_admin_view_team">-</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+              <label style="font-size:11px">Pantau Tim:
+                <select id="sel_view_team" onchange="gantiTimPantau()" style="height:28px;border-radius:5px;border:1px solid var(--border-inp);background:var(--inp-bg);color:var(--inp-fg);font-size:11px;font-weight:bold;padding:0 6px"></select>
+              </label>
+              <label style="font-size:11px">Posisi Edit Admin:
+                <select id="sel_admin_pos" onchange="pindahPosisiAdmin()" style="height:28px;border-radius:5px;border:1px solid var(--border-inp);background:var(--inp-bg);color:var(--inp-fg);font-size:11px;font-weight:bold;padding:0 6px"></select>
+              </label>
+            </div>
+          </div>
+          <div style="border-top:1px dashed var(--border-sub);padding-top:8px">
+            <div style="font-size:11.5px;font-weight:bold;margin-bottom:6px">🎛️ Akses Menu Diskon / Hadiah per Tim (Default Tim Baru: CLK, Clurit & TRH)</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
+              <select id="sel_menu_team" onchange="loadTeamMenuChecklist()" class="inp" style="flex:1;min-width:140px;max-width:none;height:30px;font-size:11.5px;text-align:left;padding:0 8px"></select>
+              <button type="button" onclick="simpanMenuTim()" class="btn-sm" style="background:#0284c7;height:30px;padding:0 12px;font-size:11px">Oke / Terapkan</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px">
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="chk_team_menu_cn"> <b>CN</b></label>
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="chk_team_menu_cj"> <b>CJ</b></label>
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="chk_team_menu_komb"> <b>Kombinasi 2D</b></label>
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="chk_team_menu_sh"> <b>SH</b></label>
+              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="chk_team_menu_5050"> <b>50-50</b></label>
+            </div>
+          </div>
+        </div>
         <div style="font-size:11px;color:var(--text-muted)">Salah tim? Hapus user lalu buat ulang di tim yang benar (tidak ada pindah tim user). Akun demo berlaku 2 hari & otomatis terhapus.</div>
+                <div id="admin_audit_box" style="border-top:1px dashed var(--border-sub);padding-top:8px">
+          <div style="font-size:11.5px;font-weight:bold;margin-bottom:6px">📜 Audit Log Tindakan User (Khusus Admin • 2 Bulan Terakhir)</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
+            <select id="log_filter_team" class="inp" style="flex:1;min-width:110px;max-width:none;height:30px;font-size:11px;text-align:left;padding:0 6px" onchange="muatAuditLogAdmin()">
+              <option value="">Semua Tim</option>
+            </select>
+            <input type="text" id="log_filter_user" placeholder="Filter User ID..." class="inp" style="flex:1;min-width:110px;max-width:none;height:30px;font-size:11px;text-align:left;padding:0 8px;font-weight:normal" oninput="muatAuditLogAdmin()">
+            <button type="button" onclick="muatAuditLogAdmin()" class="btn-sm" style="background:#0284c7;height:30px;padding:0 10px;font-size:11px">🔄 Muat Log</button>
+            <button type="button" onclick="downloadAuditLogCSV()" class="btn-sm" style="background:#16a34a;height:30px;padding:0 10px;font-size:11px">⬇️ Download CSV</button>
+          </div>
+          <div style="max-height:180px;overflow:auto">
+            <table class="tbl cd" id="tbl_audit_logs">
+              <thead><tr><th>Waktu</th><th>User</th><th>Tim</th><th>Aksi</th><th>Target</th><th>Perubahan</th></tr></thead>
+              <tbody id="tb_audit_logs"><tr><td colspan="6">Klik "Muat Log" setelah login Admin.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
         <table class="tbl cd" style="margin-top:2px">
           <thead><tr><th>User ID</th><th>Tim</th><th>Role</th><th>Masa / Kuota</th><th>Aksi</th></tr></thead>
           <tbody id="tb_users"></tbody>
@@ -345,7 +685,7 @@ let currentRole = ""; // "admin" | "user" | "demo"
 let currentUserId = "";
 let currentUserTeam = "";
 let viewingTeam = "";
-let adminPosTeam = "Team C";
+let adminPosTeam = "Team A";
 
 const POPUP_LIMIT = "Batas hitung telah habis !\nuntuk dapat menggunakan fitur ini silahkan menghubungi pemilik !";
 const POPUP_EXPORT = "mohon maaf, harap hubungi pemilik :)";
@@ -357,6 +697,82 @@ const safeJson = (raw, fallback) => {
     return (val === null || val === undefined) ? fallback : val;
   } catch { return fallback; }
 };
+
+
+const TEAM_MENUS_KEY = "kalkulator_oioi_team_menus_v1";
+const EXTRA_MENU_DEFS = [
+  { key: "cn", chkId: "chk_team_menu_cn", rowId: "row_menu_cn", inputIds: ["dcn", "hcn"], betTypes: ["CN"] },
+  { key: "cj", chkId: "chk_team_menu_cj", rowId: "row_menu_cj", inputIds: ["dcj", "hcj"], betTypes: ["CJ"] },
+  { key: "komb", chkId: "chk_team_menu_komb", rowId: "row_menu_komb", inputIds: ["dkm", "hkm"], betTypes: ["KOMB"] },
+  { key: "sh", chkId: "chk_team_menu_sh", rowId: "row_menu_sh", inputIds: ["dsh", "hsh"], betTypes: ["SHIO"] },
+  { key: "m50", chkId: "chk_team_menu_5050", rowId: "row_menu_5050", inputIds: ["d50", "h50"], betTypes: ["5050"] }
+];
+const DEFAULT_NEW_TEAM_MENUS = { cn: false, cj: false, komb: false, sh: true, m50: true };
+const DEFAULT_BASE_TEAM_MENUS = { cn: true, cj: true, komb: true, sh: true, m50: true };
+
+function getTeamMenusMap() {
+  const v = safeJson(localStorage.getItem(TEAM_MENUS_KEY), {});
+  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
+}
+function setTeamMenusMap(m) {
+  localStorage.setItem(TEAM_MENUS_KEY, JSON.stringify(m));
+}
+function ensureTeamMenus(teamName, isBrandNewTeam = false) {
+  const map = getTeamMenusMap();
+  if (!map[teamName]) {
+    map[teamName] = Object.assign({}, isBrandNewTeam ? DEFAULT_NEW_TEAM_MENUS : DEFAULT_BASE_TEAM_MENUS);
+    setTeamMenusMap(map);
+  }
+  return map[teamName];
+}
+function getEffectiveTeamMenus() {
+  if (currentRole === "demo") {
+    const uInfo = getUsers()[currentUserId] || {};
+    const t = uInfo.team || "Demo";
+    return Object.assign({}, DEFAULT_BASE_TEAM_MENUS, getTeamMenusMap()[t] || {});
+  }
+  const t = viewingTeam || currentUserTeam || "Team A";
+  return Object.assign({}, DEFAULT_BASE_TEAM_MENUS, ensureTeamMenus(t, false));
+}
+function applyTeamMenusUI() {
+  const menus = getEffectiveTeamMenus();
+  EXTRA_MENU_DEFS.forEach(def => {
+    const row = $(def.rowId);
+    const enabled = menus[def.key] !== false;
+    if (row) row.style.display = enabled ? "" : "none";
+  });
+}
+function loadTeamMenuChecklist() {
+  const sel = $("sel_menu_team");
+  if (!sel) return;
+  const teams = getTeams();
+  const t = sel.value || viewingTeam || teams[0];
+  if (!t) return;
+  sel.value = t;
+  const m = ensureTeamMenus(t, false);
+  EXTRA_MENU_DEFS.forEach(def => {
+    const chk = $(def.chkId);
+    if (chk) chk.checked = m[def.key] !== false;
+  });
+}
+function simpanMenuTim() {
+  if (currentRole !== "admin") return alert("Hanya admin yang bisa mengatur menu diskon tim!");
+  const sel = $("sel_menu_team");
+  const t = sel ? sel.value : "";
+  if (!t) return alert("Pilih tim terlebih dahulu!");
+  const map = getTeamMenusMap();
+  const next = {};
+  EXTRA_MENU_DEFS.forEach(def => {
+    const chk = $(def.chkId);
+    next[def.key] = chk ? !!chk.checked : true;
+  });
+  map[t] = next;
+  setTeamMenusMap(map);
+  if (viewingTeam === t) applyTeamMenusUI();
+  alert(`Akses menu diskon untuk ${t} berhasil diterapkan!`);
+}
+window.loadTeamMenuChecklist = loadTeamMenuChecklist;
+window.simpanMenuTim = simpanMenuTim;
 
 function getTeams() {
   const list = safeJson(localStorage.getItem(TEAMS_KEY), null);
@@ -372,7 +788,7 @@ function getAdminPos() {
   const saved = localStorage.getItem(ADMIN_POS_KEY);
   const teams = getTeams();
   if (saved && teams.includes(saved)) return saved;
-  const def = teams.includes("Team C") ? "Team C" : teams[0];
+  const def = teams.includes("Team A") ? "Team A" : teams[0];
   localStorage.setItem(ADMIN_POS_KEY, def);
   return def;
 }
@@ -463,12 +879,24 @@ function purgeExpiredDemos() {
   }
 }
 
+function syncNewUserTeamRequirement() {
+  const roleEl = $("new_role");
+  const teamEl = $("new_team");
+  if (!roleEl || !teamEl) return;
+  const isDemo = roleEl.value === "demo";
+  const firstOpt = teamEl.options && teamEl.options[0];
+  if (firstOpt && firstOpt.value === "") {
+    firstOpt.textContent = isDemo ? "-- Opsional (Demo) --" : "-- Wajib Pilih Tim --";
+  }
+}
+
 function populateTeamSelects() {
   const teams = getTeams();
   const newTeamSel = $("new_team");
   if (newTeamSel) {
     const cur = newTeamSel.value;
-    newTeamSel.innerHTML = '<option value="">-- Wajib Pilih Tim --</option>' +
+    const isDemo = ($("new_role") && $("new_role").value === "demo");
+    newTeamSel.innerHTML = `<option value="">${isDemo ? "-- Opsional (Demo) --" : "-- Wajib Pilih Tim --"}</option>` +
       teams.map(t => `<option value="${t}">${t}</option>`).join("");
     if (teams.includes(cur)) newTeamSel.value = cur;
   }
@@ -483,6 +911,14 @@ function populateTeamSelects() {
   if (viewSel) {
     viewSel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join("");
     if (viewingTeam) viewSel.value = viewingTeam;
+  }
+  const menuTeamSel = $("sel_menu_team");
+  if (menuTeamSel) {
+    const curM = menuTeamSel.value;
+    menuTeamSel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join("");
+    if (teams.includes(curM)) menuTeamSel.value = curM;
+    else if (viewingTeam && teams.includes(viewingTeam)) menuTeamSel.value = viewingTeam;
+    loadTeamMenuChecklist();
   }
   const posSel = $("sel_admin_pos");
   if (posSel) {
@@ -501,6 +937,7 @@ function tambahTimBaru() {
   }
   teams.push(raw);
   setTeams(teams);
+  ensureTeamMenus(raw, true);
   $("new_team_name").value = "";
   populateTeamSelects();
   if ($("new_team")) $("new_team").value = raw;
@@ -577,9 +1014,10 @@ function tambahUser() {
   const uid = uidEl ? uidEl.value.trim() : "";
   const pwd = pwdEl ? pwdEl.value : "";
   const role = roleEl ? roleEl.value : "user";
-  const team = teamEl ? teamEl.value : "";
+  const rawTeam = teamEl ? teamEl.value : "";
   if (!uid || !pwd) return alert("Isi User ID dan Password baru!");
-  if (!team) return alert("Wajib memilih Tim untuk user baru!");
+  if (role !== "demo" && !rawTeam) return alert("Wajib memilih Tim untuk user baru!");
+  const team = role === "demo" ? (rawTeam || "Demo") : rawTeam;
   if (uid.toLowerCase() === ADMIN_UID.toLowerCase()) return alert("User ID tersebut sudah dipakai Admin!");
   const u = getUsers() || {};
   const existingKey = Object.keys(u).find(k => k.toLowerCase() === uid.toLowerCase());
@@ -707,6 +1145,7 @@ function refreshTeamHeaderUI() {
     badge.className = "badge-demo";
     badge.textContent = "DEMO";
     if (adminCtrl) adminCtrl.style.display = "none";
+    applyTeamMenusUI();
     const st = ensureDemoState(currentUserId);
     const remMs = Math.max(0, ((uInfo.createdAt || Date.now()) + DEMO_TTL_MS) - Date.now());
     const remHours = Math.ceil(remMs / (1000 * 60 * 60));
@@ -718,6 +1157,9 @@ function refreshTeamHeaderUI() {
   } else {
     lblTeam.textContent = viewingTeam || "-";
     badge.className = "badge-info";
+    applyTeamMenusUI();
+    const lblAdminView = $("lbl_admin_view_team");
+    if (lblAdminView) lblAdminView.textContent = viewingTeam || "-";
     if (currentRole === "admin") {
       badge.textContent = viewingTeam === adminPosTeam ? `ADMIN • EDIT AKTIF (${adminPosTeam})` : `ADMIN • PANTAU SAJA (Edit di ${adminPosTeam})`;
       if (adminCtrl) adminCtrl.style.display = "flex";
@@ -728,6 +1170,13 @@ function refreshTeamHeaderUI() {
     if (demoInfo) demoInfo.style.display = "none";
     applyDemoRapikanLockUI(false);
   }
+  try {
+    runMonthlyTueSatCleanupAndNotice();
+    if (currentRole !== "demo") {
+      populateRecapPlayerControls();
+      tampilkanTabelRecapPlayer();
+    }
+  } catch (e) {}
 }
 
 function applyDemoRapikanLockUI(isExhausted) {
@@ -762,8 +1211,18 @@ function bindDemoAdvancedSettingsLock() {
   advSettingIds.forEach(id => {
     const inp = $(id);
     if (!inp) return;
+    inp.addEventListener("pointerdown", () => {
+      if (currentRole === "demo") {
+        inp.dataset.prevVal = inp.value || defaultValues[id] || "";
+        return alert(POPUP_ADV_LOCK);
+      }
+      if (inp.value !== "") inp.dataset.prevVal = inp.value;
+      inp.value = "";
+    });
     inp.addEventListener("focus", () => {
-      inp.dataset.prevVal = inp.value;
+      if (currentRole === "demo") return;
+      if (inp.value !== "") inp.dataset.prevVal = inp.value;
+      inp.value = "";
     });
     inp.addEventListener("input", () => {
       if (currentRole === "demo") {
@@ -771,9 +1230,13 @@ function bindDemoAdvancedSettingsLock() {
         alert(POPUP_ADV_LOCK);
       }
     });
-    inp.addEventListener("change", () => {
+    inp.addEventListener("blur", () => {
       if (currentRole === "demo") {
         inp.value = inp.dataset.prevVal ?? defaultValues[id];
+        return;
+      }
+      if (inp.value.trim() === "") {
+        inp.value = inp.dataset.prevVal ?? defaultValues[id] ?? "";
       }
     });
   });
@@ -784,8 +1247,15 @@ function updateLineNums() {
   $("line_nums").textContent = Array.from({ length: count }, (_, i) => i + 1).join("\n");
 }
 function syncScroll() { $("line_nums").scrollTop = $("in_txt").scrollTop; }
+const UMUM_CUST_NAME = "Umum (Default)";
+let activePasaranState = "";
+let lastCalcTotals = null;
+let recapCurrentPage = 1;
+let recapVisibleRange = null;
+
 function saveCurrentDraft() {
   const nama = $("sel_cust").value; if (!nama) return;
+  if (nama === UMUM_CUST_NAME) return;
   if (currentRole !== "demo" && !canModifyCurrentTeam()) return;
   const dr = getDrafts(); dr[nama] = $("in_txt").value; setDrafts(dr);
 }
@@ -820,14 +1290,38 @@ function toggleTheme() {
 }
 
 function updatePasaranStyle() {
+  const box = $("box_pasaran");
   const sel = $("sel_pasaran");
+  const sub = $("lbl_pasaran_sub");
   if (!sel) return;
-  sel.classList.remove("pasaran-default", "pasaran-sgp", "pasaran-hk", "pasaran-sdy");
+  const target = box || sel;
+  target.classList.remove("pasaran-default", "pasaran-sgp", "pasaran-hk", "pasaran-sdy");
   const val = sel.value;
-  if (val === "SGP") sel.classList.add("pasaran-sgp");
-  else if (val === "HK") sel.classList.add("pasaran-hk");
-  else if (val === "SDY") sel.classList.add("pasaran-sdy");
-  else sel.classList.add("pasaran-default");
+  if (val === "SGP") target.classList.add("pasaran-sgp");
+  else if (val === "HK") target.classList.add("pasaran-hk");
+  else if (val === "SDY") target.classList.add("pasaran-sdy");
+  else target.classList.add("pasaran-default");
+  if (sub) sub.textContent = "Pasaran";
+}
+
+function onPasaranChange() {
+  const sel = $("sel_pasaran");
+  const prevPasaran = activePasaranState || (sel ? sel.value : "");
+  const nextVal = sel ? sel.value : "";
+  if (currentRole === "user" && nextVal && nextVal !== prevPasaran) {
+    const curCust = $("sel_cust") ? $("sel_cust").value : "";
+    const curTxt = $("in_txt") ? $("in_txt").value.trim() : "";
+    const dr = getDrafts();
+    const otherWithText = Object.keys(dr).find(k => k !== UMUM_CUST_NAME && k !== curCust && String(dr[k] || "").trim() !== "");
+    const selfOtherWithText = (!otherWithText && curCust !== UMUM_CUST_NAME && curTxt && prevPasaran && prevPasaran !== nextVal) ? curCust : "";
+    const offendingCust = otherWithText || selfOtherWithText;
+    if (offendingCust) {
+      const labelPas = prevPasaran || nextVal;
+      alert(`Harap perhatikan ini ${labelPas} Data Customer ${offendingCust} belum di hapus sebelumnya !`);
+    }
+  }
+  activePasaranState = nextVal;
+  updatePasaranStyle();
 }
 
 window.addEventListener("DOMContentLoaded", () => {
@@ -844,8 +1338,10 @@ window.addEventListener("DOMContentLoaded", () => {
   } catch (e) {}
   try { adminPosTeam = getAdminPos(); } catch (e) {}
   try { populateTeamSelects(); } catch (e) {}
+  try { syncNewUserTeamRequirement(); } catch (e) {}
   try { populateDemoLoginDropdown(); } catch (e) {}
   try { bindDemoAdvancedSettingsLock(); } catch (e) {}
+  try { runMonthlyTueSatCleanupAndNotice(); populateRecapPlayerControls(); tampilkanTabelRecapPlayer(); } catch (e) {}
   try { updateLineNums(); } catch (e) {}
   try { tryAutoLogin(); } catch (e) {}
 });
@@ -893,6 +1389,7 @@ function cekLogin(isAuto) {
   if (uidLower === ADMIN_UID.toLowerCase() && pwd === ADMIN_PWD) {
     currentRole = "admin";
     currentUserId = ADMIN_UID;
+    sessionAdminPwd = pwd;
     adminPosTeam = getAdminPos();
     currentUserTeam = adminPosTeam;
     viewingTeam = adminPosTeam;
@@ -903,10 +1400,16 @@ function cekLogin(isAuto) {
     $("lbl_user").textContent = `${ADMIN_UID} (Admin • ${adminPosTeam})`;
     $("admin_user_box").style.display = "block";
     populateTeamSelects();
+    populateAuditLogTeamFilter();
     populateDemoLoginDropdown();
     renderUserTable();
     refreshTeamHeaderUI();
     muatDaftarCustomer();
+    pullRemoteRecapAndSettings(viewingTeam).then(() => {
+      muatDaftarCustomer();
+      tampilkanTabelRecapPlayer();
+    });
+    muatAuditLogAdmin();
     $("in_pwd").value = "";
     return;
   }
@@ -1013,8 +1516,12 @@ function pilihCustomer() {
       $(id).dataset.prevVal = p[id];
     }
   });
-  const dr = getDrafts();
-  $("in_txt").value = dr[nama] || "";
+  if (nama === UMUM_CUST_NAME) {
+    $("in_txt").value = "";
+  } else {
+    const dr = getDrafts();
+    $("in_txt").value = dr[nama] || "";
+  }
   updateLineNums();
   $("box_res").style.display = "none";
   $("err_box").style.display = "none";
@@ -1023,11 +1530,17 @@ function pilihCustomer() {
 function simpanCustomer() {
   if (!canModifyCurrentTeam()) return;
   const n = $("sel_cust").value, d = getCustomers();
-  d[n] = formVals();
+  const prevVals = d[n] ? Object.assign({}, d[n]) : null;
+  const nextVals = formVals();
+  d[n] = nextVals;
   setCustomers(d);
   saveCurrentDraft();
+  catatAuditLog("EDIT_DISKON", n, prevVals, nextVals);
+  syncCustomerSettingsToSupabase(getActiveRecapTeam(), n, nextVals);
   alert("Pengaturan " + n + " tersimpan!");
 }
+
+const MAX_CUST_LEN = 12;
 
 function baruCustomer() {
   if (!canModifyCurrentTeam()) return;
@@ -1035,8 +1548,10 @@ function baruCustomer() {
   if (currentRole === "demo" && Object.keys(d).length >= DEMO_MAX_CUST) {
     return alert("Akun demo maksimal hanya boleh memiliki 2 nama customer!");
   }
-  const n = (prompt("Nama Customer baru:") || "").trim(); if (!n) return;
-  if (d[n] !== undefined) return alert("Nama customer sudah ada!");
+  const n = (prompt("Nama Customer baru (maks. 12 karakter):") || "").trim(); if (!n) return;
+  if (n.length > MAX_CUST_LEN) return alert(`Nama customer maksimal ${MAX_CUST_LEN} karakter!`);
+  const exists = Object.keys(d).some(k => k.trim().toLowerCase() === n.toLowerCase());
+  if (exists) return alert("Nama customer sudah ada!");
   d[n] = formVals();
   setCustomers(d);
   muatDaftarCustomer(n);
@@ -1135,6 +1650,16 @@ function hitung() {
   const t0 = performance.now(), res = $("in_res").value.trim(), raw = $("in_txt").value.trim();
   if (res.length !== 4 || isNaN(res)) return alert("Result wajib 4 digit angka!");
   if (!raw) return alert("Isi pasangan angka terlebih dahulu!");
+  const hasClkCode = /(?:^|[\s|;,])(?:CLK|CB)(?=\s|\d|$)/i.test(raw);
+  const hasClrtCode = /(?:^|[\s|;,])\*?(?:CLRT|CLURIT|CL)(?=\s|\d|$)/i.test(raw);
+  const hasTrhnCode = /(?:\bTRHN\b|\bTRH\b|(?:\b(?:KPL|EKR|EKOR)\s+(?:[A-Z]+|\d{5})\b)|\b(?:PINGGIR|TENGAH|GENAP|GANJIL|BESAR|KECIL)\s+(?:PINGGIR|TENGAH|GENAP|GANJIL|BESAR|KECIL)\b)/i.test(raw);
+  const missingReq = [];
+  if (hasClkCode && (!$("dcb").value.trim() || !$("hcb").value.trim())) missingReq.push("CLK (Diskon & Hadiah)");
+  if (hasClrtCode && (!$("dcg").value.trim() || !$("hcg").value.trim())) missingReq.push("CLRT (Diskon & Hadiah)");
+  if (hasTrhnCode && (!$("d50").value.trim() || !$("h50").value.trim())) missingReq.push("TRHN (Kei/Diskon & Hadiah)");
+  if (missingReq.length) {
+    return alert("Wajib diisi terlebih dahulu sebelum hitung:\n- " + missingReq.join("\n- "));
+  }
   $("err_box").style.display = "none"; $("err_box").innerHTML = "";
 
   if (currentRole === "demo") {
@@ -1290,6 +1815,16 @@ function hitung() {
     });
   });
 
+  const activeMenus = getEffectiveTeamMenus();
+  const disabledUsed = [];
+  EXTRA_MENU_DEFS.forEach(def => {
+    if (activeMenus[def.key] === false && bets.some(b => def.betTypes.includes(b.j))) {
+      disabledUsed.push(def.label);
+    }
+  });
+  if (disabledUsed.length) {
+    return alert("Menu berikut belum aktif di tim ini (hubungi Admin):\n- " + disabledUsed.join("\n- "));
+  }
   if (warnings.length) { $("err_box").innerHTML = "⚠️ <b>Perhatian:</b><br>" + warnings.join("<br>"); $("err_box").style.display = "block"; }
 
   const g = i => parseFloat($(i).value) || 0;
@@ -1395,12 +1930,361 @@ function hitung() {
     `<tr><td align="center"><b>PLAYER</b></td><td colspan="2" align="center">${fmt(totHadiah)} - ${fmt(totBayar)}</td><td align="right" class="${dP >= 0 ? "win" : "lose"}">${sP2}${fmt(dP)}</td><td align="center"><b>${dP >= 0 ? "WIN" : "LOSE"}</b></td></tr>` +
     `<tr><td align="center"><b>BANDAR</b></td><td colspan="2" align="center">${fmt(totBayar)} - ${fmt(totHadiah)}</td><td align="right" class="${dB >= 0 ? "win" : "lose"}">${sB2}${fmt(dB)}</td><td align="center"><b>${dB >= 0 ? "WIN" : "LOSE"}</b></td></tr>`;
 
+  lastCalcTotals = {
+    customer: $("sel_cust").value,
+    pasaran: $("sel_pasaran").value || "-",
+    res: res,
+    playerTotal: dP,
+    bandarTotal: dB
+  };
+
   $("tb_gabung").innerHTML = htmlGabung;
   $("jml").innerText = bets.length;
   $("tb_res").innerHTML = allLines;
   $("box_res").style.display = "block";
   $("t_proc").innerHTML = `Proses ${((performance.now() - t0) / 1000).toFixed(4)} detik`;
+
+  if (currentRole === "user" && $("sel_cust").value === UMUM_CUST_NAME) {
+    alert("Nama player belum di pilih !");
+  }
 }
+
+const RECAP_STORAGE_KEY = "kalkulator_oioi_recap_player_v1";
+const BULAN_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+
+function getWibNowParts() {
+  const now = new Date();
+  const wibMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (7 * 3600000);
+  const w = new Date(wibMs);
+  const year = w.getUTCFullYear();
+  const monthIdx = w.getUTCMonth(); // 0..11
+  const day = w.getUTCDate(); // 1..31
+  const weekday = w.getUTCDay(); // 0=Sun..2=Tue..6=Sat
+  const daysInMonth = new Date(Date.UTC(year, monthIdx + 1, 0)).getUTCDate();
+  return { year, monthIdx, day, weekday, daysInMonth, wibDateObj: w };
+}
+
+function getRecapStore() {
+  const v = safeJson(localStorage.getItem(RECAP_STORAGE_KEY), {});
+  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
+}
+function setRecapStore(d) {
+  localStorage.setItem(RECAP_STORAGE_KEY, JSON.stringify(d));
+}
+
+// Hapus otomatis data yang sudah > 1 bulan pada hari Selasa (2) atau Sabtu (6) WIB
+function runMonthlyTueSatCleanupAndNotice() {
+  const wib = getWibNowParts();
+  const store = getRecapStore();
+  const oneMonthMs = 30 * 24 * 3600 * 1000;
+  const nowMs = wib.wibDateObj.getTime();
+  let changed = false;
+
+  if (wib.weekday === 2 || wib.weekday === 6) {
+    Object.keys(store).forEach(teamKey => {
+      const tObj = store[teamKey];
+      if (!tObj || !tObj.entries) return;
+      Object.keys(tObj.entries).forEach(entryKey => {
+        const rec = tObj.entries[entryKey];
+        const ts = rec && rec.savedAt ? rec.savedAt : 0;
+        if (ts && (nowMs - ts) >= oneMonthMs) {
+          delete tObj.entries[entryKey];
+          changed = true;
+        }
+      });
+    });
+  }
+  if (changed) setRecapStore(store);
+
+  // Hitung jarak ke hari Selasa (2) atau Sabtu (6) terdekat
+  let daysUntil = 7;
+  for (let offset = 1; offset <= 7; offset++) {
+    const wd = (wib.weekday + offset) % 7;
+    if (wd === 2 || wd === 6) {
+      daysUntil = offset;
+      break;
+    }
+  }
+  const warnEl = $("recap_3d_notice");
+  if (warnEl) {
+    warnEl.style.display = (currentRole !== "demo" && daysUntil === 3) ? "block" : "none";
+  }
+}
+
+function getActiveRecapTeam() {
+  return viewingTeam || currentUserTeam || "Team A";
+}
+
+function getTeamPlayerNames() {
+  const custMap = getCustomers();
+  return Object.keys(custMap).filter(n => n && n !== UMUM_CUST_NAME);
+}
+
+function populateRecapPlayerControls() {
+  const wib = getWibNowParts();
+  const bulanEl = $("recap_bulan_wib");
+  if (bulanEl) {
+    bulanEl.value = `${BULAN_ID[wib.monthIdx]} ${wib.year}`;
+  }
+
+  const playerSel = $("recap_sel_player");
+  if (playerSel) {
+    const prev = playerSel.value;
+    const names = getTeamPlayerNames();
+    playerSel.innerHTML = '<option value="">-- Pilih nama Player --</option>' +
+      names.map(n => `<option value="${n}">${n}</option>`).join("");
+    if (names.includes(prev)) playerSel.value = prev;
+    else if (names.length) playerSel.value = names[0];
+  }
+
+  const startSel = $("recap_tgl_start");
+  const endSel = $("recap_tgl_end");
+  if (startSel && endSel) {
+    const prevS = parseInt(startSel.value, 10) || 1;
+    const prevE = parseInt(endSel.value, 10) || wib.daysInMonth;
+    const opts = Array.from({ length: wib.daysInMonth }, (_, i) => i + 1)
+      .map(d => `<option value="${d}">${d}</option>`).join("");
+    startSel.innerHTML = opts;
+    endSel.innerHTML = opts;
+    startSel.value = String(Math.min(prevS, wib.daysInMonth));
+    endSel.value = String(Math.min(Math.max(prevE, parseInt(startSel.value, 10)), wib.daysInMonth));
+  }
+}
+
+function ensureTeamRecapBucket(teamName) {
+  const store = getRecapStore();
+  if (!store[teamName]) {
+    store[teamName] = { entries: {}, rekenings: {} };
+  }
+  if (!store[teamName].entries) store[teamName].entries = {};
+  if (!store[teamName].rekenings) store[teamName].rekenings = {};
+  return store[teamName];
+}
+
+function salinTotalKeRekapPlayer() {
+  if (currentRole === "demo") return alert("Hubungi pemilik !");
+  if (!canModifyCurrentTeam()) return;
+  if (!lastCalcTotals) return alert("Lakukan perhitungan terlebih dahulu sebelum menyalin ke Rekap Player!");
+
+  const custName = lastCalcTotals.customer;
+  if (!custName || custName === UMUM_CUST_NAME) {
+    return alert("Nama player belum di pilih !");
+  }
+
+  const wib = getWibNowParts();
+  const ymKey = `${wib.year}-${String(wib.monthIdx + 1).padStart(2, "0")}`;
+  const startDay = parseInt(($("recap_tgl_start") && $("recap_tgl_start").value) || wib.day, 10) || wib.day;
+  const dateStr = `${String(startDay).padStart(2, "0")}/${String(wib.monthIdx + 1).padStart(2, "0")}/${wib.year}`;
+  const entryKey = `${custName}__${ymKey}__${startDay}`;
+
+  const team = getActiveRecapTeam();
+  const store = getRecapStore();
+  const bucket = store[team] || { entries: {}, rekenings: {} };
+  const prevRec = bucket.entries[entryKey] ? Object.assign({}, bucket.entries[entryKey]) : null;
+  const nextRec = {
+    player: custName,
+    dateLabel: dateStr,
+    playerTotal: String(lastCalcTotals.playerTotal),
+    bandarTotal: String(lastCalcTotals.bandarTotal),
+    savedAt: wib.wibDateObj.getTime()
+  };
+  bucket.entries[entryKey] = nextRec;
+  store[team] = bucket;
+  setRecapStore(store);
+  catatAuditLog("COPY_RECAP", `${custName} (${dateStr})`, prevRec, nextRec);
+  syncRecapEntryToSupabase(team, ymKey, startDay, nextRec);
+
+  const playerSel = $("recap_sel_player");
+  if (playerSel && [...playerSel.options].some(o => o.value === custName)) {
+    playerSel.value = custName;
+  }
+  tampilkanTabelRecapPlayer();
+  alert(`Total hasil ${custName} (${dateStr}) berhasil disalin ke Rekap Player!`);
+}
+window.salinTotalKeRekapPlayer = salinTotalKeRekapPlayer;
+
+function onClickSummaryRecapPlayer(ev) {
+  if (currentRole === "demo") {
+    ev.preventDefault();
+    alert("Hubungi pemilik !");
+    return;
+  }
+  runMonthlyTueSatCleanupAndNotice();
+  populateRecapPlayerControls();
+  tampilkanTabelRecapPlayer();
+}
+window.onClickSummaryRecapPlayer = onClickSummaryRecapPlayer;
+
+function onRecapFilterChanged() {
+  recapCurrentPage = 1;
+  muatRekapRekeningBox();
+  tampilkanTabelRecapPlayer();
+}
+window.onRecapFilterChanged = onRecapFilterChanged;
+
+function muatRekapRekeningBox() {
+  const inp = $("recap_rek_input");
+  if (!inp) return;
+  const player = ($("recap_sel_player") && $("recap_sel_player").value) || "";
+  if (!player) {
+    inp.value = "";
+    return;
+  }
+  const team = getActiveRecapTeam();
+  const bucket = getRecapStore()[team] || { rekenings: {} };
+  inp.value = (bucket.rekenings && bucket.rekenings[player]) || "";
+}
+
+function simpanRekapRekening() {
+  if (currentRole === "demo") return;
+  if (!canModifyCurrentTeam()) return;
+  const player = ($("recap_sel_player") && $("recap_sel_player").value) || "";
+  const inp = $("recap_rek_input");
+  if (!player || !inp) return;
+  const team = getActiveRecapTeam();
+  const store = getRecapStore();
+  if (!store[team]) store[team] = { entries: {}, rekenings: {} };
+  if (!store[team].rekenings) store[team].rekenings = {};
+  const prevRek = store[team].rekenings[player] ?? "";
+  store[team].rekenings[player] = inp.value;
+  setRecapStore(store);
+  catatAuditLog("EDIT_REKENING", player, prevRek, inp.value);
+}
+window.simpanRekapRekening = simpanRekapRekening;
+
+function parseRecapNum(valStr) {
+  const cleaned = String(valStr ?? "").replace(/[^0-9.-]/g, "");
+  const n = parseFloat(cleaned);
+  return isNaN(n) ? 0 : n;
+}
+
+function onRecapCellEdit(player, ymKey, dayNum, field, el) {
+  if (currentRole === "demo") return alert("Hubungi pemilik !");
+  if (!canModifyCurrentTeam()) return;
+  const wib = getWibNowParts();
+  const dateStr = `${String(dayNum).padStart(2, "0")}/${String(wib.monthIdx + 1).padStart(2, "0")}/${wib.year}`;
+  const entryKey = `${player}__${ymKey}__${dayNum}`;
+  const team = getActiveRecapTeam();
+  const store = getRecapStore();
+  if (!store[team]) store[team] = { entries: {}, rekenings: {} };
+  if (!store[team].entries) store[team].entries = {};
+  const existing = store[team].entries[entryKey] || {
+    player: player,
+    dateLabel: dateStr,
+    playerTotal: "",
+    bandarTotal: "",
+    savedAt: wib.wibDateObj.getTime()
+  };
+  const oldFieldVal = existing[field];
+  existing[field] = el.value;
+  existing.savedAt = wib.wibDateObj.getTime();
+  store[team].entries[entryKey] = existing;
+  setRecapStore(store);
+  catatAuditLog("EDIT_RECAP", `${player} (${dateStr} • ${field})`, oldFieldVal, el.value);
+  syncRecapEntryToSupabase(team, ymKey, dayNum, existing);
+  updateRecapFooterTotalsOnly();
+}
+window.onRecapCellEdit = onRecapCellEdit;
+
+function updateRecapFooterTotalsOnly() {
+  const tb = $("tb_recap_player");
+  if (!tb) return;
+  let sumP = 0, sumB = 0;
+  tb.querySelectorAll("input[data-recap-field='playerTotal']").forEach(i => { sumP += parseRecapNum(i.value); });
+  tb.querySelectorAll("input[data-recap-field='bandarTotal']").forEach(i => { sumB += parseRecapNum(i.value); });
+  const fp = $("recap_sum_player");
+  const fb = $("recap_sum_bandar");
+  if (fp) fp.textContent = fmt(sumP);
+  if (fb) fb.textContent = fmt(sumB);
+}
+
+function tampilkanTabelRecapPlayer(pageOverride) {
+  if (currentRole === "demo") return alert("Hubungi pemilik !");
+  runMonthlyTueSatCleanupAndNotice();
+  const wib = getWibNowParts();
+  const ymKey = `${wib.year}-${String(wib.monthIdx + 1).padStart(2, "0")}`;
+  const names = getTeamPlayerNames();
+  const playerSel = $("recap_sel_player");
+  const selectedPlayer = (playerSel && playerSel.value) || names[0] || "";
+  if (playerSel && selectedPlayer) playerSel.value = selectedPlayer;
+
+  const sRaw = parseInt(($("recap_tgl_start") && $("recap_tgl_start").value) || "1", 10);
+  const eRaw = parseInt(($("recap_tgl_end") && $("recap_tgl_end").value) || String(wib.daysInMonth), 10);
+  const startDay = Math.max(1, Math.min(sRaw, wib.daysInMonth));
+  const endDay = Math.max(startDay, Math.min(eRaw, wib.daysInMonth));
+
+  const allDays = [];
+  for (let d = startDay; d <= endDay; d++) allDays.push(d);
+
+  const pageSize = 7;
+  const totalPages = Math.max(1, Math.ceil(allDays.length / pageSize));
+  if (typeof pageOverride === "number") recapCurrentPage = pageOverride;
+  if (recapCurrentPage < 1) recapCurrentPage = 1;
+  if (recapCurrentPage > totalPages) recapCurrentPage = totalPages;
+
+  const sliceStart = (recapCurrentPage - 1) * pageSize;
+  const visibleDays = allDays.slice(sliceStart, sliceStart + pageSize);
+
+  const team = getActiveRecapTeam();
+  const bucket = getRecapStore()[team] || { entries: {}, rekenings: {} };
+  const entries = bucket.entries || {};
+
+  let totalPlayerRange = 0;
+  let totalBandarRange = 0;
+  allDays.forEach(d => {
+    const rec = entries[`${selectedPlayer}__${ymKey}__${d}`];
+    if (rec) {
+      totalPlayerRange += parseRecapNum(rec.playerTotal);
+      totalBandarRange += parseRecapNum(rec.bandarTotal);
+    }
+  });
+
+  const tb = $("tb_recap_player");
+  if (!tb) return;
+  if (!selectedPlayer) {
+    tb.innerHTML = '<tr><td colspan="4">Belum ada player di tim ini. Tambah customer baru terlebih dahulu.</td></tr>';
+    if ($("recap_pager")) $("recap_pager").innerHTML = "";
+    return;
+  }
+
+  let rowsHtml = visibleDays.map(d => {
+    const rec = entries[`${selectedPlayer}__${ymKey}__${d}`] || {};
+    const pVal = rec.playerTotal ?? "";
+    const bVal = rec.bandarTotal ?? "";
+    const tglFmt = `${String(d).padStart(2, "0")}/${String(wib.monthIdx + 1).padStart(2, "0")}/${wib.year}`;
+    return `<tr>
+      <td><b>${selectedPlayer}</b></td>
+      <td>${tglFmt}</td>
+      <td><input type="text" class="recap-cell-inp" data-recap-field="playerTotal" value="${pVal}" placeholder="-" onchange="onRecapCellEdit('${selectedPlayer}','${ymKey}',${d},'playerTotal',this)"></td>
+      <td><input type="text" class="recap-cell-inp" data-recap-field="bandarTotal" value="${bVal}" placeholder="-" onchange="onRecapCellEdit('${selectedPlayer}','${ymKey}',${d},'bandarTotal',this)"></td>
+    </tr>`;
+  }).join("");
+
+  rowsHtml += `<tr style="background:var(--bg-muted);font-weight:bold">
+    <td colspan="2" align="right">Total Player (${startDay}/${wib.monthIdx + 1} - ${endDay}/${wib.monthIdx + 1})</td>
+    <td colspan="2" align="right" id="recap_sum_player">${fmt(totalPlayerRange)}</td>
+  </tr>
+  <tr style="background:var(--bg-muted);font-weight:bold">
+    <td colspan="2" align="right">Total Bandar (${startDay}/${wib.monthIdx + 1} - ${endDay}/${wib.monthIdx + 1})</td>
+    <td colspan="2" align="right" id="recap_sum_bandar">${fmt(totalBandarRange)}</td>
+  </tr>`;
+
+  tb.innerHTML = rowsHtml;
+
+  const pager = $("recap_pager");
+  if (pager) {
+    if (totalPages > 1) {
+      pager.innerHTML = Array.from({ length: totalPages }, (_, idx) => {
+        const pNum = idx + 1;
+        return `<button type="button" class="recap-page-btn ${pNum === recapCurrentPage ? "active" : ""}" onclick="tampilkanTabelRecapPlayer(${pNum})">${pNum}</button>`;
+      }).join("");
+    } else {
+      pager.innerHTML = "";
+    }
+  }
+  muatRekapRekeningBox();
+}
+window.tampilkanTabelRecapPlayer = tampilkanTabelRecapPlayer;
 
 let cleanUndoStack = [];
 function updateCleanUndoBtn() {
