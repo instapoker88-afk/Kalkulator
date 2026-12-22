@@ -35,6 +35,44 @@
       margin: 0 auto;
     }
 
+    .login-screen {
+      max-width: 420px;
+      margin: 48px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .login-screen h1 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .login-screen p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .login-screen.hidden {
+      display: none;
+    }
+
+    .app-workspace {
+      display: none;
+    }
+
+    .app-workspace.active {
+      display: block;
+    }
+
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -251,97 +289,103 @@
 </head>
 <body>
   <div class="container">
-    <!-- Topbar & Login Lintas Perangkat -->
-    <div class="topbar">
-      <div class="brand">
-        <h1>Kalkulator OiOi (Kalkulator DVN)</h1>
-        <small id="syncStatus">Sinkronisasi akun: siap</small>
-      </div>
-
-      <div class="auth-box" id="loginPanel">
-        <input type="text" id="loginUsername" placeholder="Username / Akun" style="width:140px;" />
-        <input type="password" id="loginPassword" placeholder="Password / Kode" style="width:130px;" />
+    <!-- HALAMAN DEPAN (SEBELUM LOGIN) -->
+    <div class="login-screen" id="loginScreen">
+      <h1>Kalkulator OiOi (Kalkulator DVN)</h1>
+      <p>Silakan login untuk masuk ke halaman kalkulator.</p>
+      <div class="form-group">
+        <input type="text" id="loginUsername" placeholder="Username / Akun" />
+        <input type="password" id="loginPassword" placeholder="Password / Kode" />
         <button class="primary" id="btnLogin">Login</button>
-        <button id="btnDemoMode">Mode Demo</button>
-      </div>
-
-      <div class="auth-box" id="sessionPanel" style="display:none;">
-        <span class="badge" id="roleBadge">DEMO</span>
-        <span id="activeUserLabel" style="font-size:0.86rem; font-weight:600;"></span>
-        <button class="danger" id="btnLogout">Logout</button>
+        <button id="btnDemoMode">Masuk Mode Demo</button>
       </div>
     </div>
 
-    <!-- Input Taruhan dengan Nomor Baris -->
-    <div class="card">
-      <div class="editor-wrap">
-        <div class="line-numbers" id="lineNumbers">1</div>
-        <textarea
-          id="rawInput"
-          class="code-input"
-          placeholder="Tempel catatan angka / taruhan di sini..."
-          spellcheck="false"
-        ></textarea>
-      </div>
-
-      <div class="toolbar">
-        <button class="warn" id="btnRapikan">Rapikan</button>
-        <button id="btnSalinHasil">Salin Teks</button>
-        <button class="danger" id="btnHapusInput">Hapus</button>
-        <span id="demoQuotaLabel" style="font-size:0.8rem; color:var(--muted);"></span>
-      </div>
-
-      <!-- Baris Simpan + Pilih Customer (tepat di atas Ekspor) -->
-      <div class="action-stack">
-        <div class="save-customer-row">
-          <button class="success" id="btnSimpan">Simpan</button>
-          <label for="customerSelect">Customer:</label>
-          <select id="customerSelect">
-            <option value="Tonny">Tonny</option>
-            <option value="Sukawati">Sukawati</option>
-            <option value="Henly">Henly</option>
-          </select>
-          <span id="realtimeTargetLabel" style="font-size:0.8rem; color:var(--accent-2); font-weight:600;"></span>
+    <!-- HALAMAN SETELAH LOGIN -->
+    <div class="app-workspace" id="appWorkspace">
+      <div class="topbar">
+        <div class="brand">
+          <h1>Kalkulator OiOi (Kalkulator DVN)</h1>
+          <small id="syncStatus">Sinkronisasi akun: siap</small>
         </div>
 
-        <button class="primary" id="btnEkspor">Ekspor</button>
-      </div>
-
-      <!-- Result Input -->
-      <div class="result-row">
-        <label for="resultInput" style="font-size:0.86rem; color:var(--muted);">
-          Result (klik untuk otomatis kosong):
-        </label>
-        <input
-          type="text"
-          id="resultInput"
-          value="8899"
-          maxlength="4"
-          style="width:120px; text-align:center; font-weight:700; letter-spacing:1px;"
-        />
-      </div>
-
-      <!-- Ringkasan Realtime -->
-      <div class="summary-grid">
-        <div class="stat">
-          <div class="k">Customer Terpilih</div>
-          <div class="v" id="statCustomer">Tonny</div>
-        </div>
-        <div class="stat">
-          <div class="k">Total Baris</div>
-          <div class="v" id="statLines">0</div>
-        </div>
-        <div class="stat">
-          <div class="k">Estimasi Nominal (Realtime)</div>
-          <div class="v" id="statTotal">0</div>
-        </div>
-        <div class="stat">
-          <div class="k">Status Result</div>
-          <div class="v" id="statResult">8899</div>
+        <div class="auth-box" id="sessionPanel">
+          <span class="badge" id="roleBadge">AKUN</span>
+          <span id="activeUserLabel" style="font-size:0.86rem; font-weight:600;"></span>
+          <button class="danger" id="btnLogout">Logout</button>
         </div>
       </div>
 
-      <div class="status-msg" id="statusMessage"></div>
+      <div class="card">
+        <div class="editor-wrap">
+          <div class="line-numbers" id="lineNumbers">1</div>
+          <textarea
+            id="rawInput"
+            class="code-input"
+            placeholder="Tempel catatan angka / taruhan di sini..."
+            spellcheck="false"
+          ></textarea>
+        </div>
+
+        <div class="toolbar">
+          <button class="warn" id="btnRapikan">Rapikan</button>
+          <button id="btnSalinHasil">Salin Teks</button>
+          <button class="danger" id="btnHapusInput">Hapus</button>
+          <span id="demoQuotaLabel" style="font-size:0.8rem; color:var(--muted);"></span>
+        </div>
+
+        <!-- Baris Simpan + Pilih Customer (tepat di atas Ekspor) -->
+        <div class="action-stack">
+          <div class="save-customer-row">
+            <button class="success" id="btnSimpan">Simpan</button>
+            <label for="customerSelect">Customer:</label>
+            <select id="customerSelect">
+              <option value="Tonny">Tonny</option>
+              <option value="Sukawati">Sukawati</option>
+              <option value="Henly">Henly</option>
+            </select>
+            <span id="realtimeTargetLabel" style="font-size:0.8rem; color:var(--accent-2); font-weight:600;"></span>
+          </div>
+
+          <button class="primary" id="btnEkspor">Ekspor</button>
+        </div>
+
+        <!-- Result Input -->
+        <div class="result-row">
+          <label for="resultInput" style="font-size:0.86rem; color:var(--muted);">
+            Result (klik untuk otomatis kosong):
+          </label>
+          <input
+            type="text"
+            id="resultInput"
+            value="8899"
+            maxlength="4"
+            style="width:120px; text-align:center; font-weight:700; letter-spacing:1px;"
+          />
+        </div>
+
+        <!-- Ringkasan Realtime -->
+        <div class="summary-grid">
+          <div class="stat">
+            <div class="k">Customer Terpilih</div>
+            <div class="v" id="statCustomer">Tonny</div>
+          </div>
+          <div class="stat">
+            <div class="k">Total Baris</div>
+            <div class="v" id="statLines">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">Estimasi Nominal (Realtime)</div>
+            <div class="v" id="statTotal">0</div>
+          </div>
+          <div class="stat">
+            <div class="k">Status Result</div>
+            <div class="v" id="statResult">8899</div>
+          </div>
+        </div>
+
+        <div class="status-msg" id="statusMessage"></div>
+      </div>
     </div>
   </div>
 
@@ -357,9 +401,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. KONFIGURASI SUPABASE & STATE APLIKASI
-    // =========================================================================
     const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
     const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
     const supabaseClient =
@@ -373,7 +414,6 @@
     const DEMO_RAPIKAN_LIMIT = 3;
     const DEMO_LIMIT_MESSAGE = "batas penggunaan fitur ini telah habis, silahkan hubungi pemilik :)";
 
-    // Akun fallback lokal jika Supabase belum dikonfigurasi / sedang offline
     const LOCAL_FALLBACK_USERS = [
       { username: "admin", password: "123", role: "admin", active: true },
       { username: "member1", password: "123", role: "member", active: true },
@@ -382,7 +422,7 @@
 
     let appState = {
       session: {
-        username: "demo",
+        username: "",
         role: "demo",
         loggedIn: false
       },
@@ -394,10 +434,9 @@
       }
     };
 
-    // Referensi elemen UI
     const el = {
-      loginPanel: document.getElementById("loginPanel"),
-      sessionPanel: document.getElementById("sessionPanel"),
+      loginScreen: document.getElementById("loginScreen"),
+      appWorkspace: document.getElementById("appWorkspace"),
       loginUsername: document.getElementById("loginUsername"),
       loginPassword: document.getElementById("loginPassword"),
       btnLogin: document.getElementById("btnLogin"),
@@ -446,15 +485,33 @@
       el.popupModal.classList.remove("show");
     });
 
-    // =========================================================================
-    // 2. LOGIN LINTAS PERANGKAT VIA SUPABASE (TABEL app_users)
-    // =========================================================================
     function saveSessionLocal(sessionObj) {
       appState.session = sessionObj;
       try {
         localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(sessionObj));
       } catch (_) {}
       renderAuthUI();
+    }
+
+    function renderAuthUI() {
+      const hasSession = Boolean(appState.session && appState.session.username && appState.session.loggedIn);
+      const role = String((appState.session && appState.session.role) || "demo").toLowerCase();
+
+      if (hasSession) {
+        el.loginScreen.classList.add("hidden");
+        el.appWorkspace.classList.add("active");
+        el.activeUserLabel.textContent = `${appState.session.username} (${role})`;
+        el.roleBadge.textContent = role.toUpperCase();
+        el.roleBadge.className = role === "demo" ? "badge demo" : "badge member";
+        if (role === "demo") {
+          updateDemoQuotaLabel();
+        } else {
+          el.demoQuotaLabel.textContent = "";
+        }
+      } else {
+        el.loginScreen.classList.remove("hidden");
+        el.appWorkspace.classList.remove("active");
+      }
     }
 
     function loadSessionLocal() {
@@ -470,24 +527,6 @@
       renderAuthUI();
     }
 
-    function renderAuthUI() {
-      const isLoggedIn = Boolean(appState.session && appState.session.loggedIn);
-      const role = (appState.session && appState.session.role) || "demo";
-
-      if (isLoggedIn && role !== "demo") {
-        el.loginPanel.style.display = "none";
-        el.sessionPanel.style.display = "flex";
-        el.activeUserLabel.textContent = `${appState.session.username} (${role})`;
-        el.roleBadge.textContent = role.toUpperCase();
-        el.roleBadge.className = "badge member";
-        el.demoQuotaLabel.textContent = "";
-      } else {
-        el.loginPanel.style.display = "flex";
-        el.sessionPanel.style.display = "none";
-        updateDemoQuotaLabel();
-      }
-    }
-
     async function authenticateUser(usernameInput, passwordInput) {
       const cleanUser = (usernameInput || "").trim().toLowerCase();
       const cleanPass = (passwordInput || "").trim();
@@ -499,7 +538,6 @@
 
       el.syncStatus.textContent = "Memeriksa akun di database...";
 
-      // Cek ke tabel app_users di Supabase agar bisa login dari device mana pun
       if (supabaseClient) {
         try {
           const { data, error } = await supabaseClient
@@ -520,7 +558,7 @@
               saveSessionLocal({
                 username: matched.username,
                 role,
-                loggedIn: role !== "demo",
+                loggedIn: true,
                 deviceSyncedAt: new Date().toISOString()
               });
               el.syncStatus.textContent = `Login berhasil (${matched.username}) - tersinkronisasi`;
@@ -539,7 +577,6 @@
         }
       }
 
-      // Fallback lokal jika Supabase belum dikonfigurasi
       const localMatch = LOCAL_FALLBACK_USERS.find(
         (u) => u.username.toLowerCase() === cleanUser && u.password === cleanPass && u.active
       );
@@ -547,7 +584,7 @@
         saveSessionLocal({
           username: localMatch.username,
           role: localMatch.role,
-          loggedIn: localMatch.role !== "demo",
+          loggedIn: true,
           deviceSyncedAt: new Date().toISOString()
         });
         el.syncStatus.textContent = "Login lokal aktif";
@@ -575,7 +612,7 @@
       saveSessionLocal({
         username: "demo",
         role: "demo",
-        loggedIn: false,
+        loggedIn: true,
         deviceSyncedAt: new Date().toISOString()
       });
       el.syncStatus.textContent = "Mode Demo aktif";
@@ -584,7 +621,7 @@
 
     el.btnLogout.addEventListener("click", () => {
       saveSessionLocal({
-        username: "demo",
+        username: "",
         role: "demo",
         loggedIn: false
       });
@@ -594,9 +631,6 @@
       setStatus("Anda telah keluar dari akun.");
     });
 
-    // =========================================================================
-    // 3. KONTROL CUSTOMER, REALTIME & RESULT AUTO-CLEAR
-    // =========================================================================
     function loadCustomersState() {
       try {
         const raw = localStorage.getItem(STORAGE_CUSTOMERS_KEY);
@@ -635,17 +669,14 @@
       recalculateRealtime();
     }
 
-    // Hitung estimasi nominal per baris secara aman tanpa menghapus angka valid
     function estimateLineNominal(line) {
       const trimmed = line.trim();
       if (!trimmed) return 0;
 
-      // Cari bagian x <nominal> di akhir baris
       const xMatch = trimmed.match(/x\s*([0-9]+(?:\.[0-9]+)*)\s*$/i);
       if (xMatch) {
         const parts = xMatch[1].split(".");
         const firstVal = Number(parts[0] || 0);
-        // Jika angka kecil (< 1000) diasumsikan kelipatan ribuan (misal x20 -> 20000), jika >= 1000 pakai langsung
         const unitAmount = firstVal > 0 && firstVal < 1000 ? firstVal * 1000 : firstVal;
         const beforeX = trimmed.slice(0, xMatch.index).trim();
         const nums = beforeX.match(/\d+/g);
@@ -653,7 +684,6 @@
         return unitAmount * Math.max(1, count);
       }
 
-      // Pola S <angka> = <nominal>
       const setMatch = trimmed.match(/\bS\s+\d+\s*=\s*(\d+(?:\.\d+)?)/i);
       if (setMatch) {
         const val = Number(setMatch[1] || 0);
@@ -678,7 +708,6 @@
 
       const resVal = (el.resultInput.value || "").trim() || "-";
 
-      // Sinkronkan langsung ke state customer terpilih secara realtime
       appState.customers[custName] = {
         ...appState.customers[custName],
         rawText: text,
@@ -717,7 +746,6 @@
 
     el.resultInput.addEventListener("input", recalculateRealtime);
 
-    // Klik result 8899 langsung mengosongkan field tanpa hapus manual
     el.resultInput.addEventListener("focus", function () {
       if (this.value === "8899") {
         this.value = "";
@@ -788,9 +816,6 @@
       }
     });
 
-    // =========================================================================
-    // 4. KUOTA DEMO FITUR MERAPIKAN ANGKA
-    // =========================================================================
     function getDemoUsageCount() {
       try {
         return Number(localStorage.getItem(STORAGE_DEMO_USAGE_KEY) || "0");
@@ -817,9 +842,6 @@
       el.demoQuotaLabel.textContent = `Sisa kuota demo Rapikan: ${remaining}/${DEMO_RAPIKAN_LIMIT}`;
     }
 
-    // =========================================================================
-    // 5. PARSER / PERAPIAN ANGKA TARUHAN (5 BUG DIPERBAIKI)
-    // =========================================================================
     function rapikanTeksTaruhan(rawText) {
       if (!rawText || !rawText.trim()) return "";
 
@@ -830,20 +852,13 @@
         let s = line.trim();
         if (!s) continue;
 
-        // BUG 1A: Hanya hapus header WhatsApp berpola [dd/mm, hh.mm] +62 ...:
-        // Diawali '[' dan diakhiri ':' — TIDAK menjalankan pembersih jam/tanggal bebas pada isi baris
         s = s.replace(/^\s*\[\d{1,2}\/\d{1,2}(?:\/\d{2,4})?,\s*\d{1,2}[.:]\d{2}(?:[.:]\d{2})?(?:\s*[APap][Mm])?\]\s*\+?62[\d\s\-().]*:\s*/i, "");
-
-        // BUG 1B: Bersihkan label pasaran/kloter seperti Hk, Sgp, Sdy, Hongkong pools, ", ke 1.", ".ke 7."
-        // tanpa menyentuh deretan angka taruhan
         s = s.replace(/[,.\s]*\bke\s*\d+\b[.:\s]*/gi, " ");
         s = s.replace(/\b(?:hongkong\s*pools?|singapore\s*pools?|sydney\s*pools?|hk|sgp|sdy)\b[:.\s-]*/gi, " ");
 
         s = s.trim();
         if (!s) continue;
 
-        // BUG 2: Deteksi 'set' / 'st' yang menempel tanda titik
-        // Contoh: 2638.set 4. -> S 2638 = 4 ; 2907.set 3. -> S 2907 = 3 ; 803.set 6. -> S 803 = 6
         s = s.replace(/\b(\d{3,4})\s*\.\s*(?:set|st)\s*([0-9]+(?:\.[0-9]+)?)\s*\.?/gi, (_, angka, nominal) => {
           return `S ${angka} = ${nominal}`;
         });
@@ -851,34 +866,24 @@
           return `S ${angka} = ${nominal}`;
         });
 
-        // BUG 3A: Perlakukan 'bbst' sama seperti 'bbset' / 'bb' -> <angka> BBset <nominal>
         s = s.replace(/\b(\d{3,4})\s*\.?\s*(?:bbst|bbset|bb)\s*(?=x|\d)/gi, (_, angka) => {
           return `${angka} BBset `;
         });
 
-        // BUG 3B: Rangkaian 'x' berganda di akhir -> x pertama jadi ' x ', x berikutnya jadi '.'
-        // Contoh: 2216x3x3x0 -> 2216 x 3.3.0 ; 1310 BBset x0x3x3 -> 1310 BBset x 0.3.3 ; 022x6x10 -> 022 x 6.10 ; 932x6x6 -> 932 x 6.6
         s = s.replace(/x\s*([0-9]+(?:\s*x\s*[0-9]+)+)\s*\.?\s*$/i, (_, chain) => {
           const parts = chain.split(/\s*x\s*/i).map((p) => p.trim()).filter(Boolean);
           return ` x ${parts.join(".")}`;
         });
 
-        // BUG 5: Hapus titik yang menempel tepat sebelum 'x' (12. 22. 06. x 30 -> 12.22.06 x 30 ; 932.x6 x 10 -> 932 x 6.10)
-        // dan rapikan spasi di sekitar tanda titik tanpa merusak angka dd.dd atau angka taruhan
         s = s.replace(/\.\s+(?=\d)/g, ".");
         s = s.replace(/\s+\.(?=\d)/g, ".");
         s = s.replace(/\s*\.\s*x\s*/gi, " x ");
         s = s.replace(/\bx\s*\.\s*/gi, " x ");
-
-        // Rapikan spasi ganda
         s = s.replace(/\s{2,}/g, " ").trim();
 
-        // BUG 4: Pisahkan baris jika ada dua kelompok taruhan (x <nominal>) dalam satu baris
-        // Contoh: 27.29.03.05 x 20. 26.61.63.65.67.69.56.21.16 x 10.
         const multiBetParts = s.split(/(?<=x\s*[0-9]+(?:\.[0-9]+)*)\s*\.?\s+(?=[0-9])/i);
         for (let part of multiBetParts) {
           let cleanPart = part.trim();
-          // Bersihkan titik trailing tunggal di ujung akhir setelah nominal x bila bukan desimal lanjutan
           cleanPart = cleanPart.replace(/(\bx\s*[0-9]+(?:\.[0-9]+)*)\.\s*$/i, "$1");
           if (cleanPart) {
             outputLines.push(cleanPart);
@@ -906,7 +911,6 @@
       updateLineNumbers();
       recalculateRealtime();
 
-      // BUG 6: Langsung fokus dan blok hasil agar siap disalin atau dihapus
       el.rawInput.focus();
       el.rawInput.select();
       try {
@@ -916,9 +920,6 @@
       setStatus("Teks telah dirapikan dan langsung diblok (siap disalin atau dihapus).");
     });
 
-    // =========================================================================
-    // 6. INISIALISASI
-    // =========================================================================
     loadSessionLocal();
     loadCustomersState();
     updateDemoQuotaLabel();
