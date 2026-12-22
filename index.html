@@ -1,2523 +1,927 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>Kalkulator OiOi</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-
-:root{
-  --bg-page:#eef2f6;--bg-card:#fff;--bg-soft:#f8fafc;--bg-muted:#f1f5f9;
-  --text-main:#222;--text-sub:#334155;--text-muted:#64748b;--text-hdr-th:#444;
-  --border-card:#d5dce4;--border-sub:#cbd5e1;--border-inp:#bbb;
-  --inp-bg:#fff;--inp-fg:#222;--sec-btn-bg:#e2e8f0;--sec-btn-fg:#334155;
-  --row-win:#fef08a;--win-fg:#15803d;--lose-fg:#dc2626;
-  --warn-bg:#fef2f2;--warn-border:#fecaca;--warn-fg:#b91c1c;
-  --shadow-card:0 2px 6px rgba(0,0,0,.04)
-}
-body.dark{
-  --bg-page:#0b1120;--bg-card:#111827;--bg-soft:#1e293b;--bg-muted:#0f172a;
-  --text-main:#f1f5f9;--text-sub:#cbd5e1;--text-muted:#94a3b8;--text-hdr-th:#cbd5e1;
-  --border-card:#1e293b;--border-sub:#334155;--border-inp:#475569;
-  --inp-bg:#0f172a;--inp-fg:#f8fafc;--sec-btn-bg:#334155;--sec-btn-fg:#f1f5f9;
-  --row-win:#423b08;--win-fg:#4ade80;--lose-fg:#f87171;
-  --warn-bg:#2a1215;--warn-border:#7f1d1d;--warn-fg:#fca5a5;
-  --shadow-card:0 4px 12px rgba(0,0,0,.35)
-}
-body{font-family:system-ui,-apple-system,sans-serif;font-size:13.5px;margin:0;padding:10px;background:var(--bg-page);color:var(--text-main);transition:background .2s,color .2s}
-#login_screen{position:fixed;inset:0;background:#0f172a;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
-.login-box{background:#1e293b;padding:24px;border-radius:14px;width:100%;max-width:340px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.4)}
-.login-lbl{display:block;text-align:left;font-size:12px;color:#cbd5e1;margin:10px 0 4px;font-weight:bold}
-.login-inp{width:100%;height:44px;font-size:15px;padding:0 12px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;outline:none}
-.login-inp:focus{border-color:#38bdf8}
-
-.pwd-wrap{position:relative;width:100%}
-.pwd-wrap .login-inp{padding-right:46px}
-.pwd-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:none;background:transparent;color:#94a3b8;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:6px;user-select:none;-webkit-user-select:none;touch-action:none}
-.pwd-eye:active{background:rgba(148,163,184,0.2);color:#e2e8f0}
-.remember-row{display:flex;align-items:center;gap:8px;margin-top:10px;text-align:left;font-size:12px;color:#cbd5e1;cursor:pointer}
-.remember-row input{width:16px;height:16px;cursor:pointer;accent-color:#0284c7}
-
-.login-btn{width:100%;height:46px;background:#0284c7;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:16px}
-.login-btn:active{background:#0369a1}
-#app_content{display:none}
-.app-hdr{background:linear-gradient(135deg,#0052a3,#0077e6);color:#fff;padding:12px 15px;border-radius:10px;margin-bottom:10px;text-align:center;font-size:18px;font-weight:800;letter-spacing:1px}
-.box{background:var(--bg-card);padding:12px;border:1px solid var(--border-card);border-radius:10px;margin-bottom:12px;box-shadow:var(--shadow-card)}
-.cust-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px 0;border-top:1px dashed var(--border-sub);border-bottom:1px dashed var(--border-sub)}
-.cust-sel{flex:1;min-width:135px;height:38px;border:1px solid #0066cc;border-radius:6px;padding:0 7px;font-weight:bold;font-size:11.5px;background:var(--inp-bg);color:var(--inp-fg)}
-.btn-sm{height:38px;padding:0 9px;border:none;border-radius:6px;font-weight:bold;font-size:11px;cursor:pointer;color:#fff}
-.dkh{width:100%;border-collapse:collapse}
-.dkh th{font-size:11.5px;color:var(--text-hdr-th);padding:3px}
-.dkh td{padding:3px;text-align:center}
-.inp{text-align:center;width:100%;max-width:52px;height:36px;font-size:13px;font-weight:bold;border:1px solid var(--border-inp);border-radius:6px;background:var(--inp-bg);color:var(--inp-fg)}
-.btn{background:#0066cc;color:#fff;border:none;height:42px;padding:0 16px;font-size:14px;cursor:pointer;border-radius:8px;font-weight:bold;display:inline-flex;align-items:center;justify-content:center}
-.btn:active{background:#004c99;transform:scale(.98)}
-.btn-sec{background:var(--sec-btn-bg);color:var(--sec-btn-fg);margin-left:6px}
-.btn-copy{background:#16a34a;width:100%;margin-top:10px;height:42px;font-size:13px}
-.editor-wrap{display:flex;width:100%;height:155px;margin:8px 0 4px;border:1px solid var(--border-inp);border-radius:8px;overflow:hidden;background:var(--inp-bg)}
-.line-nums{width:34px;min-width:34px;padding:10px 4px;background:var(--bg-muted);border-right:1px solid var(--border-sub);color:var(--text-muted);font-family:monospace;font-size:14px;line-height:1.4;text-align:right;user-select:none;overflow:hidden;white-space:pre}
-.txt{flex:1;width:100%;height:100%;margin:0;padding:10px;font-family:monospace;font-size:14px;border:none;outline:none;line-height:1.4;resize:none;white-space:pre;overflow:auto;background:var(--inp-bg);color:var(--inp-fg)}
-
-.clean-area{width:100%;height:135px;margin:8px 0;padding:10px;font-family:monospace;font-size:13px;border:1px solid var(--border-inp);border-radius:8px;line-height:1.4;resize:vertical;background:var(--inp-bg);color:var(--inp-fg);outline:none}
-.clean-area:focus{border-color:#0066cc}
-
-.clean-notice{font-size:12px;font-weight:bold;color:var(--warn-fg);background:var(--warn-bg);border:1px solid var(--warn-border);padding:6px 10px;border-radius:6px;margin-bottom:8px;display:none}
-
-.clean-actions{display:flex;gap:8px;align-items:center}
-
-
-.team-panel{background:var(--bg-soft);border:1px solid var(--border-sub);border-radius:8px;padding:7px 10px;margin-bottom:8px;font-size:11.5px}
-.team-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
-.badge-info{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:bold;background:#e0f2fe;color:#0369a1}
-body.dark .badge-info{background:#0c4a6e;color:#7dd3fc}
-.badge-demo{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:bold;background:#fef3c7;color:#b45309}
-body.dark .badge-demo{background:#451a03;color:#fbbf24}
-.demo-locked-msg{font-size:12px;color:var(--warn-fg);background:var(--warn-bg);border:1px solid var(--warn-border);padding:8px;border-radius:6px;margin-top:6px;display:none}
-
-.caution{font-size:11px;color:var(--warn-fg);background:var(--warn-bg);border:1px solid var(--warn-border);padding:6px 8px;border-radius:6px;margin-bottom:8px;display:none;line-height:1.4}
-.res-bar{display:flex;align-items:center;gap:8px;margin-top:6px}
-
-.pasaran-box{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid var(--border-inp);border-radius:8px;background:var(--inp-bg);padding:3px 5px;width:54px;min-width:54px;height:42px;transition:border-color .2s,color .2s}
-.pasaran-box.pasaran-default{border-color:var(--border-inp);color:var(--text-main)}
-.pasaran-box.pasaran-sgp{border-color:#1d4ed8;color:#1d4ed8}
-.pasaran-box.pasaran-hk{border-color:#dc2626;color:#dc2626}
-.pasaran-box.pasaran-sdy{border-color:#0284c7;color:#0284c7}
-.pasaran-sel{height:20px;border:none;border-radius:0;padding:0;margin:0;font-weight:800;font-size:13px;line-height:1.1;background:transparent;cursor:pointer;outline:none;color:inherit;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;width:100%}
-.pasaran-sub{font-size:8.5px;line-height:1.1;color:inherit;opacity:.85;margin-top:1px;font-weight:600;white-space:nowrap;text-align:center;width:100%}
-.recap-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
-.recap-sel,.recap-inp{height:34px;border:1px solid var(--border-inp);border-radius:6px;padding:0 8px;font-size:12px;background:var(--inp-bg);color:var(--inp-fg)}
-.recap-cell-inp{width:100%;min-width:74px;height:28px;border:1px solid transparent;border-radius:4px;background:transparent;color:inherit;font-size:12px;font-weight:600;text-align:right;padding:0 4px}
-.recap-cell-inp:focus{background:var(--inp-bg);border-color:#0066cc;outline:none}
-.recap-pager{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;justify-content:center}
-.recap-page-btn{min-width:32px;height:30px;padding:0 8px;border:1px solid var(--border-sub);border-radius:6px;background:var(--bg-soft);color:var(--text-main);font-size:12px;font-weight:bold;cursor:pointer}
-.recap-page-btn.active{background:#0066cc;color:#fff;border-color:#0066cc}
-.recap-warn-3d{font-size:11px;font-weight:bold;color:var(--warn-fg);background:var(--warn-bg);border:1px solid var(--warn-border);padding:6px 8px;border-radius:6px;margin-top:8px;display:none}
-.recap-rek-inp{width:100%;height:34px;margin-top:8px;padding:0 10px;border:1px solid var(--border-inp);border-radius:6px;background:var(--inp-bg);color:var(--inp-fg);font-size:12px;font-weight:600}
-.recap-rek-inp::placeholder{color:var(--text-muted);font-weight:600}
-body.dark .pasaran-box.pasaran-default{border-color:var(--border-inp);color:var(--text-main)}
-body.dark .pasaran-box.pasaran-sgp{border-color:#60a5fa;color:#60a5fa}
-body.dark .pasaran-box.pasaran-hk{border-color:#f87171;color:#f87171}
-body.dark .pasaran-box.pasaran-sdy{border-color:#38bdf8;color:#38bdf8}
-.inp-res{font-weight:800;text-align:center;width:72px;height:42px;font-size:17px;border:2px solid #0066cc;border-radius:8px;letter-spacing:2px;background:var(--inp-bg);color:var(--inp-fg)}
-.inp-res::placeholder{color:#94a3b8;font-weight:600}
-.res{margin-top:12px;padding:10px;background:var(--bg-soft);border:1px solid var(--border-sub);border-radius:8px;display:none}
-table.tbl{width:100%;border-collapse:collapse;font-size:12px;background:var(--bg-card);color:var(--text-main)}
-.tbl th,.tbl td{border:1px solid var(--border-sub);padding:6px 5px}
-.tbl th{background:#0066cc;color:#fff;text-align:center}
-.total_table{margin-top:0;border-collapse:collapse}
-.total_table th{background:#1e293b;color:#fff;font-size:11px}
-.total_table td{font-size:12px}
-.row-win{background:var(--row-win)!important;font-weight:bold}
-.sec-hdr td{background:#334155!important;color:#fff!important;font-weight:bold;text-align:center;font-size:11px;letter-spacing:0.5px}
-.sec-hdr-total td{background:#0f172a!important;color:#fff!important;font-weight:bold;text-align:center;font-size:12px;letter-spacing:0.5px}
-.sub-hdr th{background:#1e293b;color:#fff;font-size:11px;text-align:center}
-.cd td{text-align:center;font-size:12px}
-.cd tr:nth-child(even){background:var(--bg-soft)}
-.win{color:var(--win-fg);font-weight:bold}.lose{color:var(--lose-fg);font-weight:bold}
-details{margin-top:8px;padding:8px;background:var(--bg-soft);border:1px solid var(--border-sub);border-radius:8px;font-size:12px}
-details input{width:44px;height:28px;text-align:center;font-size:12px;border:1px solid var(--border-inp);border-radius:4px;margin:2px 0;background:var(--inp-bg);color:var(--inp-fg)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator OiOi (Kalkulator DVN)</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-// ============================================================
-// SUPABASE INTEGRATION (KALKULATOR OiOi / DVN)
-// Isi SUPABASE_URL dan SUPABASE_ANON_KEY dari Settings -> API
-// ============================================================
-const SUPABASE_URL = "https://mimsplrzmcfhuodjbrfk.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_olyOL9DBINbaux_YZWC4jQ_NOxdqRn5";
-const AUDIT_LOG_KEY = "kalkulator_oioi_audit_logs_v1";
-
-let sbClient = null;
-let sessionAdminPwd = "";
-let cachedAdminLogs = [];
-
-try {
-  if (
-    window.supabase &&
-    typeof window.supabase.createClient === "function" &&
-    SUPABASE_URL &&
-    !SUPABASE_URL.includes("TEMPEL_") &&
-    SUPABASE_ANON_KEY &&
-    !SUPABASE_ANON_KEY.includes("TEMPEL_")
-  ) {
-    sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  }
-} catch (e) {
-  sbClient = null;
-}
-
-function getLocalAuditLogs() {
-  const v = safeJson(localStorage.getItem(AUDIT_LOG_KEY), []);
-  return Array.isArray(v) ? v : [];
-}
-
-function saveLocalAuditLog(entry) {
-  const arr = getLocalAuditLogs();
-  arr.unshift(entry);
-  if (arr.length > 500) arr.length = 500;
-  localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(arr));
-}
-
-async function catatAuditLog(actionType, targetName, oldValue, newValue) {
-  if (!currentUserId || currentRole === "demo") return;
-  const teamScope = viewingTeam || currentUserTeam || "Team A";
-  const entry = {
-    created_at: new Date().toISOString(),
-    user_id: currentUserId,
-    role: currentRole || "user",
-    team_id: teamScope,
-    action_type: actionType,
-    target_name: targetName || "-",
-    old_value: oldValue ?? null,
-    new_value: newValue ?? null
-  };
-  saveLocalAuditLog(entry);
-  if (sbClient) {
-    try {
-      await sbClient.from("audit_logs").insert({
-        user_id: entry.user_id,
-        role: entry.role,
-        team_id: entry.team_id,
-        action_type: entry.action_type,
-        target_name: entry.target_name,
-        old_value: entry.old_value,
-        new_value: entry.new_value
-      });
-    } catch (e) {}
-  }
-}
-
-async function syncRecapEntryToSupabase(teamId, ymKey, dayNum, recObj) {
-  if (!sbClient || !teamId) return;
-  const isoDate = `${ymKey}-${String(dayNum).padStart(2, "0")}`;
-  try {
-    await sbClient.from("recap_entries").upsert({
-      team_id: teamId,
-      recap_month: ymKey,
-      recap_date: isoDate,
-      customer_name: recObj.player,
-      payload: {
-        playerTotal: recObj.playerTotal,
-        bandarTotal: recObj.bandarTotal,
-        dateLabel: recObj.dateLabel
-      },
-      updated_by: currentUserId || "system",
-      updated_at: new Date().toISOString()
-    }, { onConflict: "team_id,recap_date,customer_name" });
-  } catch (e) {}
-}
-
-async function syncCustomerSettingsToSupabase(teamId, custName, settingsObj) {
-  if (!sbClient || !teamId || !custName) return;
-  try {
-    await sbClient.from("customer_settings").upsert({
-      team_id: teamId,
-      customer_name: custName,
-      settings: settingsObj || {},
-      updated_by: currentUserId || "system",
-      updated_at: new Date().toISOString()
-    }, { onConflict: "team_id,customer_name" });
-  } catch (e) {}
-}
-
-async function pullRemoteRecapAndSettings(teamId) {
-  if (!sbClient || !teamId || currentRole === "demo") return;
-  try {
-    const wib = getWibNowParts();
-    const curYm = `${wib.year}-${String(wib.monthIdx + 1).padStart(2, "0")}`;
-    const prevDate = new Date(Date.UTC(wib.year, wib.monthIdx - 1, 1));
-    const prevYm = `${prevDate.getUTCFullYear()}-${String(prevDate.getUTCMonth() + 1).padStart(2, "0")}`;
-    const monthsToFetch = currentRole === "admin" ? [curYm, prevYm] : [curYm];
-
-    const { data: recapRows } = await sbClient
-      .from("recap_entries")
-      .select("recap_month, recap_date, customer_name, payload, updated_at")
-      .eq("team_id", teamId)
-      .in("recap_month", monthsToFetch);
-
-    if (Array.isArray(recapRows) && recapRows.length) {
-      const store = getRecapStore();
-      if (!store[teamId]) store[teamId] = { entries: {}, rekenings: {} };
-      recapRows.forEach(r => {
-        const dParts = String(r.recap_date || "").split("-");
-        const dayNum = parseInt(dParts[2] || "1", 10);
-        const key = `${r.customer_name}__${r.recap_month}__${dayNum}`;
-        const pl = r.payload || {};
-        store[teamId].entries[key] = {
-          player: r.customer_name,
-          dateLabel: pl.dateLabel || r.recap_date,
-          playerTotal: pl.playerTotal ?? "",
-          bandarTotal: pl.bandarTotal ?? "",
-          savedAt: r.updated_at ? Date.parse(r.updated_at) : Date.now()
-        };
-      });
-      setRecapStore(store);
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --border: #334155;
     }
 
-    const { data: settingRows } = await sbClient
-      .from("customer_settings")
-      .select("customer_name, settings")
-      .eq("team_id", teamId);
+    * { box-sizing: border-box; }
 
-    if (Array.isArray(settingRows) && settingRows.length) {
-      const custMap = getCustomers();
-      settingRows.forEach(s => {
-        if (s.customer_name) custMap[s.customer_name] = s.settings || null;
-      });
-      setCustomers(custMap);
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px;
+      line-height: 1.45;
     }
-  } catch (e) {}
-}
 
-function populateAuditLogTeamFilter() {
-  const sel = $("log_filter_team");
-  if (!sel) return;
-  const prev = sel.value;
-  const teams = getTeams();
-  sel.innerHTML = '<option value="">Semua Tim</option>' +
-    teams.map(t => `<option value="${t}">${t}</option>`).join("");
-  if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
-}
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
 
-function renderAuditLogRows(rows) {
-  const tb = $("tb_audit_logs");
-  if (!tb) return;
-  cachedAdminLogs = Array.isArray(rows) ? rows : [];
-  if (!cachedAdminLogs.length) {
-    tb.innerHTML = '<tr><td colspan="6">Belum ada log tindakan untuk filter ini.</td></tr>';
-    return;
-  }
-  tb.innerHTML = cachedAdminLogs.slice(0, 100).map(r => {
-    const dt = r.created_at ? new Date(r.created_at).toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }) : "-";
-    const oldTxt = r.old_value !== null && r.old_value !== undefined ? JSON.stringify(r.old_value) : "-";
-    const newTxt = r.new_value !== null && r.new_value !== undefined ? JSON.stringify(r.new_value) : "-";
-    return `<tr>
-      <td style="font-size:10px">${dt}</td>
-      <td><b>${r.user_id || "-"}</b></td>
-      <td>${r.team_id || "-"}</td>
-      <td>${r.action_type || "-"}</td>
-      <td>${r.target_name || "-"}</td>
-      <td style="font-size:10px;text-align:left">${oldTxt} → ${newTxt}</td>
-    </tr>`;
-  }).join("");
-}
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
 
-async function muatAuditLogAdmin() {
-  if (currentRole !== "admin") return alert("Hanya Admin yang dapat melihat log!");
-  populateAuditLogTeamFilter();
-  const teamVal = ($("log_filter_team") && $("log_filter_team").value) || "";
-  const userVal = (($("log_filter_user") && $("log_filter_user").value) || "").trim().toLowerCase();
-  const cutoffMs = Date.now() - (62 * 24 * 3600 * 1000);
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: 0.2px;
+    }
 
-  if (sbClient && sessionAdminPwd) {
-    try {
-      const { data, error } = await sbClient.rpc("get_audit_logs_admin", {
-        p_admin_id: currentUserId || ADMIN_UID,
-        p_admin_password: sessionAdminPwd,
-        p_filter_team: teamVal || null,
-        p_filter_user: userVal || null,
-        p_days: 62
-      });
-      if (!error && Array.isArray(data)) {
-        renderAuditLogRows(data);
-        return;
-      }
-    } catch (e) {}
-  }
+    .brand small {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
 
-  const filtered = getLocalAuditLogs().filter(r => {
-    const ts = r.created_at ? Date.parse(r.created_at) : Date.now();
-    if (ts < cutoffMs) return false;
-    if (teamVal && r.team_id !== teamVal) return false;
-    if (userVal && String(r.user_id || "").toLowerCase() !== userVal) return false;
-    return true;
-  });
-  renderAuditLogRows(filtered);
-}
+    .auth-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
 
-function downloadAuditLogCSV() {
-  if (currentRole !== "admin") return alert("Hanya Admin yang dapat mengunduh log!");
-  if (!cachedAdminLogs.length) return alert("Muat log terlebih dahulu sebelum mengunduh.");
-  const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-  const lines = [
-    ["Waktu", "User ID", "Role", "Tim", "Aksi", "Target", "Nilai Lama", "Nilai Baru"].map(esc).join(",")
-  ];
-  cachedAdminLogs.forEach(r => {
-    lines.push([
-      r.created_at || "",
-      r.user_id || "",
-      r.role || "",
-      r.team_id || "",
-      r.action_type || "",
-      r.target_name || "",
-      typeof r.old_value === "object" ? JSON.stringify(r.old_value) : (r.old_value ?? ""),
-      typeof r.new_value === "object" ? JSON.stringify(r.new_value) : (r.new_value ?? "")
-    ].map(esc).join(","));
-  });
-  const blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `audit_log_2bulan_${new Date().toISOString().slice(0, 10)}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #0f172a;
+      border: 1px solid var(--border);
+    }
 
-window.muatAuditLogAdmin = muatAuditLogAdmin;
-window.downloadAuditLogCSV = downloadAuditLogCSV;
+    .badge.demo { color: var(--warn); border-color: rgba(245, 158, 11, 0.45); }
+    .badge.member { color: var(--accent-2); border-color: rgba(34, 197, 94, 0.45); }
 
-</script>
+    input, select, textarea, button {
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    input, select, textarea {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: #273549;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { filter: brightness(1.08); }
+    button.primary { background: #0284c7; border-color: #0369a1; }
+    button.success { background: #16a34a; border-color: #15803d; }
+    button.warn { background: #d97706; border-color: #b45309; }
+    button.danger { background: #dc2626; border-color: #b91c1c; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .editor-wrap {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-2);
+      overflow: hidden;
+      min-height: 220px;
+    }
+
+    .line-numbers {
+      width: 42px;
+      padding: 10px 6px;
+      text-align: right;
+      background: #080d18;
+      color: var(--muted);
+      border-right: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      user-select: none;
+      white-space: pre;
+    }
+
+    textarea.code-input {
+      flex: 1;
+      border: none;
+      border-radius: 0;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      min-height: 220px;
+      resize: vertical;
+      background: transparent;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .save-customer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .save-customer-row label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .result-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stat {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .stat .k { font-size: 0.75rem; color: var(--muted); }
+    .stat .v { font-size: 1rem; font-weight: 700; margin-top: 2px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 420px;
+      width: 100%;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .modal h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .modal p { margin: 0 0 14px; color: var(--text); font-size: 0.92rem; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    .status-msg {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-top: 6px;
+      min-height: 18px;
+    }
+  </style>
 </head>
 <body>
-
-<div id="login_screen">
-  <div class="login-box">
-    <div style="font-size:32px;margin-bottom:4px">🔒</div>
-    <b style="font-size:18px;letter-spacing:0.5px">KALKULATOR OiOi</b>
-    <div style="font-size:10px;color:#94a3b8;margin-top:2px;font-weight:normal">Create by Dvn</div>
-    <div style="font-size:12px;color:#94a3b8;margin-top:4px;margin-bottom:10px">Silakan login untuk melanjutkan</div>
-    <label for="in_uid" class="login-lbl">User ID</label>
-    <input type="text" id="in_uid" class="login-inp" placeholder="Masukkan User ID" autocomplete="username" onkeydown="if(event.key==='Enter')$('in_pwd').focus()">
-    <label for="in_pwd" class="login-lbl">Password</label>
-    <div class="pwd-wrap">
-      <input type="password" id="in_pwd" class="login-inp" placeholder="Masukkan Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')cekLogin()">
-      <button type="button" id="btn_eye_pwd" class="pwd-eye" title="Tahan untuk lihat password" aria-label="Tahan untuk lihat password"
-        onmousedown="showPwd(true)" onmouseup="showPwd(false)" onmouseleave="showPwd(false)"
-        ontouchstart="showPwd(true);event.preventDefault()" ontouchend="showPwd(false)" ontouchcancel="showPwd(false)">👁️</button>
-    </div>
-    <label class="remember-row" for="chk_remember">
-      <input type="checkbox" id="chk_remember">
-      <span>Ingat saya (otomatis masuk lain kali)</span>
-    </label>
-    <button type="button" id="btn_masuk" onclick="window.cekLogin ? window.cekLogin() : cekLogin()" class="login-btn">MASUK</button>
-    <button type="button" onclick="toggleTheme()" style="margin-top:10px;width:100%;height:36px;background:#334155;color:#e2e8f0;border:none;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer">🌓 <span class="lbl-theme">Mode Gelap</span></button>
-    <div id="login_err" style="color:#f87171;font-size:12px;margin-top:10px;display:none">❌ User ID atau Password salah!</div>
-  </div>
-</div>
-
-<div id="app_content">
-  <div class="app-hdr">KALKULATOR OiOi • TEST LOKAL<div style="font-size:10px;font-weight:normal;letter-spacing:0.3px;opacity:0.85;margin-top:2px">Create by Dvn</div></div>
-  <div class="box">
-    <table class="dkh">
-      <tr><th colspan="3">DISCOUNT (%)</th><th colspan="3">HADIAH (x)</th></tr>
-      <tr><th>2D</th><th>3D</th><th>4D</th><th>2D</th><th>3D</th><th>4D</th></tr>
-      <tr>
-        <td><input type="number" id="d2" value="29" class="inp"></td>
-        <td><input type="number" id="d3" value="60" class="inp"></td>
-        <td><input type="number" id="d4" value="60" class="inp"></td>
-        <td><input type="number" id="h2" value="70" class="inp"></td>
-        <td><input type="number" id="h3" value="400" class="inp"></td>
-        <td><input type="number" id="h4" value="3000" class="inp" style="max-width:60px"></td>
-      </tr>
-    </table>
-
-    <details><summary style="cursor:pointer;font-weight:bold;color:#0052a3;padding:2px 0;font-size:12.5px">⚙️ Setting Diskon / Kei & Hadiah Lainnya</summary>
-      <div style="margin-top:6px;line-height:2.1;font-size:12px">
-        <div id="row_menu_clk"><b>CLK:</b> D <input type="number" id="dcb" value="10">% | H <input type="number" id="hcb" value="1.5" step="0.05">x / <input type="number" id="hcb2" value="1.5" step="0.05">x</div>
-        <div id="row_menu_clrt"><b>Clurit:</b> D <input type="number" id="dcg" value="10">% | H <input type="number" id="hcg" value="6.5" step="0.1">x</div>
-        <div id="row_menu_cn"><b>CN:</b> D <input type="number" id="dcn" value="10">% | H <input type="number" id="hcn" value="20" step="0.1">x</div>
-        <div id="row_menu_cj"><b>CJ:</b> D <input type="number" id="dcj" value="6">% | H <input type="number" id="hcj" value="8" step="0.1">x</div>
-        <div id="row_menu_sh"><b>SH:</b> D <input type="number" id="dsh" value="5">% | H <input type="number" id="hsh" value="9.5" step="0.1">x</div>
-        <div id="row_menu_5050"><b>50-50 (1:1 & TRH):</b> D/Kei <input type="number" id="d50" value="0" step="0.5">% | H <input type="number" id="h50" value="1" step="0.05">x</div>
-        <div id="row_menu_komb"><b>Kombinasi (2D):</b> D/Kei <input type="number" id="dkm" value="-2" step="0.5">% | H <input type="number" id="hkm" value="2.8" step="0.1">x</div>
+  <div class="container">
+    <!-- Topbar & Login Lintas Perangkat -->
+    <div class="topbar">
+      <div class="brand">
+        <h1>Kalkulator OiOi (Kalkulator DVN)</h1>
+        <small id="syncStatus">Sinkronisasi akun: siap</small>
       </div>
-    </details>
 
-    <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
-      <div style="font-size:12px;color:var(--text-sub)">
-        <label style="font-size:13px;margin-right:10px"><input type="radio" name="bt" value="BDarat" checked style="transform:scale(1.2);margin-right:4px"> <b>BDarat</b></label>
+      <div class="auth-box" id="loginPanel">
+        <input type="text" id="loginUsername" placeholder="Username / Akun" style="width:140px;" />
+        <input type="password" id="loginPassword" placeholder="Password / Kode" style="width:130px;" />
+        <button class="primary" id="btnLogin">Login</button>
+        <button id="btnDemoMode">Mode Demo</button>
       </div>
-      <div style="display:flex;gap:6px;align-items:center"><button type="button" onclick="toggleTheme()" style="background:var(--sec-btn-bg);color:var(--sec-btn-fg);border:1px solid var(--border-sub);padding:5px 9px;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer">🌓 <span class="lbl-theme">Gelap</span></button><button type="button" onclick="kunciApp()" style="background:#ef4444;color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer">🔒 LOGOUT</button></div>
-    </div>
 
-        <div class="team-panel">
-      <div class="team-row">
-        <div>
-          Tim Aktif: <b id="lbl_active_team">-</b>
-          <span id="lbl_role_badge" class="badge-info" style="margin-left:4px">-</span>
-        </div>
-      </div>
-      <div id="demo_quota_info" style="display:none;margin-top:6px;font-size:11px;color:var(--text-sub)"></div>
-    </div>
-
-    <div class="cust-bar">
-      <select id="sel_cust" class="cust-sel" onchange="pilihCustomer()"></select>
-      <button type="button" onclick="simpanCustomer()" class="btn-sm" style="background:#0284c7">💾 Simpan</button>
-      <button type="button" onclick="baruCustomer()" class="btn-sm" style="background:#16a34a">+ Baru</button>
-      <button type="button" onclick="hapusCustomer()" class="btn-sm" style="background:#dc2626">🗑️</button>
-      <button type="button" onclick="eksporCustomer()" class="btn-sm" style="background:#6366f1">📤 Ekspor</button>
-      <button type="button" onclick="imporCustomer()" class="btn-sm" style="background:#d97706">📥 Impor</button>
-    </div>
-
-    <div class="editor-wrap">
-      <div id="line_nums" class="line-nums">1</div>
-      <textarea id="in_txt" class="txt" wrap="off" oninput="onTxtInput()" onscroll="syncScroll()" placeholder="Contoh input:&#10;KPL 8 x 10 | EKR 5 x 10&#10;KPL GANJIL x 1000 | EKR 34567 x 500&#10;GENAP GANJIL / GANJIL GENAP x 1000&#10;clrt 2.1 x 10 | clrt 2 x 10&#10;1234.1333 BBset 5.5.10"></textarea>
-    </div>
-
-    <div id="backup_box" style="display:none;margin-bottom:8px;padding:8px;background:var(--bg-muted);border:1px solid var(--border-sub);border-radius:8px">
-      <div style="font-size:11px;font-weight:bold;margin-bottom:4px;color:var(--text-sub)">Kotak Backup Customer (Salin atau Tempel di sini):</div>
-      <textarea id="txt_backup" style="width:100%;height:70px;font-family:monospace;font-size:11px;padding:6px;border:1px solid var(--border-inp);border-radius:6px;background:var(--inp-bg);color:var(--inp-fg)"></textarea>
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <button type="button" onclick="prosesImpor()" class="btn-sm" style="background:#16a34a;flex:1">✅ Terapkan Data</button>
-        <button type="button" onclick="document.getElementById('backup_box').style.display='none'" class="btn-sm" style="background:#64748b">Tutup</button>
+      <div class="auth-box" id="sessionPanel" style="display:none;">
+        <span class="badge" id="roleBadge">DEMO</span>
+        <span id="activeUserLabel" style="font-size:0.86rem; font-weight:600;"></span>
+        <button class="danger" id="btnLogout">Logout</button>
       </div>
     </div>
 
-
-    <div id="err_box" class="caution"></div>
-    <div class="res-bar">
-      <div id="box_pasaran" class="pasaran-box pasaran-default">
-        <select id="sel_pasaran" class="pasaran-sel" onchange="onPasaranChange()" aria-label="Pilih Pasaran">
-          <option value="" hidden>Pilih</option>
-          <option value="SGP" style="color:#1d4ed8;font-weight:bold">SGP</option>
-          <option value="HK" style="color:#dc2626;font-weight:bold">HK</option>
-          <option value="SDY" style="color:#0284c7;font-weight:bold">SDY</option>
-        </select>
-        <span id="lbl_pasaran_sub" class="pasaran-sub">Pasaran</span>
+    <!-- Input Taruhan dengan Nomor Baris -->
+    <div class="card">
+      <div class="editor-wrap">
+        <div class="line-numbers" id="lineNumbers">1</div>
+        <textarea
+          id="rawInput"
+          class="code-input"
+          placeholder="Tempel catatan angka / taruhan di sini..."
+          spellcheck="false"
+        ></textarea>
       </div>
-      <input type="tel" id="in_res" placeholder="8899" maxlength="4" class="inp-res">
-      <button type="button" onclick="hitung()" class="btn" style="flex:1">HITUNG</button>
-      <button type="button" onclick="hapusInputCustomer()" class="btn btn-sec">HAPUS</button>
-    </div>
-    <div id="t_proc" style="font-size:11px;color:var(--text-muted);margin-top:4px;text-align:right">Proses 0.00 detik</div>
 
-    <div id="box_res" class="res">
-      <table id="tbl_rekap_gabung" class="tbl total_table">
-        <thead>
-          <tr class="sub-hdr"><th>PASANG</th><th>Angka</th><th>Harga</th><th>Discount</th><th>Bayar</th></tr>
-        </thead>
-        <tbody id="tb_gabung"></tbody>
-      </table>
-      <details style="margin-top:8px;background:var(--bg-card)"><summary style="cursor:pointer;font-weight:bold;color:#0052a3">📋 Lihat Rincian Semua Line (<span id="jml">0</span> line)</summary>
-        <div style="max-height:240px;overflow-y:auto;margin-top:6px"><table class="tbl"><thead><tr><th>Tebakan</th><th>Jenis</th><th>Pasang</th><th>Bayar</th><th>Hadiah</th></tr></thead><tbody id="tb_res"></tbody></table></div>
-      </details>
-      <button type="button" onclick="salinHasil()" class="btn btn-copy">📋 SALIN RINGKASAN HASIL (RAPI KE EXCEL)</button>
-      <button type="button" onclick="salinTotalKeRekapPlayer()" class="btn btn-copy" style="background:#0284c7;margin-top:6px">📥 Salin Total ke Rekap Player</button>
-    </div>
-  </div>
-
-  <div class="box" id="box_rapikan_outer">
-    <details id="details_rapikan" style="margin:0;border:none;padding:0;background:transparent">
-      <summary id="sum_rapikan" onclick="onClickSummaryRapikan(event)" style="cursor:pointer;font-weight:bold;color:#0052a3;font-size:13px;padding:4px 0">✨ Fitur Merapikan Angka (Klik untuk buka/tutup)</summary>
-      <div id="rapikan_body" style="margin-top:8px">
-        <textarea id="in_clean" class="clean-area" placeholder="Tempel teks taruhan mentah di sini lalu tekan Rapikan..."></textarea>
-        <div id="clean_notice" class="clean-notice">harap perhatikan / cek kembali !</div>
-        <div class="clean-actions">
-          <button type="button" onclick="rapikanTeksAngka()" class="btn" style="flex:1;height:38px;font-size:13px">✨ Rapikan</button>
-          <button type="button" id="btn_undo_clean" onclick="undoRapikanTeks()" class="btn btn-sec" style="margin-left:0;height:38px;font-size:13px" disabled>↩️ Undo</button>
-          <button type="button" onclick="hapusTeksRapikan()" class="btn btn-sec" style="margin-left:0;height:38px;font-size:13px">Hapus</button>
-        </div>
+      <div class="toolbar">
+        <button class="warn" id="btnRapikan">Rapikan</button>
+        <button id="btnSalinHasil">Salin Teks</button>
+        <button class="danger" id="btnHapusInput">Hapus</button>
+        <span id="demoQuotaLabel" style="font-size:0.8rem; color:var(--muted);"></span>
       </div>
-    </details>
-    <div id="demo_rapikan_locked" class="demo-locked-msg">Batas hitung telah habis !<br>untuk dapat menggunakan fitur ini silahkan menghubungi pemilik !</div>
-  </div>
 
-  <div class="box" id="box_recap_player">
-    <details id="details_recap_player" style="margin:0;border:none;padding:0;background:transparent">
-      <summary id="sum_recap_player" onclick="onClickSummaryRecapPlayer(event)" style="cursor:pointer;font-weight:bold;color:#0052a3;font-size:13px;padding:4px 0">📊 Total Recap Player (Klik untuk buka/tutup)</summary>
-      <div id="recap_player_body" style="margin-top:8px">
-        <div id="recap_3d_notice" class="recap-warn-3d">3 Hari lagi Rekap akan di perbarui otomatis oleh sistem ! Pastikan anda sudah menyalin :)</div>
-        <div class="recap-controls">
-          <select id="recap_sel_player" class="recap-sel" style="flex:1;min-width:130px" onchange="onRecapFilterChanged()" aria-label="Pilih nama Player">
-            <option value="">-- Pilih nama Player --</option>
+      <!-- Baris Simpan + Pilih Customer (tepat di atas Ekspor) -->
+      <div class="action-stack">
+        <div class="save-customer-row">
+          <button class="success" id="btnSimpan">Simpan</button>
+          <label for="customerSelect">Customer:</label>
+          <select id="customerSelect">
+            <option value="Tonny">Tonny</option>
+            <option value="Sukawati">Sukawati</option>
+            <option value="Henly">Henly</option>
           </select>
-          <span style="font-size:11.5px;font-weight:bold">Tgl</span>
-          <select id="recap_tgl_start" class="recap-sel" style="width:62px" onchange="onRecapFilterChanged()" aria-label="Tanggal mulai"></select>
-          <span style="font-size:11.5px">s/d</span>
-          <select id="recap_tgl_end" class="recap-sel" style="width:62px" onchange="onRecapFilterChanged()" aria-label="Tanggal selesai"></select>
-          <input type="text" id="recap_bulan_wib" class="recap-inp" style="width:115px;font-weight:bold;opacity:.85;cursor:not-allowed" readonly disabled aria-label="Bulan WIB">
-          <button type="button" onclick="tampilkanTabelRecapPlayer()" class="btn-sm" style="background:#0066cc;height:34px;padding:0 12px">OK</button>
+          <span id="realtimeTargetLabel" style="font-size:0.8rem; color:var(--accent-2); font-weight:600;"></span>
         </div>
-        <div id="recap_table_wrap" style="margin-top:10px;overflow-x:auto">
-          <table class="tbl cd" id="tbl_recap_player">
-            <thead>
-              <tr>
-                <th>Nama Customer</th>
-                <th>Tanggal</th>
-                <th>Hasil Total Player</th>
-                <th>Hasil Total Bandar</th>
-              </tr>
-            </thead>
-            <tbody id="tb_recap_player"></tbody>
-          </table>
-        </div>
-        <div id="recap_pager" class="recap-pager"></div>
-        <input type="text" id="recap_rek_input" class="recap-rek-inp" placeholder="Nama/ No rek" oninput="simpanRekapRekening()">
+
+        <button class="primary" id="btnEkspor">Ekspor</button>
       </div>
-    </details>
-  </div>
 
-  <div class="box">
-    <details style="margin:0;border:none;padding:0;background:transparent">
-      <summary style="cursor:pointer;font-weight:bold;color:#0052a3;font-size:13px;padding:4px 0">📖 Panduan Kode Input Lengkap (Klik untuk buka/tutup)</summary>
-      <table class="tbl cd" style="margin-top:8px">
-        <tr><th>KODE</th><th>FUNGSI</th><th>CONTOH</th></tr>
-        <tr><td><b>. , spasi</b></td><td>Pemisah Angka</td><td>12.123,1234 x 10rb</td></tr>
-        <tr><td><b>x = * @</b></td><td>Pengali Harga (+ rb)</td><td>12x10 | 123=20rb | 12*50</td></tr>
-        <tr><td><b>/ .</b></td><td>Pemisah Harga (4D/3D/2D)</td><td>1646 x 25.25.65 | S 1234=5/5/10</td></tr>
-        <tr><td><b>S</b></td><td>SET (4D/3D/2D)</td><td>S 1234.4123 = 5/5/10</td></tr>
-        <tr><td><b>BBSET / BBFS</b></td><td>Bolak-Balik (Max 10)</td><td>1234.1333 BBset 5.5.10</td></tr>
-        <tr><td><b>4B / 3B / 2B</b></td><td>BB 4 / 3 / 2 Angka</td><td>4B 12345 x 10rb</td></tr>
-        <tr><td><b>KPL / EKR (1 digit)</b></td><td>Jalur 2D Kepala / Ekor</td><td>KPL 8 x 10 | EKR 5 x 10</td></tr>
-        <tr><td><b>KPL / EKR (5 digit / kata)</b></td><td>TRHN (Kepala=d3, Ekor=d4)</td><td>KPL GANJIL x 1000 | EKR 34567 x 500</td></tr>
-        <tr><td><b>Depan / Belakang</b></td><td>TRHN 2D depan & 2D belakang</td><td>GENAP GANJIL / GANJIL GENAP x 1000</td></tr>
-        <tr><td><b>SH / SHIO</b></td><td>SHIO (1 - 12)</td><td>SH 1.2.3 x 25rb</td></tr>
-        <tr><td><b>CLK / CB</b></td><td>Colok Bebas</td><td>CB 1.2 x 100rb | CLRT 2 x 10</td></tr>
-        <tr><td><b>CLRT / CL / *CLRT</b></td><td>Clurit 2D (2.1 → 21; 1 digit → CLK)</td><td>Clrt 2.1 x 10 | Clrt 1/2 x 10</td></tr>
-        <tr><td><b>CN / NAGA</b></td><td>Colok Naga (3D)</td><td>CN 123 x 100</td></tr>
-        <tr><td><b>CJA/CJP/CJK/CJE</b></td><td>Colok Jitu AS/Kop/Kep/Ekor</td><td>CJA 1.2=50 | CJE 1=50</td></tr>
-        <tr><td><b>TJ / besar/ganjil</b></td><td>Kombinasi (2D)</td><td>TJ = 100</td></tr>
-        <tr><td><b>TRH / TRHN</b></td><td>Saldo Pasti</td><td>besar trhn -1000</td></tr>
-      </table>
-    </details>
-  </div>
-
-  <div id="admin_user_box" class="box" style="display:none">
-    <details style="margin:0;border:none;padding:0;background:transparent">
-      <summary style="cursor:pointer;font-weight:bold;color:#0052a3;font-size:13px;padding:4px 0">👤 Kelola User ID & Tim (Khusus Admin)</summary>
-      <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
-        <div style="display:flex;flex-wrap:wrap;gap:6px">
-          <input type="text" id="new_uid" placeholder="User ID baru" class="inp" style="flex:1;min-width:105px;max-width:none;text-align:left;padding:0 10px;font-weight:normal">
-          <input type="text" id="new_pwd" placeholder="Password baru" class="inp" style="flex:1;min-width:105px;max-width:none;text-align:left;padding:0 10px;font-weight:normal">
-          <select id="new_role" onchange="syncNewUserTeamRequirement()" class="inp" style="flex:1;min-width:95px;max-width:none;padding:0 6px;font-size:12px">
-            <option value="user">Role: user</option>
-            <option value="demo">Role: demo (2 hari)</option>
-          </select>
-          <select id="new_team" class="inp" style="flex:1;min-width:105px;max-width:none;padding:0 6px;font-size:12px">
-            <option value="">-- Wajib Pilih Tim --</option>
-          </select>
-          <button type="button" onclick="tambahUser()" class="btn-sm" style="background:#16a34a;padding:0 12px;height:36px">+ Buat</button>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-          <input type="text" id="new_team_name" placeholder="Nama Tim baru (misal: Team D)" class="inp" style="flex:1;min-width:130px;max-width:none;text-align:left;padding:0 10px;font-weight:normal;height:32px;font-size:12px">
-          <button type="button" onclick="tambahTimBaru()" class="btn-sm" style="background:#0284c7;padding:0 10px;height:32px;font-size:11px">+ Tambah Tim</button>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-          <select id="sel_del_team" class="inp" style="flex:1;min-width:140px;max-width:none;height:32px;font-size:12px;text-align:left;padding:0 8px">
-            <option value="">-- Pilih Tim untuk Dihapus --</option>
-          </select>
-          <button type="button" onclick="hapusTimTerpilih()" class="btn-sm" style="background:#dc2626;padding:0 10px;height:32px;font-size:11px">Hapus Tim</button>
-        </div>
-        <div id="admin_team_controls" style="display:none;flex-direction:column;gap:8px;padding:8px;border:1px solid var(--border-sub);border-radius:8px;background:var(--bg-soft)">
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
-            <div style="font-size:11.5px"><b>Tim Tampilan:</b> <span id="lbl_admin_view_team">-</span></div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-              <label style="font-size:11px">Pantau Tim:
-                <select id="sel_view_team" onchange="gantiTimPantau()" style="height:28px;border-radius:5px;border:1px solid var(--border-inp);background:var(--inp-bg);color:var(--inp-fg);font-size:11px;font-weight:bold;padding:0 6px"></select>
-              </label>
-              <label style="font-size:11px">Posisi Edit Admin:
-                <select id="sel_admin_pos" onchange="pindahPosisiAdmin()" style="height:28px;border-radius:5px;border:1px solid var(--border-inp);background:var(--inp-bg);color:var(--inp-fg);font-size:11px;font-weight:bold;padding:0 6px"></select>
-              </label>
-            </div>
-          </div>
-          <div style="border-top:1px dashed var(--border-sub);padding-top:8px">
-            <div style="font-size:11.5px;font-weight:bold;margin-bottom:6px">🎛️ Akses Menu Diskon / Hadiah per Tim (Default Tim Baru: CLK, Clurit & TRH)</div>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
-              <select id="sel_menu_team" onchange="loadTeamMenuChecklist()" class="inp" style="flex:1;min-width:140px;max-width:none;height:30px;font-size:11.5px;text-align:left;padding:0 8px"></select>
-              <button type="button" onclick="simpanMenuTim()" class="btn-sm" style="background:#0284c7;height:30px;padding:0 12px;font-size:11px">Oke / Terapkan</button>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px">
-              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="chk_team_menu_cn"> <b>CN</b></label>
-              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="chk_team_menu_cj"> <b>CJ</b></label>
-              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="chk_team_menu_komb"> <b>Kombinasi 2D</b></label>
-              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="chk_team_menu_sh"> <b>SH</b></label>
-              <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="chk_team_menu_5050"> <b>50-50</b></label>
-            </div>
-          </div>
-        </div>
-        <div style="font-size:11px;color:var(--text-muted)">Salah tim? Hapus user lalu buat ulang di tim yang benar (tidak ada pindah tim user). Akun demo berlaku 2 hari & otomatis terhapus.</div>
-                <div id="admin_audit_box" style="border-top:1px dashed var(--border-sub);padding-top:8px">
-          <div style="font-size:11.5px;font-weight:bold;margin-bottom:6px">📜 Audit Log Tindakan User (Khusus Admin • 2 Bulan Terakhir)</div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
-            <select id="log_filter_team" class="inp" style="flex:1;min-width:110px;max-width:none;height:30px;font-size:11px;text-align:left;padding:0 6px" onchange="muatAuditLogAdmin()">
-              <option value="">Semua Tim</option>
-            </select>
-            <input type="text" id="log_filter_user" placeholder="Filter User ID..." class="inp" style="flex:1;min-width:110px;max-width:none;height:30px;font-size:11px;text-align:left;padding:0 8px;font-weight:normal" oninput="muatAuditLogAdmin()">
-            <button type="button" onclick="muatAuditLogAdmin()" class="btn-sm" style="background:#0284c7;height:30px;padding:0 10px;font-size:11px">🔄 Muat Log</button>
-            <button type="button" onclick="downloadAuditLogCSV()" class="btn-sm" style="background:#16a34a;height:30px;padding:0 10px;font-size:11px">⬇️ Download CSV</button>
-          </div>
-          <div style="max-height:180px;overflow:auto">
-            <table class="tbl cd" id="tbl_audit_logs">
-              <thead><tr><th>Waktu</th><th>User</th><th>Tim</th><th>Aksi</th><th>Target</th><th>Perubahan</th></tr></thead>
-              <tbody id="tb_audit_logs"><tr><td colspan="6">Klik "Muat Log" setelah login Admin.</td></tr></tbody>
-            </table>
-          </div>
-        </div>
-
-        <table class="tbl cd" style="margin-top:2px">
-          <thead><tr><th>User ID</th><th>Tim</th><th>Role</th><th>Masa / Kuota</th><th>Aksi</th></tr></thead>
-          <tbody id="tb_users"></tbody>
-        </table>
+      <!-- Result Input -->
+      <div class="result-row">
+        <label for="resultInput" style="font-size:0.86rem; color:var(--muted);">
+          Result (klik untuk otomatis kosong):
+        </label>
+        <input
+          type="text"
+          id="resultInput"
+          value="8899"
+          maxlength="4"
+          style="width:120px; text-align:center; font-weight:700; letter-spacing:1px;"
+        />
       </div>
-    </details>
+
+      <!-- Ringkasan Realtime -->
+      <div class="summary-grid">
+        <div class="stat">
+          <div class="k">Customer Terpilih</div>
+          <div class="v" id="statCustomer">Tonny</div>
+        </div>
+        <div class="stat">
+          <div class="k">Total Baris</div>
+          <div class="v" id="statLines">0</div>
+        </div>
+        <div class="stat">
+          <div class="k">Estimasi Nominal (Realtime)</div>
+          <div class="v" id="statTotal">0</div>
+        </div>
+        <div class="stat">
+          <div class="k">Status Result</div>
+          <div class="v" id="statResult">8899</div>
+        </div>
+      </div>
+
+      <div class="status-msg" id="statusMessage"></div>
+    </div>
   </div>
 
-  <div style="text-align:center;font-size:12px;color:var(--text-muted);margin:6px 0 4px">
-    User: <b id="lbl_user" style="color:#0052a3">-</b>
+  <!-- Popup / Modal -->
+  <div class="modal-backdrop" id="popupModal">
+    <div class="modal">
+      <h3 id="popupTitle">Informasi</h3>
+      <p id="popupMessage"></p>
+      <div class="modal-actions">
+        <button class="primary" id="popupClose">OK</button>
+      </div>
+    </div>
   </div>
 
-<script>
-const USERS_KEY = "kalkulator_oioi_users_v2";
-const TEAMS_KEY = "kalkulator_oioi_teams_v2";
-const ADMIN_POS_KEY = "kalkulator_oioi_admin_pos_v2";
-const DEMO_STATE_KEY = "kalkulator_oioi_demo_state_v2";
-const STORAGE_KEY = "kalkulator_dvn_customers_v2";
-const DRAFT_KEY = "kalkulator_dvn_drafts_v2";
-const THEME_KEY = "kalkulator_oioi_theme";
-const REMEMBER_KEY = "kalkulator_oioi_remember_v1";
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI SUPABASE & STATE APLIKASI
+    // =========================================================================
+    const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const supabaseClient =
+      window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT_ID")
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
 
-const ADMIN_UID = "Dvn4d";
-const ADMIN_PWD = "Mamam1624@";
-const DEMO_TTL_MS = 2 * 24 * 60 * 60 * 1000; // 2 hari
-const DEMO_MAX_QUOTA = 11; // maksimal 11x, lebih dari 11x muncul popup
-const DEMO_MAX_CUST = 2;
+    const STORAGE_SESSION_KEY = "oioi_dvn_session_v1";
+    const STORAGE_CUSTOMERS_KEY = "oioi_dvn_customers_v1";
+    const STORAGE_DEMO_USAGE_KEY = "oioi_dvn_demo_rapikan_count_v1";
+    const DEMO_RAPIKAN_LIMIT = 3;
+    const DEMO_LIMIT_MESSAGE = "batas penggunaan fitur ini telah habis, silahkan hubungi pemilik :)";
 
-const fieldIds = ["d2","d3","d4","h2","h3","h4","dcb","hcb","hcb2","dcg","hcg","dcn","hcn","dcj","hcj","dsh","hsh","d50","h50","dkm","hkm"];
-const advSettingIds = ["dcb","hcb","hcb2","dcg","hcg","dcn","hcn","dcj","hcj","dsh","hsh","d50","h50","dkm","hkm"];
-const $ = id => document.getElementById(id), fmt = n => n.toLocaleString("id-ID");
-const defaultValues = {};
-let excelTSV = "";
+    // Akun fallback lokal jika Supabase belum dikonfigurasi / sedang offline
+    const LOCAL_FALLBACK_USERS = [
+      { username: "admin", password: "123", role: "admin", active: true },
+      { username: "member1", password: "123", role: "member", active: true },
+      { username: "demo", password: "", role: "demo", active: true }
+    ];
 
-let currentRole = ""; // "admin" | "user" | "demo"
-let currentUserId = "";
-let currentUserTeam = "";
-let viewingTeam = "";
-let adminPosTeam = "Team A";
-
-const POPUP_LIMIT = "Batas hitung telah habis !\nuntuk dapat menggunakan fitur ini silahkan menghubungi pemilik !";
-const POPUP_EXPORT = "mohon maaf, harap hubungi pemilik :)";
-const POPUP_ADV_LOCK = "sorry, agar dapat melakukan perubahan harap hubungi pemilik, terimakasih :)";
-
-const safeJson = (raw, fallback) => {
-  try {
-    const val = JSON.parse(raw);
-    return (val === null || val === undefined) ? fallback : val;
-  } catch { return fallback; }
-};
-
-
-const TEAM_MENUS_KEY = "kalkulator_oioi_team_menus_v1";
-const EXTRA_MENU_DEFS = [
-  { key: "cn", chkId: "chk_team_menu_cn", rowId: "row_menu_cn", inputIds: ["dcn", "hcn"], betTypes: ["CN"] },
-  { key: "cj", chkId: "chk_team_menu_cj", rowId: "row_menu_cj", inputIds: ["dcj", "hcj"], betTypes: ["CJ"] },
-  { key: "komb", chkId: "chk_team_menu_komb", rowId: "row_menu_komb", inputIds: ["dkm", "hkm"], betTypes: ["KOMB"] },
-  { key: "sh", chkId: "chk_team_menu_sh", rowId: "row_menu_sh", inputIds: ["dsh", "hsh"], betTypes: ["SHIO"] },
-  { key: "m50", chkId: "chk_team_menu_5050", rowId: "row_menu_5050", inputIds: ["d50", "h50"], betTypes: ["5050"] }
-];
-const DEFAULT_NEW_TEAM_MENUS = { cn: false, cj: false, komb: false, sh: true, m50: true };
-const DEFAULT_BASE_TEAM_MENUS = { cn: true, cj: true, komb: true, sh: true, m50: true };
-
-function getTeamMenusMap() {
-  const v = safeJson(localStorage.getItem(TEAM_MENUS_KEY), {});
-  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
-}
-function setTeamMenusMap(m) {
-  localStorage.setItem(TEAM_MENUS_KEY, JSON.stringify(m));
-}
-function ensureTeamMenus(teamName, isBrandNewTeam = false) {
-  const map = getTeamMenusMap();
-  if (!map[teamName]) {
-    map[teamName] = Object.assign({}, isBrandNewTeam ? DEFAULT_NEW_TEAM_MENUS : DEFAULT_BASE_TEAM_MENUS);
-    setTeamMenusMap(map);
-  }
-  return map[teamName];
-}
-function getEffectiveTeamMenus() {
-  if (currentRole === "demo") {
-    const uInfo = getUsers()[currentUserId] || {};
-    const t = uInfo.team || "Demo";
-    return Object.assign({}, DEFAULT_BASE_TEAM_MENUS, getTeamMenusMap()[t] || {});
-  }
-  const t = viewingTeam || currentUserTeam || "Team A";
-  return Object.assign({}, DEFAULT_BASE_TEAM_MENUS, ensureTeamMenus(t, false));
-}
-function applyTeamMenusUI() {
-  const menus = getEffectiveTeamMenus();
-  EXTRA_MENU_DEFS.forEach(def => {
-    const row = $(def.rowId);
-    const enabled = menus[def.key] !== false;
-    if (row) row.style.display = enabled ? "" : "none";
-  });
-}
-function loadTeamMenuChecklist() {
-  const sel = $("sel_menu_team");
-  if (!sel) return;
-  const teams = getTeams();
-  const t = sel.value || viewingTeam || teams[0];
-  if (!t) return;
-  sel.value = t;
-  const m = ensureTeamMenus(t, false);
-  EXTRA_MENU_DEFS.forEach(def => {
-    const chk = $(def.chkId);
-    if (chk) chk.checked = m[def.key] !== false;
-  });
-}
-function simpanMenuTim() {
-  if (currentRole !== "admin") return alert("Hanya admin yang bisa mengatur menu diskon tim!");
-  const sel = $("sel_menu_team");
-  const t = sel ? sel.value : "";
-  if (!t) return alert("Pilih tim terlebih dahulu!");
-  const map = getTeamMenusMap();
-  const next = {};
-  EXTRA_MENU_DEFS.forEach(def => {
-    const chk = $(def.chkId);
-    next[def.key] = chk ? !!chk.checked : true;
-  });
-  map[t] = next;
-  setTeamMenusMap(map);
-  if (viewingTeam === t) applyTeamMenusUI();
-  alert(`Akses menu diskon untuk ${t} berhasil diterapkan!`);
-}
-window.loadTeamMenuChecklist = loadTeamMenuChecklist;
-window.simpanMenuTim = simpanMenuTim;
-
-function getTeams() {
-  const list = safeJson(localStorage.getItem(TEAMS_KEY), null);
-  if (Array.isArray(list) && list.length) return list;
-  const def = ["Team A", "Team B", "Team C"];
-  localStorage.setItem(TEAMS_KEY, JSON.stringify(def));
-  return def;
-}
-function setTeams(arr) {
-  localStorage.setItem(TEAMS_KEY, JSON.stringify(arr));
-}
-function getAdminPos() {
-  const saved = localStorage.getItem(ADMIN_POS_KEY);
-  const teams = getTeams();
-  if (saved && teams.includes(saved)) return saved;
-  const def = teams.includes("Team A") ? "Team A" : teams[0];
-  localStorage.setItem(ADMIN_POS_KEY, def);
-  return def;
-}
-function setAdminPos(t) {
-  localStorage.setItem(ADMIN_POS_KEY, t);
-  adminPosTeam = t;
-}
-
-// Users structure: { [uid]: { pwd, role: "user"|"demo", team, createdAt } }
-function getUsers() {
-  const v = safeJson(localStorage.getItem(USERS_KEY), {});
-  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
-}
-function setUsers(d) {
-  localStorage.setItem(USERS_KEY, JSON.stringify(d));
-}
-
-async function syncUserToSupabase(uid, userObj) {
-  if (!sbClient || !uid || !userObj) return;
-  try {
-    await sbClient.from("app_users").upsert({
-      user_id: uid,
-      password: userObj.pwd,
-      role: userObj.role || "user",
-      team_id: userObj.team || "",
-      created_at: userObj.createdAt ? new Date(userObj.createdAt).toISOString() : new Date().toISOString()
-    }, { onConflict: "user_id" });
-  } catch (e) {}
-}
-
-async function deleteUserFromSupabase(uid) {
-  if (!sbClient || !uid) return;
-  try {
-    await sbClient.from("app_users").delete().eq("user_id", uid);
-  } catch (e) {}
-}
-
-async function pullRemoteUsers(filterUid) {
-  if (!sbClient) return;
-  try {
-    let q = sbClient.from("app_users").select("user_id, password, role, team_id, created_at");
-    if (filterUid) {
-      q = q.ilike("user_id", filterUid);
-    }
-    const { data, error } = await q;
-    if (!error && Array.isArray(data)) {
-      const localU = getUsers();
-      if (!filterUid) {
-        const remoteMap = {};
-        data.forEach(row => {
-          if (!row || !row.user_id) return;
-          remoteMap[row.user_id] = {
-            pwd: row.password,
-            role: row.role || "user",
-            team: row.team_id || "",
-            createdAt: row.created_at ? Date.parse(row.created_at) : Date.now()
-          };
-        });
-        // Preserve any local-only accounts that haven't been pushed yet
-        Object.keys(localU).forEach(k => {
-          if (!remoteMap[k] && !Object.keys(remoteMap).some(rk => rk.toLowerCase() === k.toLowerCase())) {
-            remoteMap[k] = localU[k];
-          }
-        });
-        setUsers(remoteMap);
-      } else if (data.length) {
-        data.forEach(row => {
-          if (!row || !row.user_id) return;
-          const existingKey = Object.keys(localU).find(k => k.toLowerCase() === String(row.user_id).toLowerCase());
-          if (existingKey && existingKey !== row.user_id) delete localU[existingKey];
-          localU[row.user_id] = {
-            pwd: row.password,
-            role: row.role || "user",
-            team: row.team_id || "",
-            createdAt: row.created_at ? Date.parse(row.created_at) : Date.now()
-          };
-        });
-        setUsers(localU);
+    let appState = {
+      session: {
+        username: "demo",
+        role: "demo",
+        loggedIn: false
+      },
+      activeCustomer: "Tonny",
+      customers: {
+        Tonny: { rawText: "", result: "8899", totalNominal: 0, lineCount: 0, updatedAt: null },
+        Sukawati: { rawText: "", result: "8899", totalNominal: 0, lineCount: 0, updatedAt: null },
+        Henly: { rawText: "", result: "8899", totalNominal: 0, lineCount: 0, updatedAt: null }
       }
-    }
-  } catch (e) {}
-}
-
-// Demo state structure: { [uid]: { hitungCount, rapikanCount, customers: { [name]: settingsObj }, drafts: { [name]: text }, mainSettings: {} } }
-function getDemoStates() {
-  const v = safeJson(localStorage.getItem(DEMO_STATE_KEY), {});
-  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
-}
-function setDemoStates(d) {
-  localStorage.setItem(DEMO_STATE_KEY, JSON.stringify(d));
-}
-function ensureDemoState(uid) {
-  const all = getDemoStates();
-  if (!all[uid]) {
-    all[uid] = {
-      hitungCount: 0,
-      rapikanCount: 0,
-      customers: { "Umum (Default)": null },
-      drafts: {},
-      mainSettings: Object.assign({}, defaultValues)
     };
-    setDemoStates(all);
-  }
-  return all[uid];
-}
-function updateDemoState(uid, fn) {
-  const all = getDemoStates();
-  const st = all[uid] || {
-    hitungCount: 0,
-    rapikanCount: 0,
-    customers: { "Umum (Default)": null },
-    drafts: {},
-    mainSettings: Object.assign({}, defaultValues)
-  };
-  fn(st);
-  all[uid] = st;
-  setDemoStates(all);
-  return st;
-}
 
-// Bersihkan akun demo yang sudah melewati 2 hari
-function purgeExpiredDemos() {
-  const now = Date.now();
-  const users = getUsers();
-  const demoStates = getDemoStates();
-  let changed = false;
-  let expiredActive = false;
+    // Referensi elemen UI
+    const el = {
+      loginPanel: document.getElementById("loginPanel"),
+      sessionPanel: document.getElementById("sessionPanel"),
+      loginUsername: document.getElementById("loginUsername"),
+      loginPassword: document.getElementById("loginPassword"),
+      btnLogin: document.getElementById("btnLogin"),
+      btnDemoMode: document.getElementById("btnDemoMode"),
+      btnLogout: document.getElementById("btnLogout"),
+      roleBadge: document.getElementById("roleBadge"),
+      activeUserLabel: document.getElementById("activeUserLabel"),
+      syncStatus: document.getElementById("syncStatus"),
 
-  Object.keys(users).forEach(uid => {
-    const u = users[uid];
-    if (u && u.role === "demo") {
-      const exp = (u.createdAt || now) + DEMO_TTL_MS;
-      if (now >= exp) {
-        delete users[uid];
-        delete demoStates[uid];
-        changed = true;
-        if (currentRole === "demo" && currentUserId === uid) {
-          expiredActive = true;
-        }
-      }
-    }
-  });
+      lineNumbers: document.getElementById("lineNumbers"),
+      rawInput: document.getElementById("rawInput"),
+      btnRapikan: document.getElementById("btnRapikan"),
+      btnSalinHasil: document.getElementById("btnSalinHasil"),
+      btnHapusInput: document.getElementById("btnHapusInput"),
+      demoQuotaLabel: document.getElementById("demoQuotaLabel"),
 
-  if (changed) {
-    setUsers(users);
-    setDemoStates(demoStates);
-    populateDemoLoginDropdown();
-    if (currentRole === "admin") renderUserTable();
-  }
+      btnSimpan: document.getElementById("btnSimpan"),
+      customerSelect: document.getElementById("customerSelect"),
+      realtimeTargetLabel: document.getElementById("realtimeTargetLabel"),
+      btnEkspor: document.getElementById("btnEkspor"),
 
-  if (expiredActive) {
-    alert("Masa aktif akun demo (2 hari) telah berakhir dan akun otomatis dihapus.");
-    kunciApp();
-  }
-}
+      resultInput: document.getElementById("resultInput"),
+      statCustomer: document.getElementById("statCustomer"),
+      statLines: document.getElementById("statLines"),
+      statTotal: document.getElementById("statTotal"),
+      statResult: document.getElementById("statResult"),
+      statusMessage: document.getElementById("statusMessage"),
 
-function syncNewUserTeamRequirement() {
-  const roleEl = $("new_role");
-  const teamEl = $("new_team");
-  if (!roleEl || !teamEl) return;
-  const isDemo = roleEl.value === "demo";
-  const firstOpt = teamEl.options && teamEl.options[0];
-  if (firstOpt && firstOpt.value === "") {
-    firstOpt.textContent = isDemo ? "-- Opsional (Demo) --" : "-- Wajib Pilih Tim --";
-  }
-}
-
-function populateTeamSelects() {
-  const teams = getTeams();
-  const newTeamSel = $("new_team");
-  if (newTeamSel) {
-    const cur = newTeamSel.value;
-    const isDemo = ($("new_role") && $("new_role").value === "demo");
-    newTeamSel.innerHTML = `<option value="">${isDemo ? "-- Opsional (Demo) --" : "-- Wajib Pilih Tim --"}</option>` +
-      teams.map(t => `<option value="${t}">${t}</option>`).join("");
-    if (teams.includes(cur)) newTeamSel.value = cur;
-  }
-  const delTeamSel = $("sel_del_team");
-  if (delTeamSel) {
-    const curDel = delTeamSel.value;
-    delTeamSel.innerHTML = '<option value="">-- Pilih Tim untuk Dihapus --</option>' +
-      teams.map(t => `<option value="${t}">${t}</option>`).join("");
-    if (teams.includes(curDel)) delTeamSel.value = curDel;
-  }
-  const viewSel = $("sel_view_team");
-  if (viewSel) {
-    viewSel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join("");
-    if (viewingTeam) viewSel.value = viewingTeam;
-  }
-  const menuTeamSel = $("sel_menu_team");
-  if (menuTeamSel) {
-    const curM = menuTeamSel.value;
-    menuTeamSel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join("");
-    if (teams.includes(curM)) menuTeamSel.value = curM;
-    else if (viewingTeam && teams.includes(viewingTeam)) menuTeamSel.value = viewingTeam;
-    loadTeamMenuChecklist();
-  }
-  const posSel = $("sel_admin_pos");
-  if (posSel) {
-    posSel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join("");
-    posSel.value = adminPosTeam;
-  }
-}
-
-function tambahTimBaru() {
-  if (currentRole !== "admin") return alert("Hanya admin yang bisa menambah tim!");
-  const raw = ($("new_team_name").value || "").trim();
-  if (!raw) return alert("Masukkan nama tim baru!");
-  const teams = getTeams();
-  if (teams.some(t => t.toLowerCase() === raw.toLowerCase())) {
-    return alert("Nama tim tersebut sudah ada!");
-  }
-  teams.push(raw);
-  setTeams(teams);
-  ensureTeamMenus(raw, true);
-  $("new_team_name").value = "";
-  populateTeamSelects();
-  if ($("new_team")) $("new_team").value = raw;
-  alert("Tim " + raw + " ditambahkan!");
-}
-
-function hapusTimTerpilih() {
-  if (currentRole !== "admin") return alert("Hanya admin yang bisa menghapus tim!");
-  const target = ($("sel_del_team") && $("sel_del_team").value) || ($("new_team_name") && $("new_team_name").value.trim()) || ($("new_team") && $("new_team").value) || "";
-  const teams = getTeams();
-  const matched = teams.find(t => t.toLowerCase() === target.toLowerCase());
-  if (!matched) {
-    return alert("Pilih tim di dropdown '-- Wajib Pilih Tim --' atau ketik nama tim yang ingin dihapus!");
-  }
-  if (teams.length <= 1) {
-    return alert("Minimal harus ada 1 tim tersisa!");
-  }
-  const users = getUsers();
-  const usedByUser = Object.keys(users).some(uid => (users[uid].team || "").toLowerCase() === matched.toLowerCase());
-  if (usedByUser) {
-    return alert(`Tim "${matched}" masih dipakai oleh user! Hapus user di tim tersebut terlebih dahulu.`);
-  }
-  if (!confirm(`Hapus tim "${matched}"?`)) return;
-  const nextTeams = teams.filter(t => t !== matched);
-  setTeams(nextTeams);
-  if (adminPosTeam === matched) {
-    setAdminPos(nextTeams[0]);
-  }
-  if (viewingTeam === matched) {
-    viewingTeam = adminPosTeam;
-  }
-  if ($("new_team_name") && $("new_team_name").value.trim().toLowerCase() === matched.toLowerCase()) {
-    $("new_team_name").value = "";
-  }
-  populateTeamSelects();
-  renderUserTable();
-  refreshTeamHeaderUI();
-  muatDaftarCustomer();
-  alert(`Tim "${matched}" berhasil dihapus!`);
-}
-
-function populateDemoLoginDropdown() {
-  purgeExpiredDemos();
-}
-
-function renderUserTable() {
-  purgeExpiredDemos();
-  const tb = $("tb_users"); if (!tb) return;
-  const u = getUsers();
-  const dStates = getDemoStates();
-  const now = Date.now();
-  let html = `<tr><td><b>${ADMIN_UID}</b></td><td>${adminPosTeam} (Posisi)</td><td>admin</td><td>-</td><td>-</td></tr>`;
-  Object.keys(u).forEach(k => {
-    const info = u[k];
-    const role = info.role || "user";
-    let meta = "-";
-    if (role === "demo") {
-      const remMs = Math.max(0, (info.createdAt || now) + DEMO_TTL_MS - now);
-      const remHours = Math.ceil(remMs / (1000 * 60 * 60));
-      const st = dStates[k] || { hitungCount: 0, rapikanCount: 0 };
-      meta = `Sisa ~${remHours}j • H:${st.hitungCount}/${DEMO_MAX_QUOTA} • R:${st.rapikanCount}/${DEMO_MAX_QUOTA}`;
-    }
-    html += `<tr><td><b>${k}</b></td><td>${info.team || "-"}</td><td>${role}</td><td style="font-size:10px">${meta}</td><td><button type="button" onclick="hapusUser('${k}')" style="background:#dc2626;color:#fff;border:none;border-radius:4px;padding:3px 7px;font-size:11px;cursor:pointer">Hapus</button></td></tr>`;
-  });
-  tb.innerHTML = html;
-}
-
-function tambahUser() {
-  if (currentRole !== "admin") return alert("Hanya admin yang bisa membuat user!");
-  const uidEl = $("new_uid");
-  const pwdEl = $("new_pwd");
-  const roleEl = $("new_role");
-  const teamEl = $("new_team");
-  const uid = uidEl ? uidEl.value.trim() : "";
-  const pwd = pwdEl ? pwdEl.value : "";
-  const role = roleEl ? roleEl.value : "user";
-  const rawTeam = teamEl ? teamEl.value : "";
-  if (!uid || !pwd) return alert("Isi User ID dan Password baru!");
-  if (role !== "demo" && !rawTeam) return alert("Wajib memilih Tim untuk user baru!");
-  const team = role === "demo" ? (rawTeam || "Demo") : rawTeam;
-  if (uid.toLowerCase() === ADMIN_UID.toLowerCase()) return alert("User ID tersebut sudah dipakai Admin!");
-  const u = getUsers() || {};
-  const existingKey = Object.keys(u).find(k => k.toLowerCase() === uid.toLowerCase());
-  if (existingKey && existingKey !== uid) delete u[existingKey];
-  u[uid] = {
-    pwd: pwd,
-    role: role === "demo" ? "demo" : "user",
-    team: team,
-    createdAt: Date.now()
-  };
-  setUsers(u);
-  syncUserToSupabase(uid, u[uid]);
-  if (role === "demo") {
-    const ds = getDemoStates();
-    ds[uid] = {
-      hitungCount: 0,
-      rapikanCount: 0,
-      customers: { "Umum (Default)": null },
-      drafts: {},
-      mainSettings: Object.assign({}, defaultValues)
+      popupModal: document.getElementById("popupModal"),
+      popupTitle: document.getElementById("popupTitle"),
+      popupMessage: document.getElementById("popupMessage"),
+      popupClose: document.getElementById("popupClose")
     };
-    setDemoStates(ds);
-  }
-  if (uidEl) uidEl.value = "";
-  if (pwdEl) pwdEl.value = "";
-  if (teamEl) teamEl.value = "";
-  renderUserTable();
-  alert(`Akun ${uid} (${role === "demo" ? "DEMO 2 hari" : "user"}) di ${team} berhasil dibuat!`);
-}
 
-function hapusUser(uid) {
-  if (currentRole !== "admin") return;
-  if (!confirm("Hapus user " + uid + "?")) return;
-  const u = getUsers();
-  delete u[uid];
-  setUsers(u);
-  deleteUserFromSupabase(uid);
-  const ds = getDemoStates();
-  delete ds[uid];
-  setDemoStates(ds);
-  populateDemoLoginDropdown();
-  renderUserTable();
-}
-
-// Scoped storage keys per team for regular users & admin
-function teamCustKey(team) { return `${STORAGE_KEY}::${team}`; }
-function teamDraftKey(team) { return `${DRAFT_KEY}::${team}`; }
-
-function getCustomers() {
-  if (currentRole === "demo") {
-    const c = ensureDemoState(currentUserId).customers;
-    return (c && typeof c === "object" && !Array.isArray(c)) ? c : { "Umum (Default)": null };
-  }
-  const t = viewingTeam || currentUserTeam || "Team C";
-  const v = safeJson(localStorage.getItem(teamCustKey(t)), { "Umum (Default)": null });
-  return (v && typeof v === "object" && !Array.isArray(v)) ? v : { "Umum (Default)": null };
-}
-function setCustomers(d) {
-  if (currentRole === "demo") {
-    updateDemoState(currentUserId, st => { st.customers = d; });
-    return;
-  }
-  const t = viewingTeam || currentUserTeam || "Team C";
-  localStorage.setItem(teamCustKey(t), JSON.stringify(d));
-}
-function getDrafts() {
-  if (currentRole === "demo") {
-    const dr = ensureDemoState(currentUserId).drafts;
-    return (dr && typeof dr === "object" && !Array.isArray(dr)) ? dr : {};
-  }
-  const t = viewingTeam || currentUserTeam || "Team C";
-  const v = safeJson(localStorage.getItem(teamDraftKey(t)), {});
-  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
-}
-function setDrafts(d) {
-  if (currentRole === "demo") {
-    updateDemoState(currentUserId, st => { st.drafts = d; });
-    return;
-  }
-  const t = viewingTeam || currentUserTeam || "Team C";
-  localStorage.setItem(teamDraftKey(t), JSON.stringify(d));
-}
-
-const formVals = () => Object.fromEntries(fieldIds.map(id => [id, $(id).value]));
-
-// Cek apakah user saat ini boleh melakukan aksi mengubah data pada tim yang sedang dilihat
-function canModifyCurrentTeam() {
-  purgeExpiredDemos();
-  if (currentRole === "demo") return true;
-  if (currentRole === "admin") {
-    if (viewingTeam !== adminPosTeam) {
-      alert(`Anda sedang memantau ${viewingTeam}, sedangkan posisi edit Admin ada di ${adminPosTeam}. Pindahkan posisi edit Admin ke ${viewingTeam} terlebih dahulu untuk mengubah data.`);
-      return false;
+    function showPopup(title, message) {
+      el.popupTitle.textContent = title;
+      el.popupMessage.textContent = message;
+      el.popupModal.classList.add("show");
     }
-    return true;
-  }
-  return viewingTeam === currentUserTeam;
-}
 
-function gantiTimPantau() {
-  if (currentRole !== "admin") return;
-  viewingTeam = $("sel_view_team").value;
-  refreshTeamHeaderUI();
-  muatDaftarCustomer();
-}
-
-function pindahPosisiAdmin() {
-  if (currentRole !== "admin") return;
-  const nextPos = $("sel_admin_pos").value;
-  setAdminPos(nextPos);
-  viewingTeam = nextPos;
-  $("sel_view_team").value = nextPos;
-  refreshTeamHeaderUI();
-  muatDaftarCustomer();
-  alert("Posisi edit Admin dipindahkan ke " + nextPos + ".");
-}
-
-function refreshTeamHeaderUI() {
-  const lblTeam = $("lbl_active_team");
-  const badge = $("lbl_role_badge");
-  const adminCtrl = $("admin_team_controls");
-  const demoInfo = $("demo_quota_info");
-
-  if (currentRole === "demo") {
-    const uInfo = getUsers()[currentUserId] || {};
-    lblTeam.textContent = (uInfo.team || "Demo") + " (Mode Uji Coba Bersih)";
-    badge.className = "badge-demo";
-    badge.textContent = "DEMO";
-    if (adminCtrl) adminCtrl.style.display = "none";
-    applyTeamMenusUI();
-    const st = ensureDemoState(currentUserId);
-    const remMs = Math.max(0, ((uInfo.createdAt || Date.now()) + DEMO_TTL_MS) - Date.now());
-    const remHours = Math.ceil(remMs / (1000 * 60 * 60));
-    if (demoInfo) {
-      demoInfo.style.display = "block";
-      demoInfo.textContent = `Sisa masa aktif ~${remHours} jam • Kuota Hitung: ${st.hitungCount}/${DEMO_MAX_QUOTA} • Kuota Rapikan: ${st.rapikanCount}/${DEMO_MAX_QUOTA}`;
+    function setStatus(msg) {
+      el.statusMessage.textContent = msg;
     }
-    applyDemoRapikanLockUI(st.rapikanCount >= DEMO_MAX_QUOTA);
-  } else {
-    lblTeam.textContent = viewingTeam || "-";
-    badge.className = "badge-info";
-    applyTeamMenusUI();
-    const lblAdminView = $("lbl_admin_view_team");
-    if (lblAdminView) lblAdminView.textContent = viewingTeam || "-";
-    if (currentRole === "admin") {
-      badge.textContent = viewingTeam === adminPosTeam ? `ADMIN • EDIT AKTIF (${adminPosTeam})` : `ADMIN • PANTAU SAJA (Edit di ${adminPosTeam})`;
-      if (adminCtrl) adminCtrl.style.display = "flex";
-    } else {
-      badge.textContent = "USER TIM";
-      if (adminCtrl) adminCtrl.style.display = "none";
-    }
-    if (demoInfo) demoInfo.style.display = "none";
-    applyDemoRapikanLockUI(false);
-  }
-  try {
-    runMonthlyTueSatCleanupAndNotice();
-    if (currentRole !== "demo") {
-      populateRecapPlayerControls();
-      tampilkanTabelRecapPlayer();
-    }
-  } catch (e) {}
-}
 
-function applyDemoRapikanLockUI(isExhausted) {
-  const det = $("details_rapikan");
-  const body = $("rapikan_body");
-  const lockedMsg = $("demo_rapikan_locked");
-  if (!det || !body || !lockedMsg) return;
-  if (currentRole === "demo" && isExhausted) {
-    det.open = false;
-    body.style.display = "none";
-    lockedMsg.style.display = "block";
-  } else {
-    body.style.display = "block";
-    lockedMsg.style.display = "none";
-  }
-}
-
-function onClickSummaryRapikan(ev) {
-  purgeExpiredDemos();
-  if (currentRole === "demo") {
-    const st = ensureDemoState(currentUserId);
-    if (st.rapikanCount >= DEMO_MAX_QUOTA) {
-      ev.preventDefault();
-      applyDemoRapikanLockUI(true);
-      alert(POPUP_LIMIT);
-    }
-  }
-}
-
-// Kunci input setting lanjutan (Diskon / Kei & Hadiah Lainnya) untuk user demo
-function bindDemoAdvancedSettingsLock() {
-  advSettingIds.forEach(id => {
-    const inp = $(id);
-    if (!inp) return;
-    inp.addEventListener("pointerdown", () => {
-      if (currentRole === "demo") {
-        inp.dataset.prevVal = inp.value || defaultValues[id] || "";
-        return;
-      }
-      if (inp.value !== "") inp.dataset.prevVal = inp.value;
-      inp.value = "";
+    el.popupClose.addEventListener("click", () => {
+      el.popupModal.classList.remove("show");
     });
-    inp.addEventListener("focus", () => {
-      if (currentRole === "demo") return;
-      if (inp.value !== "") inp.dataset.prevVal = inp.value;
-      inp.value = "";
-    });
-    inp.addEventListener("input", () => {
-      if (currentRole === "demo") {
-        inp.value = inp.dataset.prevVal ?? defaultValues[id];
-      }
-    });
-    inp.addEventListener("blur", () => {
-      if (currentRole === "demo") {
-        inp.value = inp.dataset.prevVal ?? defaultValues[id];
-        return;
-      }
-      if (inp.value.trim() === "") {
-        inp.value = inp.dataset.prevVal ?? defaultValues[id] ?? "";
-      }
-    });
-  });
-}
 
-function updateLineNums() {
-  const count = $("in_txt").value.split(/\r?\n/).length || 1;
-  $("line_nums").textContent = Array.from({ length: count }, (_, i) => i + 1).join("\n");
-}
-function syncScroll() { $("line_nums").scrollTop = $("in_txt").scrollTop; }
-const UMUM_CUST_NAME = "Umum (Default)";
-let activePasaranState = "";
-let lastCalcTotals = null;
-let recapCurrentPage = 1;
-let recapVisibleRange = null;
-
-function saveCurrentDraft() {
-  const nama = $("sel_cust").value; if (!nama) return;
-  if (nama === UMUM_CUST_NAME) return;
-  if (currentRole !== "demo" && !canModifyCurrentTeam()) return;
-  const dr = getDrafts(); dr[nama] = $("in_txt").value; setDrafts(dr);
-}
-function onTxtInput() { updateLineNums(); saveCurrentDraft(); }
-function hapusInputCustomer() {
-  if (!canModifyCurrentTeam()) return;
-  $("in_txt").value = "";
-  updateLineNums();
-  saveCurrentDraft();
-  $("box_res").style.display = "none";
-  $("err_box").style.display = "none";
-}
-
-function parseBetPrices(raw, len) {
-  const arr = (raw || "").trim().split(/[./xX]+/).map(s => s.trim()).filter(s => /^\d+$/.test(s)).map(s => Number(s) * 1000);
-  if (len === 4) return { d4: arr[0] ?? 0, d3: arr[1] ?? 0, d2: arr[2] ?? 0 };
-  if (len === 3) return { d4: 0, d3: arr[0] ?? 0, d2: arr[1] ?? 0 };
-  return { d4: 0, d3: 0, d2: arr[0] ?? 0 };
-}
-
-function applyTheme(mode) {
-  const isDark = mode === "dark";
-  document.body.classList.toggle("dark", isDark);
-  document.querySelectorAll(".lbl-theme").forEach(el => {
-    el.textContent = isDark ? "Mode Terang" : "Mode Gelap";
-  });
-}
-function toggleTheme() {
-  const next = document.body.classList.contains("dark") ? "light" : "dark";
-  localStorage.setItem(THEME_KEY, next);
-  applyTheme(next);
-}
-
-function updatePasaranStyle() {
-  const box = $("box_pasaran");
-  const sel = $("sel_pasaran");
-  const sub = $("lbl_pasaran_sub");
-  if (!sel) return;
-  const target = box || sel;
-  target.classList.remove("pasaran-default", "pasaran-sgp", "pasaran-hk", "pasaran-sdy");
-  const val = sel.value;
-  if (val === "SGP") target.classList.add("pasaran-sgp");
-  else if (val === "HK") target.classList.add("pasaran-hk");
-  else if (val === "SDY") target.classList.add("pasaran-sdy");
-  else target.classList.add("pasaran-default");
-  if (sub) sub.textContent = "Pasaran";
-}
-
-function onPasaranChange() {
-  const sel = $("sel_pasaran");
-  const prevPasaran = activePasaranState || (sel ? sel.value : "");
-  const nextVal = sel ? sel.value : "";
-  if (currentRole === "user" && nextVal && nextVal !== prevPasaran) {
-    const curCust = $("sel_cust") ? $("sel_cust").value : "";
-    const curTxt = $("in_txt") ? $("in_txt").value.trim() : "";
-    const dr = getDrafts();
-    const otherWithText = Object.keys(dr).find(k => k !== UMUM_CUST_NAME && k !== curCust && String(dr[k] || "").trim() !== "");
-    const selfOtherWithText = (!otherWithText && curCust !== UMUM_CUST_NAME && curTxt && prevPasaran && prevPasaran !== nextVal) ? curCust : "";
-    const offendingCust = otherWithText || selfOtherWithText;
-    if (offendingCust) {
-      const labelPas = prevPasaran || nextVal;
-      alert(`Harap perhatikan ini ${labelPas} Data Customer ${offendingCust} belum di hapus sebelumnya !`);
-    }
-  }
-  activePasaranState = nextVal;
-  updatePasaranStyle();
-}
-
-window.addEventListener("DOMContentLoaded", () => {
-  try { applyTheme(localStorage.getItem(THEME_KEY) || "light"); } catch (e) {}
-  try { updatePasaranStyle(); } catch (e) {}
-  try {
-    fieldIds.forEach(id => {
-      const el = $(id);
-      if (el) {
-        defaultValues[id] = el.value;
-        el.dataset.prevVal = el.value;
-      }
-    });
-  } catch (e) {}
-  try { adminPosTeam = getAdminPos(); } catch (e) {}
-  try { populateTeamSelects(); } catch (e) {}
-  try { syncNewUserTeamRequirement(); } catch (e) {}
-  try { populateDemoLoginDropdown(); } catch (e) {}
-  try { bindDemoAdvancedSettingsLock(); } catch (e) {}
-  try { runMonthlyTueSatCleanupAndNotice(); populateRecapPlayerControls(); tampilkanTabelRecapPlayer(); } catch (e) {}
-  try { updateLineNums(); } catch (e) {}
-  try { tryAutoLogin(); } catch (e) {}
-});
-
-
-function showPwd(show) {
-  const inp = $("in_pwd");
-  if (!inp) return;
-  inp.type = show ? "text" : "password";
-}
-function saveRememberIfChecked(role, uid, pwd) {
-  const chk = $("chk_remember");
-  if (chk && chk.checked) {
-    localStorage.setItem(REMEMBER_KEY, JSON.stringify({ role, uid, pwd }));
-  } else {
-    localStorage.removeItem(REMEMBER_KEY);
-  }
-}
-function clearRemember() {
-  localStorage.removeItem(REMEMBER_KEY);
-  const chk = $("chk_remember");
-  if (chk) chk.checked = false;
-}
-function tryAutoLogin() {
-  const raw = localStorage.getItem(REMEMBER_KEY);
-  if (!raw) return;
-  const saved = safeJson(raw, null);
-  if (!saved || !saved.uid) return;
-  const chk = $("chk_remember");
-  if (chk) chk.checked = true;
-  $("in_uid").value = saved.uid;
-  $("in_pwd").value = saved.pwd || "";
-  cekLogin(true);
-}
-
-async function cekLogin(isAuto, _fromRemoteSync) {
-  try { purgeExpiredDemos(); } catch (e) {}
-  const uidEl = $("in_uid");
-  const pwdEl = $("in_pwd");
-  const errEl = $("login_err");
-  const uidRaw = (uidEl ? uidEl.value : "").trim();
-  const uidLower = uidRaw.toLowerCase();
-  const pwd = pwdEl ? pwdEl.value : "";
-
-  if (uidLower === ADMIN_UID.toLowerCase() && pwd === ADMIN_PWD) {
-    currentRole = "admin";
-    currentUserId = ADMIN_UID;
-    sessionAdminPwd = pwd;
-    adminPosTeam = getAdminPos();
-    currentUserTeam = adminPosTeam;
-    viewingTeam = adminPosTeam;
-    $("login_screen").style.display = "none";
-    $("app_content").style.display = "block";
-    $("login_err").style.display = "none";
-    if (!isAuto) saveRememberIfChecked("admin", ADMIN_UID, pwd);
-    $("lbl_user").textContent = `${ADMIN_UID} (Admin • ${adminPosTeam})`;
-    $("admin_user_box").style.display = "block";
-    populateTeamSelects();
-    populateAuditLogTeamFilter();
-    populateDemoLoginDropdown();
-    renderUserTable();
-    refreshTeamHeaderUI();
-    muatDaftarCustomer();
-    pullRemoteUsers().then(() => renderUserTable());
-    pullRemoteRecapAndSettings(viewingTeam).then(() => {
-      muatDaftarCustomer();
-      tampilkanTabelRecapPlayer();
-    });
-    muatAuditLogAdmin();
-    $("in_pwd").value = "";
-    return;
-  }
-
-  const users = getUsers();
-  const matchedKey = Object.keys(users).find(k => k.toLowerCase() === uidLower);
-  if (matchedKey && users[matchedKey].pwd === pwd) {
-    const role = users[matchedKey].role || "user";
-    if (role === "demo") {
-      currentRole = "demo";
-      currentUserId = matchedKey;
-      currentUserTeam = users[matchedKey].team;
-      viewingTeam = currentUserTeam;
-      // Isolasi penuh akun demo: reset kalkulator baru setiap kali login akun demo
-      updateDemoState(matchedKey, st => {
-        st.customers = { "Umum (Default)": null };
-        st.drafts = {};
-        st.mainSettings = Object.assign({}, defaultValues);
-      });
-      fieldIds.forEach(id => {
-        $(id).value = defaultValues[id];
-        $(id).dataset.prevVal = defaultValues[id];
-      });
-      $("in_txt").value = "";
-      $("in_res").value = "";
-      $("sel_pasaran").value = "";
-      updatePasaranStyle();
-      $("box_res").style.display = "none";
-      $("err_box").style.display = "none";
-      $("login_screen").style.display = "none";
-      $("app_content").style.display = "block";
-      $("login_err").style.display = "none";
-      if (!isAuto) saveRememberIfChecked("demo", matchedKey, pwd);
-      $("lbl_user").textContent = `${matchedKey} (Demo • ${currentUserTeam})`;
-      $("admin_user_box").style.display = "none";
-      refreshTeamHeaderUI();
-      muatDaftarCustomer("Umum (Default)");
-      $("in_pwd").value = "";
-      return;
-    } else {
-      currentRole = "user";
-      currentUserId = matchedKey;
-      currentUserTeam = users[matchedKey].team;
-      viewingTeam = currentUserTeam;
-      $("login_screen").style.display = "none";
-      $("app_content").style.display = "block";
-      $("login_err").style.display = "none";
-      if (!isAuto) saveRememberIfChecked("user", matchedKey, pwd);
-      $("lbl_user").textContent = `${matchedKey} (User • ${currentUserTeam})`;
-      $("admin_user_box").style.display = "none";
-      refreshTeamHeaderUI();
-      muatDaftarCustomer();
-      $("in_pwd").value = "";
-      return;
-    }
-  }
-
-  if (!_fromRemoteSync && sbClient && uidRaw && uidLower !== ADMIN_UID.toLowerCase()) {
-    try {
-      await pullRemoteUsers(uidRaw);
-      const u2 = getUsers();
-      const mk2 = Object.keys(u2).find(k => k.toLowerCase() === uidLower);
-      if (mk2 && u2[mk2].pwd === pwd) {
-        return cekLogin(isAuto, true);
-      }
-    } catch (e) {}
-  }
-
-  if (errEl) {
-    errEl.textContent = "❌ User ID atau Password salah!";
-    errEl.style.display = "block";
-  } else {
-    alert("User ID atau Password salah!");
-  }
-  if (pwdEl) {
-    pwdEl.value = "";
-    pwdEl.focus();
-  }
-}
-window.cekLogin = cekLogin;
-window.tambahUser = tambahUser;
-window.hapusUser = hapusUser;
-window.tambahTimBaru = tambahTimBaru;
-window.hapusTimTerpilih = hapusTimTerpilih;
-
-
-const kunciApp = () => {
-  clearRemember();
-  $("app_content").style.display = "none";
-  $("login_screen").style.display = "flex";
-  populateDemoLoginDropdown();
-  $("in_uid").focus();
-};
-window.kunciApp = kunciApp;
-
-function muatDaftarCustomer(pilih) {
-  const sel = $("sel_cust"), data = getCustomers();
-  const keys = Object.keys(data);
-  if (!keys.length) {
-    data["Umum (Default)"] = null;
-    setCustomers(data);
-  }
-  const finalData = getCustomers();
-  sel.innerHTML = Object.keys(finalData).map(n => `<option value="${n}">${n}</option>`).join("");
-  if (pilih && finalData[pilih] !== undefined) sel.value = pilih;
-  pilihCustomer();
-}
-
-function pilihCustomer() {
-  const nama = $("sel_cust").value;
-  const p = getCustomers()[nama] || defaultValues;
-  fieldIds.forEach(id => {
-    if (p[id] !== undefined) {
-      $(id).value = p[id];
-      $(id).dataset.prevVal = p[id];
-    }
-  });
-  if (nama === UMUM_CUST_NAME) {
-    $("in_txt").value = "";
-  } else {
-    const dr = getDrafts();
-    $("in_txt").value = dr[nama] || "";
-  }
-  updateLineNums();
-  $("box_res").style.display = "none";
-  $("err_box").style.display = "none";
-}
-
-function simpanCustomer() {
-  if (!canModifyCurrentTeam()) return;
-  const n = $("sel_cust").value, d = getCustomers();
-  const prevVals = d[n] ? Object.assign({}, d[n]) : null;
-  const nextVals = formVals();
-  d[n] = nextVals;
-  setCustomers(d);
-  saveCurrentDraft();
-  catatAuditLog("EDIT_DISKON", n, prevVals, nextVals);
-  syncCustomerSettingsToSupabase(getActiveRecapTeam(), n, nextVals);
-  alert("Pengaturan " + n + " tersimpan!");
-}
-
-const MAX_CUST_LEN = 12;
-
-function baruCustomer() {
-  if (!canModifyCurrentTeam()) return;
-  const d = getCustomers();
-  if (currentRole === "demo" && Object.keys(d).length >= DEMO_MAX_CUST) {
-    return alert("Akun demo maksimal hanya boleh memiliki 2 nama customer!");
-  }
-  const n = (prompt("Nama Customer baru (maks. 12 karakter):") || "").trim(); if (!n) return;
-  if (n.length > MAX_CUST_LEN) return alert(`Nama customer maksimal ${MAX_CUST_LEN} karakter!`);
-  const exists = Object.keys(d).some(k => k.trim().toLowerCase() === n.toLowerCase());
-  if (exists) return alert("Nama customer sudah ada!");
-  d[n] = formVals();
-  setCustomers(d);
-  muatDaftarCustomer(n);
-  alert("Profil " + n + " dibuat!");
-}
-
-function hapusCustomer() {
-  if (!canModifyCurrentTeam()) return;
-  const n = $("sel_cust").value;
-  if (n === "Umum (Default)") return alert("Profil bawaan tidak bisa dihapus!");
-  if (!confirm("Hapus profil " + n + "?")) return;
-  const d = getCustomers(); delete d[n]; setCustomers(d);
-  const dr = getDrafts(); delete dr[n]; setDrafts(dr);
-  muatDaftarCustomer("Umum (Default)");
-}
-
-function eksporCustomer() {
-  if (currentRole === "demo") return alert(POPUP_EXPORT);
-  if (!canModifyCurrentTeam()) return;
-  const d = getCustomers(), out = Object.keys(d).filter(n => n !== "Umum (Default)" && d[n]).map(n => n + "=" + fieldIds.map(i => d[n][i] ?? "").join(","));
-  if (!out.length) return alert("Belum ada profil customer tersimpan!");
-  const txt = out.join("\n"); $("backup_box").style.display = "block"; $("txt_backup").value = txt; $("txt_backup").select();
-  navigator.clipboard?.writeText(txt); alert("Data ringkas muncul di kotak & otomatis tersalin!");
-}
-
-function imporCustomer() {
-  if (currentRole === "demo") return alert(POPUP_EXPORT);
-  if (!canModifyCurrentTeam()) return;
-  $("backup_box").style.display = "block"; $("txt_backup").value = ""; $("txt_backup").focus();
-}
-
-function prosesImpor() {
-  if (currentRole === "demo") return alert(POPUP_EXPORT);
-  if (!canModifyCurrentTeam()) return;
-  const raw = $("txt_backup").value.trim(); if (!raw) return alert("Tempelkan teks backup terlebih dahulu!");
-  try {
-    const cur = getCustomers();
-    if (raw.startsWith("{") || !raw.includes("=")) setCustomers(Object.assign({}, cur, JSON.parse(raw.startsWith("{") ? raw : decodeURIComponent(atob(raw)))));
-    else {
-      raw.split(/\r?\n/).forEach(l => {
-        const i = l.indexOf("="); if (i < 0) return;
-        const n = l.slice(0, i).trim(), a = l.slice(i + 1).trim().split(","), o = {};
-        fieldIds.forEach((id, k) => { if (a[k]) o[id] = a[k]; });
-        if (n) cur[n] = o;
-      });
-      setCustomers(cur);
-    }
-    muatDaftarCustomer(); $("backup_box").style.display = "none"; alert("Profil Customer berhasil dipulihkan!");
-  } catch { alert("❌ Format data tidak dikenali!"); }
-}
-
-function salinHasil() {
-  if (!excelTSV) return;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(excelTSV).then(() => alert("Tabel ringkasan disalin! Tinggal Ctrl+V / Tempel di Excel."));
-  } else {
-    const t = document.createElement("textarea");
-    t.value = excelTSV;
-    document.body.appendChild(t);
-    t.select();
-    document.execCommand("copy");
-    t.remove();
-    alert("Tabel ringkasan disalin! Tinggal Ctrl+V / Tempel di Excel.");
-  }
-}
-
-const perm = (a, l) => {
-  const r = new Set();
-  const bt = (c, u) => c.length === l ? r.add(c.join("")) : a.forEach((v, i) => { if (!u[i]) { u[i] = 1; c.push(v); bt(c, u); c.pop(); u[i] = 0; } });
-  bt([], []); return [...r];
-};
-const sf = c => { const n = +c; return { b: n >= 5, k: n <= 4, n: n % 2 === 0, j: n % 2 !== 0 }; };
-const catMap = {
-  TENGAH: "34567", PINGGIR: "01289",
-  GENAP: "02468", GANJIL: "13579",
-  KECIL: "01234", BESAR: "56789"
-};
-const matchDigitCat = (d, cat) => catMap[cat] ? catMap[cat].includes(d) : false;
-const matchPairCat = (pairStr, d1, d2) => {
-  const parts = pairStr.trim().split(/\s+/).filter(Boolean);
-  if (parts.length !== 2) return false;
-  return matchDigitCat(d1, parts[0]) && matchDigitCat(d2, parts[1]);
-};
-
-function hitung() {
-  purgeExpiredDemos();
-  if (currentRole === "demo") {
-    const st = ensureDemoState(currentUserId);
-    if (st.hitungCount >= DEMO_MAX_QUOTA) {
-      return alert(POPUP_LIMIT);
-    }
-  } else if (!canModifyCurrentTeam()) {
-    return;
-  }
-
-  const t0 = performance.now(), res = $("in_res").value.trim(), raw = $("in_txt").value.trim();
-  if (res.length !== 4 || isNaN(res)) return alert("Result wajib 4 digit angka!");
-  if (!raw) return alert("Isi pasangan angka terlebih dahulu!");
-  const hasClkCode = /(?:^|[\s|;,])(?:CLK|CB)(?=\s|\d|$)/i.test(raw);
-  const hasClrtCode = /(?:^|[\s|;,])\*?(?:CLRT|CLURIT|CL)(?=\s|\d|$)/i.test(raw);
-  const hasTrhnCode = /(?:\bTRHN\b|\bTRH\b|(?:\b(?:KPL|EKR|EKOR)\s+(?:[A-Z]+|\d{5})\b)|\b(?:PINGGIR|TENGAH|GENAP|GANJIL|BESAR|KECIL)\s+(?:PINGGIR|TENGAH|GENAP|GANJIL|BESAR|KECIL)\b)/i.test(raw);
-  const missingReq = [];
-  if (hasClkCode && (!$("dcb").value.trim() || !$("hcb").value.trim())) missingReq.push("CLK (Diskon & Hadiah)");
-  if (hasClrtCode && (!$("dcg").value.trim() || !$("hcg").value.trim())) missingReq.push("CLRT (Diskon & Hadiah)");
-  if (hasTrhnCode && (!$("d50").value.trim() || !$("h50").value.trim())) missingReq.push("TRHN (Kei/Diskon & Hadiah)");
-  if (missingReq.length) {
-    return alert("Wajib diisi terlebih dahulu sebelum hitung:\n- " + missingReq.join("\n- "));
-  }
-  $("err_box").style.display = "none"; $("err_box").innerHTML = "";
-
-  if (currentRole === "demo") {
-    updateDemoState(currentUserId, st => { st.hitungCount = (st.hitungCount || 0) + 1; });
-    refreshTeamHeaderUI();
-  }
-
-  const [rA, rP, rK, rE] = res, [r4, r3, r2] = [res, res.slice(-3), res.slice(-2)], rSh = (+r2 || 100) % 12 || 12;
-
-  const aliasKomb = { "BESAR/GANJIL":"TJ","BESAR/GENAP":"TN","KECIL/GANJIL":"SJ","KECIL/GENAP":"SN","BESAR/BESAR":"TT","BESAR/KECIL":"TS","KECIL/KECIL":"SS","KECIL/BESAR":"ST","GENAP/GENAP":"NN","GENAP/GANJIL":"NJ","GANJIL/GENAP":"JN","GANJIL/GANJIL":"JJ" };
-  const kKm = Object.values(aliasKomb);
-  const k50 = ["TA","BESAR","SIO","KECIL","KN","KJ","ET","ES","GENAP","GANJIL","AST","ASS","ASN","ASJ","KPT","KPS","KPN","KPJ",...kKm];
-  const modeRx = [
-    [/^(KPL|EKR|EKOR)(?=\d|\s)/, m => m === "EKOR" ? "EKR" : m], [/\s*(KPL|EKR|EKOR)$/, m => m === "EKOR" ? "EKR" : m],
-    [/^(4B|3B|2B)(?=\d|\s)/, m => m], [/\s*(4B|3B|2B)$/, m => m],
-    [/^S(?=\d|\s)/, () => "S"],
-    [/^(SHIO|SH)(?=\d|\s)/, () => "SH"], [/\s*(SHIO|SH)$/, () => "SH"],
-    [/^(CLK|CB)(?=\d|\s)/, () => "CB"], [/\s*(CLK|CB)$/, () => "CB"],
-    [/^(\*CLRT|CLRT|CL)(?=\d|\s)/, () => "CLRT"], [/\s*(\*CLRT|CLRT|CL)$/, () => "CLRT"],
-    [/^(CN|NAGA)(?=\d|\s)/, () => "CN"], [/\s*(CN|NAGA)$/, () => "CN"],
-    [/^(CJA|CJP|CJK|CJE)(?=\d|\s)/, m => m]
-  ];
-
-  const bets = [], warnings = [], digitsArr = [4, 3, 2];
-
-  raw.split(/\r?\n/).forEach((line, idx) => {
-    const cl = line.trim().toUpperCase(); if (!cl) return;
-
-    const trh = cl.match(/^(?:(.*?)\s+)?(?:TRHN|TRH)\s*[=*:@]?\s*([+-]?\d+(?:\.\d+)?)\s*(?:RB)?$/i);
-    if (trh) {
-      const val = parseFloat(trh[2]), ket = (trh[1] || "").trim() || (val < 0 ? "-" : "+");
-      if (!isNaN(val) && val !== 0) bets.push({ t: ket, label: ket, j: "TRH", k: Math.abs(val), isNeg: val < 0 });
-      else warnings.push(`Baris ${idx + 1}: Nominal TRH salah.`);
-      return;
+    // =========================================================================
+    // 2. LOGIN LINTAS PERANGKAT VIA SUPABASE (TABEL app_users)
+    // =========================================================================
+    function saveSessionLocal(sessionObj) {
+      appState.session = sessionObj;
+      try {
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(sessionObj));
+      } catch (_) {}
+      renderAuthUI();
     }
 
-    const keTrh = cl.match(/^(KPL|EKR|EKOR)\s+([A-Z]+|\d{5})\s*[X=*:@]?\s*(\d+(?:\.\d+)?)\s*(?:RB)?$/i);
-    if (keTrh) {
-      const pos = keTrh[1] === "KPL" ? "KPL" : "EKR";
-      const targetDigit = pos === "KPL" ? rK : rE;
-      const spec = keTrh[2];
-      const val = parseFloat(keTrh[3]);
-      if (!isNaN(val) && val > 0 && (catMap[spec] || /^\d{5}$/.test(spec))) {
-        const digitsSet = catMap[spec] || spec;
-        const win = digitsSet.includes(targetDigit);
-        bets.push({ t: `${pos} ${spec}`, label: `${pos} ${spec}`, j: "TRH", k: val, isNeg: !win });
-        return;
-      }
-    }
-
-    const dualTrh = cl.match(/^\*?\s*((?:PINGGIR|TENGAH|GENAP|GANJIL|BESAR|KECIL)\s+(?:PINGGIR|TENGAH|GENAP|GANJIL|BESAR|KECIL))(?:\s*\/\s*((?:PINGGIR|TENGAH|GENAP|GANJIL|BESAR|KECIL)\s+(?:PINGGIR|TENGAH|GENAP|GANJIL|BESAR|KECIL)))?\s*[X=*:@]?\s*(\d+(?:\.\d+)?)\s*(?:RB)?$/i);
-    if (dualTrh) {
-      const p1 = dualTrh[1].trim(), p2 = (dualTrh[2] || "").trim(), val = parseFloat(dualTrh[3]);
-      if (!isNaN(val) && val > 0) {
-        let win = false;
-        if (p2) {
-          win = (matchPairCat(p1, rA, rP) && matchPairCat(p2, rK, rE)) ||
-                (matchPairCat(p2, rA, rP) && matchPairCat(p1, rK, rE)) ||
-                (matchPairCat(p1, rK, rE) || matchPairCat(p2, rK, rE));
-          if (p1 !== p2) {
-            win = (matchPairCat(p1, rA, rP) && matchPairCat(p1, rK, rE)) ||
-                  (matchPairCat(p2, rA, rP) && matchPairCat(p2, rK, rE)) ||
-                  (matchPairCat(p1, rA, rP) && matchPairCat(p2, rK, rE)) ||
-                  (matchPairCat(p2, rA, rP) && matchPairCat(p1, rK, rE));
+    function loadSessionLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SESSION_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.username) {
+            appState.session = parsed;
           }
-        } else {
-          win = matchPairCat(p1, rK, rE);
         }
-        const lbl = p2 ? `${p1}/${p2}` : p1;
-        bets.push({ t: lbl, label: lbl, j: "TRH", k: val, isNeg: !win });
-      } else warnings.push(`Baris ${idx + 1}: Nominal TRHN tidak valid.`);
-      return;
+      } catch (_) {}
+      renderAuthUI();
     }
 
-    let m = "N", lf = "", hp = "";
-    const bbM = cl.match(/^(.*?)\s*(BBSET|BBFS|SB)\s*[X=*@]?\s*([\d.,/RB]+)$/i);
-    const bbF = cl.match(/^(BBSET|BBFS|SB)\s+([0-9.,\s]+?)\s*(?:[X=*@]\s*|\s+)([\d.,/RB]+)$/i);
-    if (bbM) { m = "SB"; lf = bbM[1].trim(); hp = bbM[3].replace(/RB/gi, "").replace(/[.,]+/g, "/"); }
-    else if (bbF) { m = "SB"; lf = bbF[2].trim(); hp = bbF[3].replace(/RB/gi, "").replace(/[.,]+/g, "/"); }
-    else {
-      const pt = cl.split(/\s*(?:SET|[X=*@])\s*/i);
-      if (pt.length < 2) return warnings.push(`Baris ${idx + 1}: Format salah ("${line.trim()}").`);
-      lf = pt[0].trim(); hp = pt[1].trim();
-      if (/\bSET\b/.test(cl)) m = "S";
-    }
+    function renderAuthUI() {
+      const isLoggedIn = Boolean(appState.session && appState.session.loggedIn);
+      const role = (appState.session && appState.session.role) || "demo";
 
-    const hl = hp.replace(/RB/gi, "").replace(/\.$/, "").split(/[./xX]+/).map(x => parseFloat(x.trim()) || 0);
-    if (hl.every(v => v <= 0)) return warnings.push(`Baris ${idx + 1}: Harga tidak valid.`);
-
-    const normLf = aliasKomb[lf] || lf;
-    if (m === "N" && k50.includes(normLf)) return bets.push({ t: normLf, label: lf, j: kKm.includes(normLf) ? "KOMB" : "5050", k: hl[0] });
-
-    if (m === "N") {
-      for (const [rx, fn] of modeRx) {
-        const hit = lf.match(rx);
-        if (hit) { m = fn(hit[1] || hit[0].trim()); lf = lf.replace(rx, "").trim(); break; }
-      }
-    }
-
-    if (m === "CLRT") {
-      const items = lf.split(/\s+/).filter(Boolean);
-      items.forEach(tok => {
-        if (/^\d[./]\d$/.test(tok)) {
-          const c = tok.replace(/[./]/g, "");
-          bets.push({ t: c, v: c, j: "CLRT", k: hl[0] });
-        } else {
-          tok.split(/[.,]+/).filter(Boolean).forEach(sub => {
-            const c = sub.replace(/[/N]/gi, "");
-            if (c.length === 2 && !isNaN(c)) bets.push({ t: c, v: c, j: "CLRT", k: hl[0] });
-            else if (c.length === 1 && !isNaN(c)) bets.push({ t: c, v: c, j: "CB", k: hl[0] });
-            else warnings.push(`Baris ${idx + 1}: Clurit "${sub}" harus 1 atau 2 angka.`);
-          });
-        }
-      });
-      return;
-    }
-
-    lf.split(/[.,\s]+/).filter(Boolean).forEach(a => {
-      if (m === "N") {
-        if (a.length >= 2 && a.length <= 4 && !isNaN(a)) {
-          const p = parseBetPrices(hp, a.length);
-          if (a.length === 4) {
-            if (p.d4 > 0) bets.push({ t: a, j: "4D", k: p.d4 / 1000 });
-            if (p.d3 > 0) bets.push({ t: a.slice(-3), j: "3D", k: p.d3 / 1000 });
-            if (p.d2 > 0) bets.push({ t: a.slice(-2), j: "2D", k: p.d2 / 1000 });
-          } else if (a.length === 3) {
-            if (p.d3 > 0) bets.push({ t: a, j: "3D", k: p.d3 / 1000 });
-            if (p.d2 > 0) bets.push({ t: a.slice(-2), j: "2D", k: p.d2 / 1000 });
-          } else if (p.d2 > 0) bets.push({ t: a, j: "2D", k: p.d2 / 1000 });
-        } else warnings.push(`Baris ${idx + 1}: Angka "${a}" harus 2-4 digit.`);
-      } else if (m === "KPL" || m === "EKR") {
-        if (a.length === 1 && !isNaN(a)) for (let i = 0; i <= 9; i++) bets.push({ t: m === "KPL" ? a + i : "" + i + a, j: "2D", k: hl[0] });
-        else warnings.push(`Baris ${idx + 1}: ${m} "${a}" harus 1 digit (2D) atau 5 digit/kata (TRHN).`);
-      } else if (m === "S" || m === "SB") {
-        if (isNaN(a) || a.length < 2 || (m === "SB" && a.length > 10)) return warnings.push(`Baris ${idx + 1}: ${m === "S" ? "SET" : "BBFS"} "${a}" salah.`);
-        const d = a.split("");
-        digitsArr.forEach((x, i) => {
-          if ((m === "S" ? a.length : Math.min(d.length, 4)) >= x) {
-            const h = hl.length === 3 ? hl[i] : (hl.length === 2 && x < 4 ? hl[i - 1] : hl[0]);
-            if (h > 0) (m === "S" ? [a.slice(-x)] : perm(d, x)).forEach(p => bets.push({ t: p, j: x + "D", k: h }));
-          }
-        });
-      } else if (["4B","3B","2B"].includes(m)) {
-        const x = +m[0];
-        if (!isNaN(a) && a.length >= x && a.length <= 10) perm(a.split(""), x).forEach(p => bets.push({ t: p, j: x + "D", k: hl[0] }));
-        else warnings.push(`Baris ${idx + 1}: ${m} "${a}" harus ${x}-10 angka.`);
-      } else if (m === "SH") {
-        const sn = parseInt(a, 10);
-        sn >= 1 && sn <= 12 ? bets.push({ t: "Shio " + sn, v: sn, j: "SHIO", k: hl[0] }) : warnings.push(`Baris ${idx + 1}: Shio "${a}" harus 1-12.`);
-      } else if (m === "CB") a.length === 1 && !isNaN(a) ? bets.push({ t: a, v: a, j: "CB", k: hl[0] }) : warnings.push(`Baris ${idx + 1}: CLK/CB "${a}" harus 1 angka.`);
-      else if (m === "CN") a.length === 3 && !isNaN(a) ? bets.push({ t: a, v: a, j: "CN", k: hl[0] }) : warnings.push(`Baris ${idx + 1}: Naga "${a}" harus 3 angka.`);
-      else if (["CJA","CJP","CJK","CJE"].includes(m)) a.split("").forEach(d => { if (!isNaN(d)) bets.push({ t: `${m} ${d}`, p: m, v: d, j: "CJ", k: hl[0] }); });
-    });
-  });
-
-  const activeMenus = getEffectiveTeamMenus();
-  const disabledUsed = [];
-  EXTRA_MENU_DEFS.forEach(def => {
-    if (activeMenus[def.key] === false && bets.some(b => def.betTypes.includes(b.j))) {
-      disabledUsed.push(def.label);
-    }
-  });
-  if (disabledUsed.length) {
-    return alert("Menu berikut belum aktif di tim ini (hubungi Admin):\n- " + disabledUsed.join("\n- "));
-  }
-  if (warnings.length) { $("err_box").innerHTML = "⚠️ <b>Perhatian:</b><br>" + warnings.join("<br>"); $("err_box").style.display = "block"; }
-
-  const g = i => parseFloat($(i).value) || 0;
-  const dsc = { "2D":g("d2"),"3D":g("d3"),"4D":g("d4"),CB:g("dcb"),CLRT:g("dcg"),CN:g("dcn"),CJ:g("dcj"),SHIO:g("dsh"),"5050":g("d50"),KOMB:g("dkm"),TRH:g("d50") };
-  const hdh = { "2D":g("h2"),"3D":g("h3"),"4D":g("h4"),CB:g("hcb"),CB2:g("hcb2"),CLRT:g("hcg"),CN:g("hcn"),CJ:g("hcj"),SHIO:g("hsh"),"5050":g("h50"),KOMB:g("hkm") };
-
-  const [sA, sP, sK, sE] = [sf(rA), sf(rP), sf(rK), sf(rE)];
-  const map50 = { TA:sK.b,BESAR:sK.b,SIO:sK.k,KECIL:sK.k,KN:sK.n,KJ:sK.j,ET:sE.b,ES:sE.k,GENAP:sE.n,GANJIL:sE.j,TJ:sK.b&&sE.j,TN:sK.b&&sE.n,SJ:sK.k&&sE.j,SN:sK.k&&sE.n,TT:sK.b&&sE.b,TS:sK.b&&sE.k,SS:sK.k&&sE.k,ST:sK.k&&sE.b,NN:sE.n&&sE.n,NJ:sE.n&&sE.j,JN:sE.j&&sE.n,JJ:sE.j&&sE.j,AST:sA.b,ASS:sA.k,ASN:sA.n,ASJ:sA.j,KPT:sP.b,KPS:sP.k,KPN:sP.n,KPJ:sP.j };
-  const resMap = { "4D": r4, "3D": r3, "2D": r2 }, cjMap = { CJA: rA, CJP: rP, CJK: rK, CJE: rE };
-  const lblJenis = j => j === "CB" ? "CLK" : j;
-
-  const sumMain = { "2D":{cnt:0,rp:0,net:0,win:0},"3D":{cnt:0,rp:0,net:0,win:0},"4D":{cnt:0,rp:0,net:0,win:0} };
-  let sidePasang = "", sideHadiah = "", allLines = "", totBayar = 0, totHadiah = 0, totDisc = 0;
-
-  const tsvRows = [];
-  tsvRows.push(["Customer", $("sel_cust").value, "Pasaran", $("sel_pasaran").value || "-", "Result", res, `Shio ${rSh}`].join("\t"));
-  tsvRows.push(["PASANG", "Angka", "Harga", "Discount", "Bayar"].join("\t"));
-
-  const tsvSidePasang = [];
-  const tsvSideHadiah = [];
-
-  bets.forEach(b => {
-    const rp = b.k * 1000, dPct = dsc[b.j] || 0, dRp = rp * (dPct / 100), net = rp - dRp;
-    let win = 0, mult = "", isWin = false;
-
-    if (sumMain[b.j]) {
-      sumMain[b.j].cnt++; sumMain[b.j].rp += rp; sumMain[b.j].net += net;
-      if (b.t === resMap[b.j]) { isWin = true; win = rp * hdh[b.j]; sumMain[b.j].win += win; }
-    } else if (b.j === "TRH") {
-      if (b.isNeg) {
-        totBayar += net; totDisc += dRp;
-        sidePasang += `<tr><td align="center"><b>TRH</b></td><td align="center">${b.label}</td><td align="right">${fmt(rp)}</td><td align="center">${dPct}%</td><td align="right">${fmt(net)}</td></tr>`;
-        tsvSidePasang.push(["TRH", b.label, rp, dPct + "%", net]);
+      if (isLoggedIn && role !== "demo") {
+        el.loginPanel.style.display = "none";
+        el.sessionPanel.style.display = "flex";
+        el.activeUserLabel.textContent = `${appState.session.username} (${role})`;
+        el.roleBadge.textContent = role.toUpperCase();
+        el.roleBadge.className = "badge member";
+        el.demoQuotaLabel.textContent = "";
       } else {
-        isWin = true; win = rp; totHadiah += win;
-        sideHadiah += `<tr><td align="center"><b>TRH</b></td><td align="center">${b.label}</td><td align="right">${fmt(rp)}</td><td align="center">0%</td><td align="right">${fmt(win)}</td></tr>`;
-        tsvSideHadiah.push(["TRH", b.label, rp, "0%", win]);
+        el.loginPanel.style.display = "flex";
+        el.sessionPanel.style.display = "none";
+        updateDemoQuotaLabel();
       }
-    } else {
-      if (b.j === "SHIO" && b.v === rSh) { isWin = true; win = rp * hdh.SHIO; mult = "x" + hdh.SHIO; }
-      else if (b.j === "CB") {
-        const c = res.split("").filter(x => x === b.v).length;
-        if (c > 0) { const mCb = +(hdh.CB + (c - 1) * hdh.CB2).toFixed(2); isWin = true; win = rp * mCb; mult = "x" + mCb; }
-      } else if (b.j === "CLRT") {
-        const [d1, d2] = b.v, arr = res.split(""), c1 = arr.filter(x => x === d1).length, c2 = arr.filter(x => x === d2).length;
-        const tot = d1 === d2 ? (c1 >= 2 ? c1 : 0) : (c1 >= 1 && c2 >= 1 ? c1 + c2 : 0);
-        if (tot) { const mCl = tot === 2 ? 1 : (tot === 3 ? 1.5 : 2); isWin = true; win = rp * mCl * hdh.CLRT; mult = `x${+(mCl * hdh.CLRT).toFixed(2)}`; }
-      } else if (b.j === "CN") {
-        const t = res.split("");
-        if ([...b.v].every(c => { const i = t.indexOf(c); return i > -1 ? (t.splice(i, 1), true) : false; })) { isWin = true; win = rp * hdh.CN; mult = "x" + hdh.CN; }
-      } else if (b.j === "CJ" && cjMap[b.p] === b.v) { isWin = true; win = rp * hdh.CJ; mult = "x" + hdh.CJ; }
-      else if ((b.j === "5050" || b.j === "KOMB") && map50[b.t]) { isWin = true; win = rp * hdh[b.j]; mult = "x" + hdh[b.j]; }
-
-      if (!isWin) { totBayar += net; totDisc += dRp; }
-      else {
-        totHadiah += win;
-        sideHadiah += `<tr><td align="center"><b>${lblJenis(b.j)}</b></td><td align="center">${b.label || b.t}</td><td align="right">${fmt(rp)}</td><td align="center">${mult}</td><td align="right">${fmt(win)}</td></tr>`;
-        tsvSideHadiah.push([lblJenis(b.j), b.label || b.t, rp, mult, win]);
-      }
-      sidePasang += `<tr class="${isWin ? "row-win" : ""}"><td align="center"><b>${lblJenis(b.j)}</b></td><td align="center">${b.label || b.t}</td><td align="right">${fmt(rp)}</td><td align="center">${dPct}%</td><td align="right">${fmt(isWin ? 0 : net)}</td></tr>`;
-      tsvSidePasang.push([lblJenis(b.j), b.label || b.t, rp, dPct + "%", isWin ? 0 : net]);
     }
 
-    const lBayar = b.j === "TRH" && !b.isNeg ? 0 : (sumMain[b.j] ? net : (isWin ? 0 : net));
-    allLines += `<tr><td align="center"><b>${b.label || b.t}</b></td><td align="center">${lblJenis(b.j)}</td><td align="right">${fmt(rp)}</td><td align="right">${fmt(lBayar)}</td><td align="right" class="${isWin ? "win" : ""}">${fmt(isWin ? win : 0)}</td></tr>`;
-  });
+    async function authenticateUser(usernameInput, passwordInput) {
+      const cleanUser = (usernameInput || "").trim().toLowerCase();
+      const cleanPass = (passwordInput || "").trim();
 
-  ["2D","3D","4D"].forEach(k => {
-    totBayar += sumMain[k].net;
-    totDisc += sumMain[k].rp - sumMain[k].net;
-    totHadiah += sumMain[k].win;
-    tsvRows.push([k, sumMain[k].cnt, sumMain[k].rp, dsc[k] + "%", sumMain[k].net].join("\t"));
-  });
-  tsvSidePasang.forEach(r => tsvRows.push(r.join("\t")));
-  tsvRows.push(["Total Disc / Kei", "", "", totDisc, totBayar].join("\t"));
+      if (!cleanUser) {
+        showPopup("Login Gagal", "Masukkan username terlebih dahulu.");
+        return;
+      }
 
-  tsvRows.push(["RESULT = " + res + " (Shio " + rSh + ")", "", "", "", ""].join("\t"));
-  tsvRows.push(["HADIAH", "Angka", "Harga", "Hadiah", "Bayar"].join("\t"));
-  ["2D","3D","4D"].forEach(k => {
-    const hrgWin = sumMain[k].win > 0 ? sumMain[k].win / hdh[k] : 0;
-    tsvRows.push([k, resMap[k], hrgWin, "x" + hdh[k], sumMain[k].win].join("\t"));
-  });
-  tsvSideHadiah.forEach(r => tsvRows.push(r.join("\t")));
-  tsvRows.push(["Total Hadiah", "", "", "", totHadiah].join("\t"));
+      el.syncStatus.textContent = "Memeriksa akun di database...";
 
-  const dP = totHadiah - totBayar, dB = totBayar - totHadiah, sP2 = dP >= 0 ? "+" : "", sB2 = dB >= 0 ? "+" : "";
-  tsvRows.push(["TOTAL", "", "", "", ""].join("\t"));
-  tsvRows.push(["PLAYER", `${totHadiah} - ${totBayar}`, "", dP, dP >= 0 ? "WIN" : "LOSE"].join("\t"));
-  tsvRows.push(["BANDAR", `${totBayar} - ${totHadiah}`, "", dB, dB >= 0 ? "WIN" : "LOSE"].join("\t"));
+      // Cek ke tabel app_users di Supabase agar bisa login dari device mana pun
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient
+            .from("app_users")
+            .select("*")
+            .ilike("username", cleanUser)
+            .limit(5);
 
-  excelTSV = tsvRows.join("\n");
+          if (!error && Array.isArray(data) && data.length > 0) {
+            const matched = data.find((u) => {
+              const dbPass = String(u.password ?? u.pin ?? u.passcode ?? "").trim();
+              const isActive = u.active === undefined || u.active === null ? true : Boolean(u.active);
+              return isActive && (dbPass === cleanPass || (dbPass === "" && cleanPass === ""));
+            });
 
-  const htmlGabung =
-    ["2D","3D","4D"].map(k => `<tr><td align="center"><b>${k}</b></td><td align="center">${sumMain[k].cnt}</td><td align="right">${fmt(sumMain[k].rp)}</td><td align="center">${dsc[k]}%</td><td align="right">${fmt(sumMain[k].net)}</td></tr>`).join("") +
-    sidePasang +
-    `<tr style="background:var(--bg-muted)"><td colspan="3" align="right"><b>Total Disc / Kei</b></td><td align="center"><b>${fmt(totDisc)}</b></td><td align="right"><b>${fmt(totBayar)}</b></td></tr>` +
-    `<tr class="sec-hdr"><td colspan="5">${$("sel_pasaran").value ? "PASARAN " + $("sel_pasaran").value + " • " : ""}RESULT = ${res} (Shio ${rSh})</td></tr>` +
-    `<tr class="sub-hdr"><th>HADIAH</th><th>Angka</th><th>Harga</th><th>Hadiah</th><th>Bayar</th></tr>` +
-    ["2D","3D","4D"].map(k => `<tr><td align="center"><b>${k}</b></td><td align="center">${resMap[k]}</td><td align="right">${fmt(sumMain[k].win > 0 ? sumMain[k].win / hdh[k] : 0)}</td><td align="center">x${hdh[k]}</td><td align="right">${fmt(sumMain[k].win)}</td></tr>`).join("") +
-    sideHadiah +
-    `<tr style="background:var(--bg-muted)"><td colspan="4" align="right"><b>Total Hadiah</b></td><td align="right"><b>${fmt(totHadiah)}</b></td></tr>` +
-    `<tr class="sec-hdr-total"><td colspan="5">TOTAL</td></tr>` +
-    `<tr><td align="center"><b>PLAYER</b></td><td colspan="2" align="center">${fmt(totHadiah)} - ${fmt(totBayar)}</td><td align="right" class="${dP >= 0 ? "win" : "lose"}">${sP2}${fmt(dP)}</td><td align="center"><b>${dP >= 0 ? "WIN" : "LOSE"}</b></td></tr>` +
-    `<tr><td align="center"><b>BANDAR</b></td><td colspan="2" align="center">${fmt(totBayar)} - ${fmt(totHadiah)}</td><td align="right" class="${dB >= 0 ? "win" : "lose"}">${sB2}${fmt(dB)}</td><td align="center"><b>${dB >= 0 ? "WIN" : "LOSE"}</b></td></tr>`;
-
-  lastCalcTotals = {
-    customer: $("sel_cust").value,
-    pasaran: $("sel_pasaran").value || "-",
-    res: res,
-    playerTotal: dP,
-    bandarTotal: dB
-  };
-
-  $("tb_gabung").innerHTML = htmlGabung;
-  $("jml").innerText = bets.length;
-  $("tb_res").innerHTML = allLines;
-  $("box_res").style.display = "block";
-  $("t_proc").innerHTML = `Proses ${((performance.now() - t0) / 1000).toFixed(4)} detik`;
-
-  if (currentRole === "user" && $("sel_cust").value === UMUM_CUST_NAME) {
-    alert("Nama player belum di pilih !");
-  }
-}
-
-const RECAP_STORAGE_KEY = "kalkulator_oioi_recap_player_v1";
-const BULAN_ID = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-
-function getWibNowParts() {
-  const now = new Date();
-  const wibMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (7 * 3600000);
-  const w = new Date(wibMs);
-  const year = w.getUTCFullYear();
-  const monthIdx = w.getUTCMonth(); // 0..11
-  const day = w.getUTCDate(); // 1..31
-  const weekday = w.getUTCDay(); // 0=Sun..2=Tue..6=Sat
-  const daysInMonth = new Date(Date.UTC(year, monthIdx + 1, 0)).getUTCDate();
-  return { year, monthIdx, day, weekday, daysInMonth, wibDateObj: w };
-}
-
-function getRecapStore() {
-  const v = safeJson(localStorage.getItem(RECAP_STORAGE_KEY), {});
-  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
-}
-function setRecapStore(d) {
-  localStorage.setItem(RECAP_STORAGE_KEY, JSON.stringify(d));
-}
-
-// Hapus otomatis data yang sudah > 1 bulan pada hari Selasa (2) atau Sabtu (6) WIB
-function runMonthlyTueSatCleanupAndNotice() {
-  const wib = getWibNowParts();
-  const store = getRecapStore();
-  const oneMonthMs = 30 * 24 * 3600 * 1000;
-  const nowMs = wib.wibDateObj.getTime();
-  let changed = false;
-
-  if (wib.weekday === 2 || wib.weekday === 6) {
-    Object.keys(store).forEach(teamKey => {
-      const tObj = store[teamKey];
-      if (!tObj || !tObj.entries) return;
-      Object.keys(tObj.entries).forEach(entryKey => {
-        const rec = tObj.entries[entryKey];
-        const ts = rec && rec.savedAt ? rec.savedAt : 0;
-        if (ts && (nowMs - ts) >= oneMonthMs) {
-          delete tObj.entries[entryKey];
-          changed = true;
+            if (matched) {
+              const role = String(matched.role || "member").toLowerCase();
+              saveSessionLocal({
+                username: matched.username,
+                role,
+                loggedIn: role !== "demo",
+                deviceSyncedAt: new Date().toISOString()
+              });
+              el.syncStatus.textContent = `Login berhasil (${matched.username}) - tersinkronisasi`;
+              setStatus(`Akun ${matched.username} aktif di perangkat ini.`);
+              return;
+            } else {
+              el.syncStatus.textContent = "Username atau password tidak cocok";
+              showPopup("Login Gagal", "Username atau password tidak sesuai.");
+              return;
+            }
+          } else if (error) {
+            console.warn("Supabase app_users query error:", error.message);
+          }
+        } catch (err) {
+          console.warn("Koneksi Supabase gagal saat login:", err);
         }
+      }
+
+      // Fallback lokal jika Supabase belum dikonfigurasi
+      const localMatch = LOCAL_FALLBACK_USERS.find(
+        (u) => u.username.toLowerCase() === cleanUser && u.password === cleanPass && u.active
+      );
+      if (localMatch) {
+        saveSessionLocal({
+          username: localMatch.username,
+          role: localMatch.role,
+          loggedIn: localMatch.role !== "demo",
+          deviceSyncedAt: new Date().toISOString()
+        });
+        el.syncStatus.textContent = "Login lokal aktif";
+        setStatus(`Masuk sebagai ${localMatch.username}.`);
+      } else {
+        el.syncStatus.textContent = "Akun tidak ditemukan";
+        showPopup(
+          "Login Gagal",
+          "Akun tidak ditemukan atau akses tabel app_users di Supabase belum diizinkan."
+        );
+      }
+    }
+
+    el.btnLogin.addEventListener("click", () => {
+      authenticateUser(el.loginUsername.value, el.loginPassword.value);
+    });
+
+    el.loginPassword.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        authenticateUser(el.loginUsername.value, el.loginPassword.value);
+      }
+    });
+
+    el.btnDemoMode.addEventListener("click", () => {
+      saveSessionLocal({
+        username: "demo",
+        role: "demo",
+        loggedIn: false,
+        deviceSyncedAt: new Date().toISOString()
       });
+      el.syncStatus.textContent = "Mode Demo aktif";
+      setStatus("Menggunakan mode Demo.");
     });
-  }
-  if (changed) setRecapStore(store);
 
-  // Hitung jarak ke hari Selasa (2) atau Sabtu (6) terdekat
-  let daysUntil = 7;
-  for (let offset = 1; offset <= 7; offset++) {
-    const wd = (wib.weekday + offset) % 7;
-    if (wd === 2 || wd === 6) {
-      daysUntil = offset;
-      break;
-    }
-  }
-  const warnEl = $("recap_3d_notice");
-  if (warnEl) {
-    warnEl.style.display = (currentRole !== "demo" && daysUntil === 3) ? "block" : "none";
-  }
-}
-
-function getActiveRecapTeam() {
-  return viewingTeam || currentUserTeam || "Team A";
-}
-
-function getTeamPlayerNames() {
-  const custMap = getCustomers();
-  return Object.keys(custMap).filter(n => n && n !== UMUM_CUST_NAME);
-}
-
-function populateRecapPlayerControls() {
-  const wib = getWibNowParts();
-  const bulanEl = $("recap_bulan_wib");
-  if (bulanEl) {
-    bulanEl.value = `${BULAN_ID[wib.monthIdx]} ${wib.year}`;
-  }
-
-  const playerSel = $("recap_sel_player");
-  if (playerSel) {
-    const prev = playerSel.value;
-    const names = getTeamPlayerNames();
-    playerSel.innerHTML = '<option value="">-- Pilih nama Player --</option>' +
-      names.map(n => `<option value="${n}">${n}</option>`).join("");
-    if (names.includes(prev)) playerSel.value = prev;
-    else if (names.length) playerSel.value = names[0];
-  }
-
-  const startSel = $("recap_tgl_start");
-  const endSel = $("recap_tgl_end");
-  if (startSel && endSel) {
-    const prevS = parseInt(startSel.value, 10) || 1;
-    const prevE = parseInt(endSel.value, 10) || wib.daysInMonth;
-    const opts = Array.from({ length: wib.daysInMonth }, (_, i) => i + 1)
-      .map(d => `<option value="${d}">${d}</option>`).join("");
-    startSel.innerHTML = opts;
-    endSel.innerHTML = opts;
-    startSel.value = String(Math.min(prevS, wib.daysInMonth));
-    endSel.value = String(Math.min(Math.max(prevE, parseInt(startSel.value, 10)), wib.daysInMonth));
-  }
-}
-
-function ensureTeamRecapBucket(teamName) {
-  const store = getRecapStore();
-  if (!store[teamName]) {
-    store[teamName] = { entries: {}, rekenings: {} };
-  }
-  if (!store[teamName].entries) store[teamName].entries = {};
-  if (!store[teamName].rekenings) store[teamName].rekenings = {};
-  return store[teamName];
-}
-
-function salinTotalKeRekapPlayer() {
-  if (currentRole === "demo") return alert("Hubungi pemilik !");
-  if (!canModifyCurrentTeam()) return;
-  if (!lastCalcTotals) return alert("Lakukan perhitungan terlebih dahulu sebelum menyalin ke Rekap Player!");
-
-  const custName = lastCalcTotals.customer;
-  if (!custName || custName === UMUM_CUST_NAME) {
-    return alert("Nama player belum di pilih !");
-  }
-
-  const wib = getWibNowParts();
-  const ymKey = `${wib.year}-${String(wib.monthIdx + 1).padStart(2, "0")}`;
-  const startDay = parseInt(($("recap_tgl_start") && $("recap_tgl_start").value) || wib.day, 10) || wib.day;
-  const dateStr = `${String(startDay).padStart(2, "0")}/${String(wib.monthIdx + 1).padStart(2, "0")}/${wib.year}`;
-  const entryKey = `${custName}__${ymKey}__${startDay}`;
-
-  const team = getActiveRecapTeam();
-  const store = getRecapStore();
-  const bucket = store[team] || { entries: {}, rekenings: {} };
-  const prevRec = bucket.entries[entryKey] ? Object.assign({}, bucket.entries[entryKey]) : null;
-  const nextRec = {
-    player: custName,
-    dateLabel: dateStr,
-    playerTotal: String(lastCalcTotals.playerTotal),
-    bandarTotal: String(lastCalcTotals.bandarTotal),
-    savedAt: wib.wibDateObj.getTime()
-  };
-  bucket.entries[entryKey] = nextRec;
-  store[team] = bucket;
-  setRecapStore(store);
-  catatAuditLog("COPY_RECAP", `${custName} (${dateStr})`, prevRec, nextRec);
-  syncRecapEntryToSupabase(team, ymKey, startDay, nextRec);
-
-  const playerSel = $("recap_sel_player");
-  if (playerSel && [...playerSel.options].some(o => o.value === custName)) {
-    playerSel.value = custName;
-  }
-  tampilkanTabelRecapPlayer();
-  alert(`Total hasil ${custName} (${dateStr}) berhasil disalin ke Rekap Player!`);
-}
-window.salinTotalKeRekapPlayer = salinTotalKeRekapPlayer;
-
-function onClickSummaryRecapPlayer(ev) {
-  if (currentRole === "demo") {
-    ev.preventDefault();
-    alert("Hubungi pemilik !");
-    return;
-  }
-  runMonthlyTueSatCleanupAndNotice();
-  populateRecapPlayerControls();
-  tampilkanTabelRecapPlayer();
-}
-window.onClickSummaryRecapPlayer = onClickSummaryRecapPlayer;
-
-function onRecapFilterChanged() {
-  recapCurrentPage = 1;
-  muatRekapRekeningBox();
-  tampilkanTabelRecapPlayer();
-}
-window.onRecapFilterChanged = onRecapFilterChanged;
-
-function muatRekapRekeningBox() {
-  const inp = $("recap_rek_input");
-  if (!inp) return;
-  const player = ($("recap_sel_player") && $("recap_sel_player").value) || "";
-  if (!player) {
-    inp.value = "";
-    return;
-  }
-  const team = getActiveRecapTeam();
-  const bucket = getRecapStore()[team] || { rekenings: {} };
-  inp.value = (bucket.rekenings && bucket.rekenings[player]) || "";
-}
-
-function simpanRekapRekening() {
-  if (currentRole === "demo") return;
-  if (!canModifyCurrentTeam()) return;
-  const player = ($("recap_sel_player") && $("recap_sel_player").value) || "";
-  const inp = $("recap_rek_input");
-  if (!player || !inp) return;
-  const team = getActiveRecapTeam();
-  const store = getRecapStore();
-  if (!store[team]) store[team] = { entries: {}, rekenings: {} };
-  if (!store[team].rekenings) store[team].rekenings = {};
-  const prevRek = store[team].rekenings[player] ?? "";
-  store[team].rekenings[player] = inp.value;
-  setRecapStore(store);
-  catatAuditLog("EDIT_REKENING", player, prevRek, inp.value);
-}
-window.simpanRekapRekening = simpanRekapRekening;
-
-function parseRecapNum(valStr) {
-  const cleaned = String(valStr ?? "").replace(/[^0-9.-]/g, "");
-  const n = parseFloat(cleaned);
-  return isNaN(n) ? 0 : n;
-}
-
-function onRecapCellEdit(player, ymKey, dayNum, field, el) {
-  if (currentRole === "demo") return alert("Hubungi pemilik !");
-  if (!canModifyCurrentTeam()) return;
-  const wib = getWibNowParts();
-  const dateStr = `${String(dayNum).padStart(2, "0")}/${String(wib.monthIdx + 1).padStart(2, "0")}/${wib.year}`;
-  const entryKey = `${player}__${ymKey}__${dayNum}`;
-  const team = getActiveRecapTeam();
-  const store = getRecapStore();
-  if (!store[team]) store[team] = { entries: {}, rekenings: {} };
-  if (!store[team].entries) store[team].entries = {};
-  const existing = store[team].entries[entryKey] || {
-    player: player,
-    dateLabel: dateStr,
-    playerTotal: "",
-    bandarTotal: "",
-    savedAt: wib.wibDateObj.getTime()
-  };
-  const oldFieldVal = existing[field];
-  existing[field] = el.value;
-  existing.savedAt = wib.wibDateObj.getTime();
-  store[team].entries[entryKey] = existing;
-  setRecapStore(store);
-  catatAuditLog("EDIT_RECAP", `${player} (${dateStr} • ${field})`, oldFieldVal, el.value);
-  syncRecapEntryToSupabase(team, ymKey, dayNum, existing);
-  updateRecapFooterTotalsOnly();
-}
-window.onRecapCellEdit = onRecapCellEdit;
-
-function updateRecapFooterTotalsOnly() {
-  const tb = $("tb_recap_player");
-  if (!tb) return;
-  let sumP = 0, sumB = 0;
-  tb.querySelectorAll("input[data-recap-field='playerTotal']").forEach(i => { sumP += parseRecapNum(i.value); });
-  tb.querySelectorAll("input[data-recap-field='bandarTotal']").forEach(i => { sumB += parseRecapNum(i.value); });
-  const fp = $("recap_sum_player");
-  const fb = $("recap_sum_bandar");
-  if (fp) fp.textContent = fmt(sumP);
-  if (fb) fb.textContent = fmt(sumB);
-}
-
-function tampilkanTabelRecapPlayer(pageOverride) {
-  if (currentRole === "demo") return alert("Hubungi pemilik !");
-  runMonthlyTueSatCleanupAndNotice();
-  const wib = getWibNowParts();
-  const ymKey = `${wib.year}-${String(wib.monthIdx + 1).padStart(2, "0")}`;
-  const names = getTeamPlayerNames();
-  const playerSel = $("recap_sel_player");
-  const selectedPlayer = (playerSel && playerSel.value) || names[0] || "";
-  if (playerSel && selectedPlayer) playerSel.value = selectedPlayer;
-
-  const sRaw = parseInt(($("recap_tgl_start") && $("recap_tgl_start").value) || "1", 10);
-  const eRaw = parseInt(($("recap_tgl_end") && $("recap_tgl_end").value) || String(wib.daysInMonth), 10);
-  const startDay = Math.max(1, Math.min(sRaw, wib.daysInMonth));
-  const endDay = Math.max(startDay, Math.min(eRaw, wib.daysInMonth));
-
-  const allDays = [];
-  for (let d = startDay; d <= endDay; d++) allDays.push(d);
-
-  const pageSize = 7;
-  const totalPages = Math.max(1, Math.ceil(allDays.length / pageSize));
-  if (typeof pageOverride === "number") recapCurrentPage = pageOverride;
-  if (recapCurrentPage < 1) recapCurrentPage = 1;
-  if (recapCurrentPage > totalPages) recapCurrentPage = totalPages;
-
-  const sliceStart = (recapCurrentPage - 1) * pageSize;
-  const visibleDays = allDays.slice(sliceStart, sliceStart + pageSize);
-
-  const team = getActiveRecapTeam();
-  const bucket = getRecapStore()[team] || { entries: {}, rekenings: {} };
-  const entries = bucket.entries || {};
-
-  let totalPlayerRange = 0;
-  let totalBandarRange = 0;
-  allDays.forEach(d => {
-    const rec = entries[`${selectedPlayer}__${ymKey}__${d}`];
-    if (rec) {
-      totalPlayerRange += parseRecapNum(rec.playerTotal);
-      totalBandarRange += parseRecapNum(rec.bandarTotal);
-    }
-  });
-
-  const tb = $("tb_recap_player");
-  if (!tb) return;
-  if (!selectedPlayer) {
-    tb.innerHTML = '<tr><td colspan="4">Belum ada player di tim ini. Tambah customer baru terlebih dahulu.</td></tr>';
-    if ($("recap_pager")) $("recap_pager").innerHTML = "";
-    return;
-  }
-
-  let rowsHtml = visibleDays.map(d => {
-    const rec = entries[`${selectedPlayer}__${ymKey}__${d}`] || {};
-    const pVal = rec.playerTotal ?? "";
-    const bVal = rec.bandarTotal ?? "";
-    const tglFmt = `${String(d).padStart(2, "0")}/${String(wib.monthIdx + 1).padStart(2, "0")}/${wib.year}`;
-    return `<tr>
-      <td><b>${selectedPlayer}</b></td>
-      <td>${tglFmt}</td>
-      <td><input type="text" class="recap-cell-inp" data-recap-field="playerTotal" value="${pVal}" placeholder="-" onchange="onRecapCellEdit('${selectedPlayer}','${ymKey}',${d},'playerTotal',this)"></td>
-      <td><input type="text" class="recap-cell-inp" data-recap-field="bandarTotal" value="${bVal}" placeholder="-" onchange="onRecapCellEdit('${selectedPlayer}','${ymKey}',${d},'bandarTotal',this)"></td>
-    </tr>`;
-  }).join("");
-
-  rowsHtml += `<tr style="background:var(--bg-muted);font-weight:bold">
-    <td colspan="2" align="right">Total Player (${startDay}/${wib.monthIdx + 1} - ${endDay}/${wib.monthIdx + 1})</td>
-    <td colspan="2" align="right" id="recap_sum_player">${fmt(totalPlayerRange)}</td>
-  </tr>
-  <tr style="background:var(--bg-muted);font-weight:bold">
-    <td colspan="2" align="right">Total Bandar (${startDay}/${wib.monthIdx + 1} - ${endDay}/${wib.monthIdx + 1})</td>
-    <td colspan="2" align="right" id="recap_sum_bandar">${fmt(totalBandarRange)}</td>
-  </tr>`;
-
-  tb.innerHTML = rowsHtml;
-
-  const pager = $("recap_pager");
-  if (pager) {
-    if (totalPages > 1) {
-      pager.innerHTML = Array.from({ length: totalPages }, (_, idx) => {
-        const pNum = idx + 1;
-        return `<button type="button" class="recap-page-btn ${pNum === recapCurrentPage ? "active" : ""}" onclick="tampilkanTabelRecapPlayer(${pNum})">${pNum}</button>`;
-      }).join("");
-    } else {
-      pager.innerHTML = "";
-    }
-  }
-  muatRekapRekeningBox();
-}
-window.tampilkanTabelRecapPlayer = tampilkanTabelRecapPlayer;
-
-let cleanUndoStack = [];
-function updateCleanUndoBtn() {
-  const b = $("btn_undo_clean");
-  if (b) b.disabled = cleanUndoStack.length === 0;
-}
-function setCleanNotice(show) {
-  const el = $("clean_notice");
-  if (el) el.style.display = show ? "block" : "none";
-}
-function hapusTeksRapikan() {
-  const ta = $("in_clean");
-  if (!ta) return;
-  if (ta.value) {
-    cleanUndoStack.push(ta.value);
-    updateCleanUndoBtn();
-  }
-  ta.value = "";
-  setCleanNotice(false);
-  ta.focus();
-}
-function undoRapikanTeks() {
-  const ta = $("in_clean");
-  if (!ta || !cleanUndoStack.length) return;
-  ta.value = cleanUndoStack.pop();
-  updateCleanUndoBtn();
-  setCleanNotice(false);
-  ta.focus();
-}
-function normalizePriceToken(rawPrice) {
-  let p = rawPrice.trim();
-  const jtMatch = p.match(/^(\d+(?:[.,]\d+)?)\s*JT$/i);
-  if (jtMatch) {
-    const num = parseFloat(jtMatch[1].replace(",", "."));
-    if (!isNaN(num)) return String(Math.round(num * 1000));
-  }
-  p = p.replace(/\s*RB\b/gi, "").trim();
-  p = p.replace(/\s+/g, "");
-  p = p.replace(/[,*/]+/g, ".");
-  p = p.replace(/\.{2,}/g, ".");
-  p = p.replace(/^\.+|\.$/g, "");
-  return p;
-}
-function cleanRawBetLine(rawLine) {
-  let s = rawLine.trim();
-  if (!s) return "";
-
-  s = s.replace(/^\[?\d{1,2}[:.]\d{2}(?:[:.]\d{2})?(?:\s*(?:AM|PM|WIB|WITA|WIT))?\]?\s*[-–—:|]*\s*/i, "");
-  s = s.replace(/\b(?:HONGKONG\s*POOLS?|SINGAPORE\s*POOLS?|SYDNEY\s*POOLS?|PASARAN|RESULT|HK|SGP|SDY|SG|SYD|TOTO|MACAU|PCSO|BULLSEYE|CAROLINA)\b[:\-]*\s*/gi, " ");
-  s = s.replace(/(\d+(?:[.,]\d+)?)\s*JT\b/gi, (_, n) => String(Math.round(parseFloat(n.replace(",", ".")) * 1000)));
-  s = s.replace(/(\d+)\s*RB\b/gi, "$1");
-
-  s = s.replace(/\b(?:\*CLRT|CLRT|CLURIT|CL)\s+([0-9.,/*\sNn]+?)(?=\s*(?:[xX=*@]|$))/gi, (_, nums) => {
-    const toks = nums.trim().split(/[\s,]+/).filter(Boolean);
-    const outToks = [];
-    toks.forEach(tk => {
-      const cleanDigits = tk.replace(/[^0-9]/g, "");
-      if (!cleanDigits) return;
-      if (cleanDigits.length === 1) outToks.push("CB:" + cleanDigits);
-      else outToks.push(cleanDigits.slice(0, 2));
+    el.btnLogout.addEventListener("click", () => {
+      saveSessionLocal({
+        username: "demo",
+        role: "demo",
+        loggedIn: false
+      });
+      el.loginUsername.value = "";
+      el.loginPassword.value = "";
+      el.syncStatus.textContent = "Sudah logout";
+      setStatus("Anda telah keluar dari akun.");
     });
-    const cbOnly = outToks.filter(x => x.startsWith("CB:")).map(x => x.slice(3));
-    const clOnly = outToks.filter(x => !x.startsWith("CB:"));
-    const parts = [];
-    if (clOnly.length) parts.push("clrt " + clOnly.join("."));
-    if (cbOnly.length) parts.push("CB " + cbOnly.join("."));
-    return parts.join(" | ");
-  });
 
-  const bbMatch = s.match(/^(?:(BBSET|BBFS|BB)\s+(.+?)|(.+?)\s+(BBSET|BBFS|BB))\s*(?:[xX=*@]|\s+)\s*([0-9.,/*\s]+)$/i);
-  if (bbMatch) {
-    const numsRaw = (bbMatch[2] || bbMatch[3] || "").trim();
-    const priceRaw = (bbMatch[5] || "").trim();
-    const numsClean = numsRaw.replace(/[^0-9]+/g, ".").replace(/^\.+|\.$/g, "").replace(/\.{2,}/g, ".");
-    const priceClean = normalizePriceToken(priceRaw);
-    if (numsClean && priceClean) return `${numsClean} BBset ${priceClean}`;
-  }
+    // =========================================================================
+    // 3. KONTROL CUSTOMER, REALTIME & RESULT AUTO-CLEAR
+    // =========================================================================
+    function loadCustomersState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CUSTOMERS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.customers) {
+            appState.customers = { ...appState.customers, ...parsed.customers };
+            if (parsed.activeCustomer && appState.customers[parsed.activeCustomer]) {
+              appState.activeCustomer = parsed.activeCustomer;
+            }
+          }
+        }
+      } catch (_) {}
 
-  const setMatch = s.match(/^(?:(SET|ST|S)\s+(.+?)|(.+?)\s+(SET|ST))\s*(?:=|=>|[xX*@]|\s+)\s*([0-9.,/*\s]+)$/i);
-  if (setMatch) {
-    const numsRaw = (setMatch[2] || setMatch[3] || "").trim();
-    const priceRaw = (setMatch[5] || "").trim();
-    const numsClean = numsRaw.replace(/[^0-9]+/g, ".").replace(/^\.+|\.$/g, "").replace(/\.{2,}/g, ".");
-    const priceClean = normalizePriceToken(priceRaw);
-    if (numsClean && priceClean) return `S ${numsClean} = ${priceClean}`;
-  }
-
-  const betMatch = s.match(/^(.+?)\s*(?:[xX=*@])\s*([0-9.,/*\s]+)$/);
-  if (betMatch) {
-    let left = betMatch[1].trim();
-    const priceClean = normalizePriceToken(betMatch[2]);
-    left = left.replace(/\s+/g, " ");
-    left = left.replace(/(\d)[,*+/]+(\d)/g, "$1.$2");
-    left = left.replace(/(\d)\.{2,}(\d)/g, "$1.$2");
-    left = left.replace(/\bEKOR\b/gi, "EKR");
-    left = left.replace(/\b(KPL|EKR)\s+([0-9])\b/gi, (_, p, d) => `${p.toUpperCase()} ${d}`);
-    left = left.replace(/\b(KPL|EKR)\s+([A-Z0-9\s/]+)$/i, (_, p, rest) => `${p.toUpperCase()} ${rest.trim().replace(/\s+/g, " ")}`);
-    return priceClean ? `${left} x ${priceClean}` : left;
-  }
-
-  s = s.replace(/(\d)[,*+/]+(\d)/g, "$1.$2");
-  s = s.replace(/(\d)\.{2,}(\d)/g, "$1.$2");
-  s = s.replace(/\s+/g, " ").trim();
-  return s;
-}
-
-function rapikanTeksAngka() {
-  purgeExpiredDemos();
-  if (currentRole === "demo") {
-    const st = ensureDemoState(currentUserId);
-    if (st.rapikanCount >= DEMO_MAX_QUOTA) {
-      applyDemoRapikanLockUI(true);
-      return alert(POPUP_LIMIT);
+      el.customerSelect.value = appState.activeCustomer;
+      syncEditorFromCustomer(appState.activeCustomer);
     }
-  } else if (!canModifyCurrentTeam()) {
-    return;
-  }
 
-  const ta = $("in_clean");
-  if (!ta) return;
-  const orig = ta.value;
-  if (!orig.trim()) return alert("Masukkan teks taruhan mentah terlebih dahulu!");
-
-  cleanUndoStack.push(orig);
-  updateCleanUndoBtn();
-
-  const lines = orig.split(/\r?\n/);
-  const cleanedLines = [];
-  lines.forEach(ln => {
-    const trimmed = ln.trim();
-    if (!trimmed) return;
-    const parts = trimmed.split(/[;|]+/).map(p => p.trim()).filter(Boolean);
-    parts.forEach(pt => {
-      const c = cleanRawBetLine(pt);
-      if (c) cleanedLines.push(c);
-    });
-  });
-
-  ta.value = cleanedLines.join("\n");
-  setCleanNotice(true);
-  ta.focus();
-
-  if (currentRole === "demo") {
-    const updated = updateDemoState(currentUserId, st => {
-      st.rapikanCount = (st.rapikanCount || 0) + 1;
-    });
-    refreshTeamHeaderUI();
-    if (updated.rapikanCount >= DEMO_MAX_QUOTA) {
-      applyDemoRapikanLockUI(true);
-      alert(POPUP_LIMIT);
+    function persistCustomersState() {
+      try {
+        localStorage.setItem(
+          STORAGE_CUSTOMERS_KEY,
+          JSON.stringify({
+            activeCustomer: appState.activeCustomer,
+            customers: appState.customers
+          })
+        );
+      } catch (_) {}
     }
-  }
-}
-</script>
-</div>
+
+    function syncEditorFromCustomer(custName) {
+      const cust = appState.customers[custName] || { rawText: "", result: "8899" };
+      el.rawInput.value = cust.rawText || "";
+      el.resultInput.value = cust.result || "8899";
+      updateLineNumbers();
+      recalculateRealtime();
+    }
+
+    // Hitung estimasi nominal per baris secara aman tanpa menghapus angka valid
+    function estimateLineNominal(line) {
+      const trimmed = line.trim();
+      if (!trimmed) return 0;
+
+      // Cari bagian x <nominal> di akhir baris
+      const xMatch = trimmed.match(/x\s*([0-9]+(?:\.[0-9]+)*)\s*$/i);
+      if (xMatch) {
+        const parts = xMatch[1].split(".");
+        const firstVal = Number(parts[0] || 0);
+        // Jika angka kecil (< 1000) diasumsikan kelipatan ribuan (misal x20 -> 20000), jika >= 1000 pakai langsung
+        const unitAmount = firstVal > 0 && firstVal < 1000 ? firstVal * 1000 : firstVal;
+        const beforeX = trimmed.slice(0, xMatch.index).trim();
+        const nums = beforeX.match(/\d+/g);
+        const count = nums ? nums.length : 1;
+        return unitAmount * Math.max(1, count);
+      }
+
+      // Pola S <angka> = <nominal>
+      const setMatch = trimmed.match(/\bS\s+\d+\s*=\s*(\d+(?:\.\d+)?)/i);
+      if (setMatch) {
+        const val = Number(setMatch[1] || 0);
+        return val > 0 && val < 1000 ? val * 1000 : val;
+      }
+
+      return 0;
+    }
+
+    function recalculateRealtime() {
+      const custName = el.customerSelect.value || appState.activeCustomer;
+      appState.activeCustomer = custName;
+
+      const text = el.rawInput.value;
+      const lines = text.split("\n");
+      const nonEmptyLines = lines.filter((l) => l.trim().length > 0);
+
+      let total = 0;
+      for (const line of nonEmptyLines) {
+        total += estimateLineNominal(line);
+      }
+
+      const resVal = (el.resultInput.value || "").trim() || "-";
+
+      // Sinkronkan langsung ke state customer terpilih secara realtime
+      appState.customers[custName] = {
+        ...appState.customers[custName],
+        rawText: text,
+        result: el.resultInput.value,
+        lineCount: nonEmptyLines.length,
+        totalNominal: total,
+        updatedAt: new Date().toISOString()
+      };
+      persistCustomersState();
+
+      el.statCustomer.textContent = custName;
+      el.statLines.textContent = String(nonEmptyLines.length);
+      el.statTotal.textContent = total.toLocaleString("id-ID");
+      el.statResult.textContent = resVal;
+      el.realtimeTargetLabel.textContent = `Realtime -> ${custName}: ${total.toLocaleString("id-ID")}`;
+    }
+
+    function updateLineNumbers() {
+      const count = Math.max(1, el.rawInput.value.split("\n").length);
+      let nums = "";
+      for (let i = 1; i <= count; i++) {
+        nums += i + (i < count ? "\n" : "");
+      }
+      el.lineNumbers.textContent = nums;
+      el.lineNumbers.scrollTop = el.rawInput.scrollTop;
+    }
+
+    el.rawInput.addEventListener("input", () => {
+      updateLineNumbers();
+      recalculateRealtime();
+    });
+
+    el.rawInput.addEventListener("scroll", () => {
+      el.lineNumbers.scrollTop = el.rawInput.scrollTop;
+    });
+
+    el.resultInput.addEventListener("input", recalculateRealtime);
+
+    // Klik result 8899 langsung mengosongkan field tanpa hapus manual
+    el.resultInput.addEventListener("focus", function () {
+      if (this.value === "8899") {
+        this.value = "";
+        recalculateRealtime();
+      }
+    });
+
+    el.resultInput.addEventListener("click", function () {
+      if (this.value === "8899") {
+        this.value = "";
+        recalculateRealtime();
+      }
+    });
+
+    el.customerSelect.addEventListener("change", () => {
+      appState.activeCustomer = el.customerSelect.value;
+      syncEditorFromCustomer(appState.activeCustomer);
+      setStatus(`Target customer diarahkan ke ${appState.activeCustomer}.`);
+    });
+
+    el.btnSimpan.addEventListener("click", () => {
+      recalculateRealtime();
+      setStatus(`Data ${appState.activeCustomer} tersimpan (${el.statTotal.textContent}).`);
+    });
+
+    el.btnEkspor.addEventListener("click", () => {
+      recalculateRealtime();
+      const custName = appState.activeCustomer;
+      const data = appState.customers[custName];
+      const exportPayload = [
+        `Customer: ${custName}`,
+        `Result: ${data.result || "-"}`,
+        `Total Estimasi: ${data.totalNominal.toLocaleString("id-ID")}`,
+        `--- Rincian ---`,
+        data.rawText || "(kosong)"
+      ].join("\n");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(exportPayload).catch(() => {});
+      }
+      showPopup(`Ekspor Data - ${custName}`, exportPayload);
+    });
+
+    el.btnHapusInput.addEventListener("click", () => {
+      el.rawInput.value = "";
+      updateLineNumbers();
+      recalculateRealtime();
+      setStatus(`Input ${appState.activeCustomer} dikosongkan.`);
+    });
+
+    el.btnSalinHasil.addEventListener("click", () => {
+      const txt = el.rawInput.value;
+      if (!txt) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          setStatus("Teks berhasil disalin ke clipboard.");
+        }).catch(() => {
+          el.rawInput.focus();
+          el.rawInput.select();
+          document.execCommand("copy");
+          setStatus("Teks berhasil disalin.");
+        });
+      } else {
+        el.rawInput.focus();
+        el.rawInput.select();
+        document.execCommand("copy");
+        setStatus("Teks berhasil disalin.");
+      }
+    });
+
+    // =========================================================================
+    // 4. KUOTA DEMO FITUR MERAPIKAN ANGKA
+    // =========================================================================
+    function getDemoUsageCount() {
+      try {
+        return Number(localStorage.getItem(STORAGE_DEMO_USAGE_KEY) || "0");
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    function setDemoUsageCount(val) {
+      try {
+        localStorage.setItem(STORAGE_DEMO_USAGE_KEY, String(val));
+      } catch (_) {}
+      updateDemoQuotaLabel();
+    }
+
+    function updateDemoQuotaLabel() {
+      const isMember = Boolean(appState.session && appState.session.loggedIn && appState.session.role !== "demo");
+      if (isMember) {
+        el.demoQuotaLabel.textContent = "";
+        return;
+      }
+      const used = getDemoUsageCount();
+      const remaining = Math.max(0, DEMO_RAPIKAN_LIMIT - used);
+      el.demoQuotaLabel.textContent = `Sisa kuota demo Rapikan: ${remaining}/${DEMO_RAPIKAN_LIMIT}`;
+    }
+
+    // =========================================================================
+    // 5. PARSER / PERAPIAN ANGKA TARUHAN (5 BUG DIPERBAIKI)
+    // =========================================================================
+    function rapikanTeksTaruhan(rawText) {
+      if (!rawText || !rawText.trim()) return "";
+
+      const lines = rawText.split(/\r?\n/);
+      const outputLines = [];
+
+      for (let line of lines) {
+        let s = line.trim();
+        if (!s) continue;
+
+        // BUG 1A: Hanya hapus header WhatsApp berpola [dd/mm, hh.mm] +62 ...:
+        // Diawali '[' dan diakhiri ':' — TIDAK menjalankan pembersih jam/tanggal bebas pada isi baris
+        s = s.replace(/^\s*\[\d{1,2}\/\d{1,2}(?:\/\d{2,4})?,\s*\d{1,2}[.:]\d{2}(?:[.:]\d{2})?(?:\s*[APap][Mm])?\]\s*\+?62[\d\s\-().]*:\s*/i, "");
+
+        // BUG 1B: Bersihkan label pasaran/kloter seperti Hk, Sgp, Sdy, Hongkong pools, ", ke 1.", ".ke 7."
+        // tanpa menyentuh deretan angka taruhan
+        s = s.replace(/[,.\s]*\bke\s*\d+\b[.:\s]*/gi, " ");
+        s = s.replace(/\b(?:hongkong\s*pools?|singapore\s*pools?|sydney\s*pools?|hk|sgp|sdy)\b[:.\s-]*/gi, " ");
+
+        s = s.trim();
+        if (!s) continue;
+
+        // BUG 2: Deteksi 'set' / 'st' yang menempel tanda titik
+        // Contoh: 2638.set 4. -> S 2638 = 4 ; 2907.set 3. -> S 2907 = 3 ; 803.set 6. -> S 803 = 6
+        s = s.replace(/\b(\d{3,4})\s*\.\s*(?:set|st)\s*([0-9]+(?:\.[0-9]+)?)\s*\.?/gi, (_, angka, nominal) => {
+          return `S ${angka} = ${nominal}`;
+        });
+        s = s.replace(/\b(\d{3,4})\s+(?:set|st)\s*([0-9]+(?:\.[0-9]+)?)\s*\.?/gi, (_, angka, nominal) => {
+          return `S ${angka} = ${nominal}`;
+        });
+
+        // BUG 3A: Perlakukan 'bbst' sama seperti 'bbset' / 'bb' -> <angka> BBset <nominal>
+        s = s.replace(/\b(\d{3,4})\s*\.?\s*(?:bbst|bbset|bb)\s*(?=x|\d)/gi, (_, angka) => {
+          return `${angka} BBset `;
+        });
+
+        // BUG 3B: Rangkaian 'x' berganda di akhir -> x pertama jadi ' x ', x berikutnya jadi '.'
+        // Contoh: 2216x3x3x0 -> 2216 x 3.3.0 ; 1310 BBset x0x3x3 -> 1310 BBset x 0.3.3 ; 022x6x10 -> 022 x 6.10 ; 932x6x6 -> 932 x 6.6
+        s = s.replace(/x\s*([0-9]+(?:\s*x\s*[0-9]+)+)\s*\.?\s*$/i, (_, chain) => {
+          const parts = chain.split(/\s*x\s*/i).map((p) => p.trim()).filter(Boolean);
+          return ` x ${parts.join(".")}`;
+        });
+
+        // BUG 5: Hapus titik yang menempel tepat sebelum 'x' (12. 22. 06. x 30 -> 12.22.06 x 30 ; 932.x6 x 10 -> 932 x 6.10)
+        // dan rapikan spasi di sekitar tanda titik tanpa merusak angka dd.dd atau angka taruhan
+        s = s.replace(/\.\s+(?=\d)/g, ".");
+        s = s.replace(/\s+\.(?=\d)/g, ".");
+        s = s.replace(/\s*\.\s*x\s*/gi, " x ");
+        s = s.replace(/\bx\s*\.\s*/gi, " x ");
+
+        // Rapikan spasi ganda
+        s = s.replace(/\s{2,}/g, " ").trim();
+
+        // BUG 4: Pisahkan baris jika ada dua kelompok taruhan (x <nominal>) dalam satu baris
+        // Contoh: 27.29.03.05 x 20. 26.61.63.65.67.69.56.21.16 x 10.
+        const multiBetParts = s.split(/(?<=x\s*[0-9]+(?:\.[0-9]+)*)\s*\.?\s+(?=[0-9])/i);
+        for (let part of multiBetParts) {
+          let cleanPart = part.trim();
+          // Bersihkan titik trailing tunggal di ujung akhir setelah nominal x bila bukan desimal lanjutan
+          cleanPart = cleanPart.replace(/(\bx\s*[0-9]+(?:\.[0-9]+)*)\.\s*$/i, "$1");
+          if (cleanPart) {
+            outputLines.push(cleanPart);
+          }
+        }
+      }
+
+      return outputLines.join("\n");
+    }
+
+    el.btnRapikan.addEventListener("click", () => {
+      const isMember = Boolean(appState.session && appState.session.loggedIn && appState.session.role !== "demo");
+
+      if (!isMember) {
+        const used = getDemoUsageCount();
+        if (used >= DEMO_RAPIKAN_LIMIT) {
+          showPopup("Batas Penggunaan Demo", DEMO_LIMIT_MESSAGE);
+          return;
+        }
+        setDemoUsageCount(used + 1);
+      }
+
+      const rapi = rapikanTeksTaruhan(el.rawInput.value);
+      el.rawInput.value = rapi;
+      updateLineNumbers();
+      recalculateRealtime();
+
+      // BUG 6: Langsung fokus dan blok hasil agar siap disalin atau dihapus
+      el.rawInput.focus();
+      el.rawInput.select();
+      try {
+        el.rawInput.setSelectionRange(0, el.rawInput.value.length);
+      } catch (_) {}
+
+      setStatus("Teks telah dirapikan dan langsung diblok (siap disalin atau dihapus).");
+    });
+
+    // =========================================================================
+    // 6. INISIALISASI
+    // =========================================================================
+    loadSessionLocal();
+    loadCustomersState();
+    updateDemoQuotaLabel();
+  </script>
 </body>
 </html>
