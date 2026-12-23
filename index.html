@@ -1615,6 +1615,10 @@ async function cekLogin(isAuto, _fromRemoteSync) {
       $("admin_user_box").style.display = "none";
       refreshTeamHeaderUI();
       muatDaftarCustomer();
+      pullRemoteRecapAndSettings(viewingTeam).then(() => {
+        muatDaftarCustomer();
+        tampilkanTabelRecapPlayer();
+      });
       $("in_pwd").value = "";
       return;
     }
@@ -1705,8 +1709,10 @@ function baruCustomer() {
   if (n.length > MAX_CUST_LEN) return alert(`Nama customer maksimal ${MAX_CUST_LEN} karakter!`);
   const exists = Object.keys(d).some(k => k.trim().toLowerCase() === n.toLowerCase());
   if (exists) return alert("Nama customer sudah ada!");
-  d[n] = formVals();
+  const nextVals = formVals();
+  d[n] = nextVals;
   setCustomers(d);
+  syncCustomerSettingsToSupabase(getActiveRecapTeam(), n, nextVals);
   muatDaftarCustomer(n);
   alert("Profil " + n + " dibuat!");
 }
@@ -2226,7 +2232,7 @@ function salinTotalKeRekapPlayer() {
 
   const wib = getWibNowParts();
   const ymKey = `${wib.year}-${String(wib.monthIdx + 1).padStart(2, "0")}`;
-  const startDay = parseInt(($("recap_tgl_start") && $("recap_tgl_start").value) || wib.day, 10) || wib.day;
+  const startDay = wib.day;
   const dateStr = `${String(startDay).padStart(2, "0")}/${String(wib.monthIdx + 1).padStart(2, "0")}/${wib.year}`;
   const entryKey = `${custName}__${ymKey}__${startDay}`;
 
